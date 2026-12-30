@@ -1,21 +1,18 @@
 /**
- * DSH Remote 下载入口的客户端共享偏好（基础包侧：侧栏入口 + 首页永久开关）。
+ * DSH Remote 下载入口的客户端偏好（基础包：侧栏入口 + 顶部永久开关）。
  *
- * 侧栏入口与这里的永久开关归基础包；远程接入页内那一条归
- * `@zhangzhian/dsh-remote`。两个包各自打 bundle、不能互相 import，所以用同一个
- * 同源 localStorage key + 自定义事件对齐：
+ * 偏好落在同源 localStorage（key 沿用旧名字，已有用户的偏好不丢）：
  *
  * - `dsh.download-promo.v1`：`{ enabled, dismissedUntil }`；
- * - `dsh:download-promo-change`：同一标签页里某一方写入后通知另一方；
+ * - `dsh:download-promo-change`：同一标签页里写入后通知订阅者；
  * - `storage`：其它标签页写入时同步。
  *
- * 偏好默认显示；「隐藏 1 天」或远程接入入口上的 × = 暂停 24 小时；设置里关闭 =
- * 永久隐藏（直到重新打开）。
+ * 偏好默认显示；「隐藏 1 天」= 暂停 24 小时；设置里关闭 = 永久隐藏（直到重新打开）。
  * 到期不依赖轮询：浏览器里挂一次性定时器，到点只重新通知订阅者。
  */
 import { useSyncExternalStore } from 'react'
 
-/** 与基础包约定的存储 key 与事件名（不能随意改名）。 */
+/** 存储 key 与事件名（沿用旧名字，保持已有本地偏好生效）。 */
 export const DOWNLOAD_PROMO_STORAGE_KEY = 'dsh.download-promo.v1'
 export const DOWNLOAD_PROMO_EVENT = 'dsh:download-promo-change'
 

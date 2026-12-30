@@ -47,7 +47,7 @@ export const ru = {
   "sidebarPromo.download": "Download desktop app",
   "sidebarPromo.settings": "DSH Remote download entry settings",
   "promoSettings.title": "DSH Remote download entry",
-  "promoSettings.desc": "Controls the official app download entry in the sidebar and under Remote access.",
+  "promoSettings.desc": "Controls the DSH Remote download entry in the sidebar.",
   "promoSettings.show": "Show download entry",
   "promoSettings.hint": "Turning this off hides it permanently. “Hide for 1 day” only pauses it.",
   "promoSettings.restore": "You can turn it back on later from the download-entry switch at the top of IDE Config.",
