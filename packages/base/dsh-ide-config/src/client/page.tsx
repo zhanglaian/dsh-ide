@@ -55,6 +55,7 @@ import type {
 } from '@zhangzhian/dsh-ide-shared/ide-config'
 import { projectIdeConfig } from '@zhangzhian/dsh-ide-shared/ide-config'
 import { NS, type IdeConfigLocaleKey } from './locale/index.js'
+import { IdeConfigUtilityBar } from './UtilityBar.js'
 import { nextDomainIndex } from './nav.js'
 import { matchSegments, searchIdeConfig, type IdeConfigSearchResult } from './search.js'
 import { PANEL_SLOT } from './slots.js'
@@ -1051,6 +1052,8 @@ export function IdeConfigPage({ t, renderSlot, usePanels }: IdeConfigPageProps):
             </div>
           </div>
         </div>
+
+        <IdeConfigUtilityBar />
 
         {navigableDomains.length === 0 ? (
           <div className="dsh-ide-config-empty">

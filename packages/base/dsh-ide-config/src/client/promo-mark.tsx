@@ -87,15 +87,6 @@ export function MoreIcon({ size = 16 }: { readonly size?: number }): ReactNode {
   )
 }
 
-/** 打开外部链接。 */
-export function ArrowUpRightIcon({ size = 13 }: { readonly size?: number }): ReactNode {
-  return (
-    <StrokeIcon size={size}>
-      <path d="M7 17 17 7M8.5 7H17v8.5" />
-    </StrokeIcon>
-  )
-}
-
 /** 五角星（GitHub Star / 装饰）。 */
 export function StarIcon({ size = 14 }: { readonly size?: number }): ReactNode {
   return (

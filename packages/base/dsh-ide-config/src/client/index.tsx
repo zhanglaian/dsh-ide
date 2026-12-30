@@ -133,8 +133,7 @@ export type { IdeConfigNavFace } from './nav.js'
 export { IDE_CONFIG_HOME_SECTION_ID, HOME_SECTION_SLOT, PANEL_SLOT } from './slots.js'
 /** 首页面板与「检查更新」的出口（SSR / 单测直接用，不走 DOM；版本卡已从页面移除）。 */
 export { IdeConfigHome } from './home.js'
-export { CommunitySection } from './CommunitySection.js'
-export { DownloadEntrySection } from './DownloadEntrySection.js'
+export { IdeConfigUtilityBar } from './UtilityBar.js'
 export { SidebarPromo } from './SidebarPromo.js'
 export {
   getDownloadPromoSnapshot,
