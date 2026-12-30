@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Suporte a build Maven",
+    "description": "Modelo de projeto, classpath, compilação, toolchain, verificações de ambiente e a janela do Maven."
+  }
+}

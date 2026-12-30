@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Syntaxe intégrée",
+    "description": "Coloration syntaxique CodeMirror et métadonnées d’édition pour les formats de fichiers courants sans package de langage dédié, enregistrées via la surface Language Platform v2."
+  }
+}

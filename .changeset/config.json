@@ -1,0 +1,28 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "baseBranch": "main",
+  "access": "public",
+  "format": false,
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "ignore": [],
+  "fixed": [
+    [
+      "@zhangzhian/dsh-ide-shared",
+      "@zhangzhian/dsh-ide-runs",
+      "@zhangzhian/dsh-ide-files",
+      "@zhangzhian/dsh-ide-git",
+      "@zhangzhian/dsh-ide-picker",
+      "@zhangzhian/dsh-ide-ports",
+      "@zhangzhian/dsh-ide-terminal",
+      "@zhangzhian/dsh-ide-workbench",
+      "@zhangzhian/dsh-ide-config",
+      "@zhangzhian/dsh-ide-builtin-syntax",
+      "@zhangzhian/dsh-ide-languages",
+      "@zhangzhian/dsh-ide-agent",
+      "@zhangzhian/dsh-ide"
+    ]
+  ],
+  "linked": [],
+  "updateInternalDependencies": "patch"
+}

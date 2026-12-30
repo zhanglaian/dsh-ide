@@ -1,0 +1,50 @@
+{
+  "interface": {
+    "prefix": "interface",
+    "body": [
+      "interface ${1:Name} {",
+      "  ${2:property}: ${3:string}",
+      "}"
+    ],
+    "description": "Interface declaration",
+    "scope": "typescript"
+  },
+  "type": {
+    "prefix": "type",
+    "body": [
+      "type ${1:Name} = ${2:string}"
+    ],
+    "description": "Type alias",
+    "scope": "typescript"
+  },
+  "function": {
+    "prefix": "function",
+    "body": [
+      "function ${1:name}(${2:params}): ${3:void} {",
+      "  ${4}",
+      "}"
+    ],
+    "description": "Function declaration",
+    "scope": "typescript"
+  },
+  "class": {
+    "prefix": "class",
+    "body": [
+      "class ${1:Name} {",
+      "  constructor(${2:params}) {",
+      "    ${3}",
+      "  }",
+      "}"
+    ],
+    "description": "Class declaration",
+    "scope": "typescript"
+  },
+  "import": {
+    "prefix": "import",
+    "body": [
+      "import { ${1:name} } from '${2:module}'"
+    ],
+    "description": "Import declaration",
+    "scope": "typescript"
+  }
+}

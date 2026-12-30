@@ -1,0 +1,68 @@
+# 远程目录选择器修复 —— 平台组合层。
+#
+# 为什么单独一个文件：`cordis.patch.yml` 的每一行 = 插件页上的**一个组件**，
+# 而且每一行指向**本仓库的一个包**（`test/patch.test.mjs` 钉死了这条规则）。
+# 下面两行一行是本仓库的宿主包、一行是 dsh 安装自带的包，性质不同，所以分开写、
+# 分开断言。
+#
+# 修的是什么：DSH Web 默认挂 `directory-picker-auto`，它**只在启动时按 bind 地址
+# 与 connection 信任策略采样一次**。用 nginx 反代（或本仓库的隧道，它会把 Host
+# 改写成回环权威）时 bind 仍然是 127.0.0.1，它判定为 `native`，于是在**宿主显示器**
+# 上弹访达（macOS）—— 远程浏览器点了没反应。
+#
+# 怎么做（官方 README 推荐的那条路）：停掉 auto 行，直接挂 browse 那一对。
+# browse 完全跑在浏览器里，只通过 RPC 访问宿主文件系统，本地 / 局域网 / 公网一致。
+#
+# 代价：本机访问也不再弹访达，统一用浏览器内目录浏览器。
+#
+# ⚠️ 生效条件：本层必须排在 `@deepseek-ai/dsh-web-app` **之后** —— `directory-picker`
+# 那一行是它插的。`dsh plugin add` 把新 bundle 追加到 `dsh.profile.bundles` 末尾，
+# 满足这个顺序；手动把本 bundle 挪到 web-app 前面会让下面这条 disable 落空
+# （平台对找不到的 id 只 warn 不报错），而 insert 照常生效 —— 结果是 auto 和 browse
+# 同时注册 `directoryPicker`，启动直接撞重复服务。
+#
+# ⚠️ 为什么宿主行指向本仓库的 `dsh-ide-picker` 而不是官方的
+# `@deepseek-ai/dsh-host-directory-picker-browse`：插件升级走的是
+# **remove → install** 两步（`dsh-plugin-manager` 的 `updateBundle()`）。remove
+# 那一步本层整层消失 → auto 行重新加载并自己注册 `directoryPicker`；install
+# 那一步 auto 行被停掉、宿主行被新建，而 cordis 的 `EntryGroup.update()` 用
+# `Promise.all` 并发跑"停掉旧行"和"新建新行" —— 直接注册服务就会撞上
+# `service "directoryPicker" has been registered at <BrowseDirectoryPicker>`，
+# 而且失败 fiber 不会重试，插件页一直红着「异常」直到重启。
+#
+# `@zhangzhian/dsh-ide-picker` 把官方 browse 后端**挂成 loader 子条目**，
+# 且只在 seam 空闲时才挂、被占用就等它释放再挂：升级窗口从"硬失败"变成"等几毫秒"。
+# 详见 `packages/base/dsh-ide-picker/src/index.ts` 的文件头。
+#
+# 0.3 起 `dsh-host-directory-picker-auto` 的浏览器半边同时负责占用 ui-workspace
+# 的三个 directoryFlow 槽；官方 browse 客户端包只注册 `directory.browser.web`
+# Factory、不再占槽。因此 `dsh-ide-picker` 自己也带了客户端半边（priority 1
+# 的空占位）：0.3 上它接管空槽并把目录流程转发给官方 browse Factory；0.4 还新增
+# 了第四个槽 `workspace.dialogs.directoryFlow`（「添加文件夹」），也由它补上；0.2
+# 上官方 browse 客户端仍以 priority 0 占槽，旧行为不变。不要删掉下面这一行。
+#
+# ⚠️ 不想要这个行为（比如本机就想用访达）：在 profile 自己的 `cordis.patch.yml` 里写
+#   - id: devtools-picker-host
+#     disabled: true
+#   - id: devtools-picker-ui
+#     disabled: true
+#   - id: directory-picker
+#     disabled: false
+# 三层 patch 里 profile 层最后应用，所以这三条能盖回来。
+
+# 停掉 auto 行：它的一次性采样无法同时服务本地和远程。
+- id: directory-picker
+  disabled: true
+
+- insert:
+    # 宿主半边：受保护的 browse 能力挂载器 —— 注册 `ctx.directoryPicker`
+    # 的 browse 能力（列目录 / 新建文件夹），seam 被占用时等待而不是抛错。
+    # 本包的客户端半边还负责 0.3 的 directoryFlow 槽占位（见上方说明）。
+    - id: devtools-picker-host
+      name: '@zhangzhian/dsh-ide-picker'
+
+    # 官方 browse 客户端包：0.2 自己占 directoryFlow 槽；0.3 只注册
+    # `directory.browser.web` Factory，由上面的 devtools-picker-host 客户端半转发。
+    # 0.3 的 web-app 也常驻同名行；这里保留是为兼容 0.2 组合。
+    - id: devtools-picker-ui
+      name: '@deepseek-ai/dsh-client-ui-directory-picker-browse'

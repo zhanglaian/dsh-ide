@@ -1,0 +1,52 @@
+{
+  "function": {
+    "prefix": "function",
+    "body": [
+      "function ${1:name}(${2:params}) {",
+      "  ${3:return}",
+      "}"
+    ],
+    "description": "Function declaration",
+    "scope": "javascript"
+  },
+  "const": {
+    "prefix": "const",
+    "body": [
+      "const ${1:name} = ${2:value}"
+    ],
+    "description": "Constant declaration",
+    "scope": "javascript"
+  },
+  "if": {
+    "prefix": "if",
+    "body": [
+      "if (${1:condition}) {",
+      "  ${2}",
+      "}"
+    ],
+    "description": "If statement",
+    "scope": "javascript"
+  },
+  "for": {
+    "prefix": "for",
+    "body": [
+      "for (let ${1:i} = 0; ${1:i} < ${2:length}; ${1:i}++) {",
+      "  ${3}",
+      "}"
+    ],
+    "description": "For loop",
+    "scope": "javascript"
+  },
+  "class": {
+    "prefix": "class",
+    "body": [
+      "class ${1:Name} {",
+      "  constructor(${2:args}) {",
+      "    ${3}",
+      "  }",
+      "}"
+    ],
+    "description": "Class declaration",
+    "scope": "javascript"
+  }
+}

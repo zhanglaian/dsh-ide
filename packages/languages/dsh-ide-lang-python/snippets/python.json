@@ -1,0 +1,80 @@
+{
+  "main": {
+    "prefix": "main",
+    "body": [
+      "if __name__ == \"__main__\":",
+      "    ${1:main()}"
+    ],
+    "description": "Python main guard",
+    "scope": "python"
+  },
+  "def": {
+    "prefix": [
+      "def",
+      "defn"
+    ],
+    "body": [
+      "def ${1:name}(${2:args}):",
+      "    ${3:pass}"
+    ],
+    "description": "Function definition",
+    "scope": "python"
+  },
+  "class": {
+    "prefix": "class",
+    "body": [
+      "class ${1:Name}:",
+      "    def __init__(self, ${2:args}):",
+      "        ${3:pass}"
+    ],
+    "description": "Class definition",
+    "scope": "python"
+  },
+  "for": {
+    "prefix": "for",
+    "body": [
+      "for ${1:item} in ${2:iterable}:",
+      "    ${3:pass}"
+    ],
+    "description": "For loop",
+    "scope": "python"
+  },
+  "if": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition}:",
+      "    ${2:pass}"
+    ],
+    "description": "If statement",
+    "scope": "python"
+  },
+  "try": {
+    "prefix": "try",
+    "body": [
+      "try:",
+      "    ${1:pass}",
+      "except ${2:Exception} as ${3:exc}:",
+      "    ${4:pass}"
+    ],
+    "description": "Try/except block",
+    "scope": "python"
+  },
+  "with": {
+    "prefix": "with",
+    "body": [
+      "with ${1:expr} as ${2:name}:",
+      "    ${3:pass}"
+    ],
+    "description": "With statement",
+    "scope": "python"
+  },
+  "async-def": {
+    "prefix": "adef",
+    "body": [
+      "async def ${1:name}(${2:args}):",
+      "    ${3:pass}"
+    ],
+    "description": "Async function definition",
+    "scope": "python"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "内置语法",
+    "description": "为没有独立语言包的常见文件格式提供 CodeMirror 语法高亮与编辑元数据（经 Language Platform v2 编辑器语言注册面）。"
+  }
+}

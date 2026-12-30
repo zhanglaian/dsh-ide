@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Runtime Node",
+    "description": "Détection du runtime Node et du gestionnaire de paquets, contributions d’exécution, vérifications d’environnement et adaptateur de débogage CDP."
+  }
+}

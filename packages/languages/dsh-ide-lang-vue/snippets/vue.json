@@ -1,0 +1,64 @@
+{
+  "template": {
+    "prefix": "template",
+    "body": [
+      "<template>",
+      "  <div>${1:content}</div>",
+      "</template>"
+    ],
+    "description": "Vue template block",
+    "scope": "vue"
+  },
+  "script": {
+    "prefix": "script",
+    "body": [
+      "<script setup lang=\"ts\">",
+      "${1}",
+      "</script>"
+    ],
+    "description": "Vue script block",
+    "scope": "vue"
+  },
+  "style": {
+    "prefix": "style",
+    "body": [
+      "<style scoped>",
+      "${1}",
+      "</style>"
+    ],
+    "description": "Vue style block",
+    "scope": "vue"
+  },
+  "v-for": {
+    "prefix": "v-for",
+    "body": [
+      "<li v-for=\"${1:item} in ${2:items}\" :key=\"${3:item.id}\">${4:item}</li>"
+    ],
+    "description": "Vue v-for directive",
+    "scope": "vue"
+  },
+  "v-if": {
+    "prefix": "v-if",
+    "body": [
+      "<div v-if=\"${1:condition}\">",
+      "  ${2:content}",
+      "</div>"
+    ],
+    "description": "Vue v-if directive",
+    "scope": "vue"
+  },
+  "component": {
+    "prefix": "component",
+    "body": [
+      "<script setup lang=\"ts\">",
+      "${1:// component logic}",
+      "</script>",
+      "",
+      "<template>",
+      "  <div>${2:content}</div>",
+      "</template>"
+    ],
+    "description": "Vue single-file component",
+    "scope": "vue"
+  }
+}

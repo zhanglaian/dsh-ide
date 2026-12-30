@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prise en charge du langage Vue SFC",
+    "description": "Service de langage Volar (complétion, navigation, références, diagnostics, etc.), avec priorité à la version de TypeScript du projet."
+  }
+}

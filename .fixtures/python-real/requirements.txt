@@ -1,0 +1,1 @@
+# offline acceptance fixture: no third-party deps required for hello.py

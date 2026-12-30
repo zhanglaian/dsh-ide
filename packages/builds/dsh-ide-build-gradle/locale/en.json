@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gradle build support",
+    "description": "Gradle project model, classpath, compile, toolchain and environment checks."
+  }
+}

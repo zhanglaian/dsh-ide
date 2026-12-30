@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH IDE",
+    "description": "Paquete base de DSH IDE: archivos, Git, control de ejecuciones, espacio de trabajo, terminal y configuración del IDE."
+  }
+}

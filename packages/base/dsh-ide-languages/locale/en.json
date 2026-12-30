@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Language platform",
+    "description": "Language extension kernel: language and provider registries, capability resolution, manifest reconciliation and the editor language registry."
+  }
+}

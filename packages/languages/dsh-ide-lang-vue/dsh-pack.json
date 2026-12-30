@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "minPlatformVersion": "2.0.0",
+  "id": "vue",
+  "name": "Vue SFC",
+  "languages": [
+    {
+      "id": "vue",
+      "name": "Vue SFC",
+      "extensions": [".vue"]
+    }
+  ],
+  "editor": [
+    {
+      "id": "vue-editor",
+      "languageId": "vue",
+      "syntax": true,
+      "snippets": ["snippets/vue.json"]
+    }
+  ],
+  "providers": [
+    {
+      "id": "language-server",
+      "name": "Vue Language Server",
+      "role": "language-server",
+      "scope": "language",
+      "languages": ["vue"],
+      "features": [
+        { "id": "definition", "version": 1 },
+        { "id": "declaration", "version": 1 },
+        { "id": "typeDefinition", "version": 1 },
+        { "id": "references", "version": 1 },
+        { "id": "implementation", "version": 1 },
+        { "id": "hover", "version": 1 },
+        { "id": "completion", "version": 1 },
+        { "id": "documentSymbols", "version": 1 },
+        { "id": "workspaceSymbols", "version": 1 },
+        { "id": "diagnostics", "version": 1 },
+        { "id": "rename", "version": 1 },
+        { "id": "codeActions", "version": 1 }
+      ],
+      "settingsSchema": "settings/language-server.schema.json"
+    },
+    {
+      "id": "hierarchy",
+      "name": "Vue hierarchy (native TypeScript)",
+      "role": "native-semantic",
+      "scope": "language",
+      "languages": ["vue"],
+      "features": [
+        { "id": "callHierarchyPrepare", "version": 1 },
+        { "id": "callHierarchyIncomingCalls", "version": 1 },
+        { "id": "callHierarchyOutgoingCalls", "version": 1 },
+        { "id": "typeHierarchyPrepare", "version": 1 },
+        { "id": "typeHierarchySupertypes", "version": 1 },
+        { "id": "typeHierarchySubtypes", "version": 1 }
+      ],
+      "availability": "auto",
+      "priority": -10
+    },
+    {
+      "id": "test",
+      "name": "Vue tests (Vitest)",
+      "role": "test",
+      "scope": "language",
+      "languages": ["vue"],
+      "capabilities": ["discover", "run", "rerunFailed"],
+      "availability": "auto",
+      "settingsSchema": "settings/test.schema.json"
+    },
+    {
+      "id": "run",
+      "name": "Vue dev server",
+      "role": "run",
+      "scope": "language",
+      "languages": ["vue"],
+      "capabilities": ["templates", "resolveArgv"]
+    },
+    {
+      "id": "vue-debugger",
+      "name": "Vue browser debugging",
+      "role": "debug-adapter",
+      "scope": "language",
+      "languages": ["vue"],
+      "capabilities": ["attach", "conditionalBreakpoints", "hitCondition", "logPoints", "evaluate"],
+      "targetKinds": ["browser"]
+    }
+  ],
+  "permissions": ["project.read", "process.exec"]
+}

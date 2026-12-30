@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Node 运行时",
+    "description": "Node 运行时与包管理器探测、运行贡献、环境检查与 CDP 调试适配器。"
+  }
+}

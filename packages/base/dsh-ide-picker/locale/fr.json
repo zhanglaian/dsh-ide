@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Backend de navigation de répertoires intégré",
+    "description": "Fournit le listage et la création de répertoires pour le sélecteur intégré. Attend la libération du seam au lieu d'échouer pendant une mise à jour à chaud."
+  }
+}

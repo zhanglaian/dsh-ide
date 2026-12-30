@@ -1,0 +1,5 @@
+# 独立组合包清单：安装本包只插自己这一行。
+# 行 id 沿用 devtools-*（用户 profile 的稳定键，不随包名改）。
+- insert:
+    - id: devtools-lang-typescript
+      name: "@zhangzhian/dsh-ide-lang-typescript"

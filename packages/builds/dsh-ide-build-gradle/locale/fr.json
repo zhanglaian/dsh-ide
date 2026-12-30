@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prise en charge du build Gradle",
+    "description": "Modèle de projet, classpath, compilation, toolchain et vérifications d’environnement Gradle."
+  }
+}

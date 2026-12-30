@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Registro de portas",
+    "description": "Transforma as portas alcançáveis no host remoto em um fato assinável: registro verificado por TCP, rotas isoladas e deltas SSE."
+  }
+}

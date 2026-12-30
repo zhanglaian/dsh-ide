@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "minPlatformVersion": "2.0.0",
+  "id": "typescript",
+  "name": "TypeScript / JavaScript",
+  "languages": [
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "extensions": [".js", ".jsx", ".mjs", ".cjs"]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "extensions": [".ts", ".tsx", ".mts", ".cts"]
+    }
+  ],
+  "editor": [
+    {
+      "id": "javascript-editor",
+      "languageId": "javascript",
+      "syntax": true,
+      "snippets": ["snippets/javascript.json"]
+    },
+    {
+      "id": "typescript-editor",
+      "languageId": "typescript",
+      "syntax": true,
+      "snippets": ["snippets/typescript.json"]
+    }
+  ],
+  "providers": [
+    {
+      "id": "language-server",
+      "name": "TypeScript Language Server",
+      "role": "language-server",
+      "scope": "language",
+      "languages": ["javascript", "typescript"],
+      "features": [
+        { "id": "definition", "version": 1 },
+        { "id": "declaration", "version": 1 },
+        { "id": "typeDefinition", "version": 1 },
+        { "id": "references", "version": 1 },
+        { "id": "implementation", "version": 1 },
+        { "id": "hover", "version": 1 },
+        { "id": "completion", "version": 1 },
+        { "id": "documentSymbols", "version": 1 },
+        { "id": "workspaceSymbols", "version": 1 },
+        { "id": "diagnostics", "version": 1 },
+        { "id": "rename", "version": 1 },
+        { "id": "codeActions", "version": 1 }
+      ],
+      "settingsSchema": "settings/language-server.schema.json"
+    },
+    {
+      "id": "run",
+      "name": "TypeScript run",
+      "role": "run",
+      "scope": "language",
+      "languages": ["typescript"],
+      "capabilities": ["templates", "resolveArgv"]
+    },
+    {
+      "id": "node-debugger",
+      "name": "Node.js (CDP)",
+      "role": "debug-adapter",
+      "scope": "language",
+      "languages": ["javascript", "typescript"],
+      "capabilities": ["attach", "conditionalBreakpoints", "hitCondition", "logPoints", "evaluate"],
+      "targetKinds": ["process"]
+    },
+    {
+      "id": "test",
+      "name": "TypeScript tests",
+      "role": "test",
+      "scope": "language",
+      "languages": ["javascript", "typescript"],
+      "capabilities": ["discover", "run", "rerunFailed"],
+      "availability": "auto",
+      "settingsSchema": "settings/test.schema.json"
+    },
+    {
+      "id": "hierarchy",
+      "name": "TypeScript hierarchy",
+      "role": "native-semantic",
+      "scope": "language",
+      "languages": ["javascript", "typescript"],
+      "features": [
+        { "id": "callHierarchyPrepare", "version": 1 },
+        { "id": "callHierarchyIncomingCalls", "version": 1 },
+        { "id": "callHierarchyOutgoingCalls", "version": 1 },
+        { "id": "typeHierarchyPrepare", "version": 1 },
+        { "id": "typeHierarchySupertypes", "version": 1 },
+        { "id": "typeHierarchySubtypes", "version": 1 }
+      ],
+      "availability": "auto"
+    }
+  ],
+  "permissions": ["project.read", "process.exec"]
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "TypeScript / JavaScript 语言支持",
+    "description": "tsserver 语言服务（补全/跳转/引用/诊断等）、tsconfig 感知、运行与类型检查。"
+  }
+}

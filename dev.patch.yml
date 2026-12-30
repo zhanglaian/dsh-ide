@@ -1,0 +1,43 @@
+# 开发期的**配置覆盖层**（不是第二份插件）。
+#
+# 用法：dsh web --patch ./dev.patch.yml
+#
+# ⚠️ 拆包之前这个文件用 `insert:` 插了一条指向 `./packages/base/dsh-ide/lib/index.js`
+# 的**路径行**。现在插件是「清单包 + 组件包」的官方形态，profile 里
+# `dsh.profile.bundles` 已经挂着清单包、组件包也已经 link 进 profile ——
+# 再 insert 一条路径行就是**同一个包被两条活跃行解析出来**：宿主模块跑两遍
+# （`tool "git_status" is already registered`），客户端还会撞
+# `ClientPackageCompositionError`。实测过，别再这么写。
+#
+# 所以这里改成**改**而不是**插**：顶层 `- id: <行 id>` 是对已存在的那一行的修改
+# （插件页上每个组件右边的开关写回 profile 的 `cordis.patch.yml` 时用的就是
+# 这个形状）。行 id 来自 packages/base/dsh-ide/cordis.patch.yml。
+- id: devtools-files
+  config:
+    logLevel: debug
+- id: devtools-git
+  config:
+    # 开发期把日志开到 debug；不写就用 Config schema 里的 .default()。
+    logLevel: debug
+- id: devtools-runs
+  config:
+    logLevel: debug
+- id: devtools-ports
+  config:
+    # debug 下会打出每次入表/移除、能力位与 report 去重结果。
+    logLevel: debug
+- id: devtools-workbench
+  config:
+    logLevel: debug
+- id: devtools-build-maven
+  config:
+    logLevel: debug
+- id: devtools-build-gradle
+  config:
+    logLevel: debug
+- id: devtools-lang-python
+  config:
+    logLevel: debug
+- id: devtools-runtime-node
+  config:
+    logLevel: debug

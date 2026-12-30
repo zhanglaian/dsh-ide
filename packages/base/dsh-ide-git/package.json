@@ -1,0 +1,80 @@
+{
+  "name": "@zhangzhian/dsh-ide-git",
+  "version": "0.10.0",
+  "type": "module",
+  "description": "dsh-ide 的 Git 组件：源代码管理面板 + git_* 工具",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "git",
+    "scm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhanglaian/dsh-ide.git",
+    "directory": "packages/base/dsh-ide-git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "lib",
+    "client",
+    "locale"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsdown",
+    "watch": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json",
+    "prepublishOnly": "pnpm run build",
+    "test": "pnpm build && tsc -p tsconfig.client.json --noEmit false --outDir .scratch/client --rootDir src && node test/git-repos.test.mjs && node test/git-diff.test.mjs && node test/git-commit.test.mjs && node test/git-failures.test.mjs && node test/git-graph.test.mjs && node test/commit-message.test.mjs && node test/commit-message-service.test.mjs && node test/platform-file.test.mjs && node test/git-push-autosync.test.mjs && node --test test/tools-registration.test.mjs test/git-remote-contract.test.mjs test/scm-ui.test.mjs test/git-config-parity.test.mjs test/client/discard.test.mjs test/client/official-diff.test.mjs test/client/split-model.test.mjs test/client/menu-placement.test.mjs test/client/editor-open.test.mjs test/client/ide-config.test.mjs test/client/commit-message-settings.test.mjs test/client/git-loader-config.test.mjs test/client/bundle.test.mjs"
+  },
+  "dependencies": {
+    "@zhangzhian/dsh-ide-shared": "workspace:*"
+  },
+  "engines": {
+    "dsh": "*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-agent-default-model": "*",
+    "@deepseek-ai/dsh-api-session-controller": "*",
+    "@deepseek-ai/dsh-api-workspace-files": "*",
+    "@deepseek-ai/dsh-fs": "*",
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-session": "*",
+    "@deepseek-ai/dsh-session-projection": "*",
+    "@deepseek-ai/dsh-storage-domain": "*",
+    "@deepseek-ai/dsh-subprocess": "*",
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/dsh-typert-protocol": "*",
+    "@deepseek-ai/dsh-util-values": "*",
+    "@deepseek-ai/schemastery": "~3.18.4"
+  },
+  "devDependencies": {
+    "@types/react": "~18.3.1",
+    "react": "^18.3.1",
+    "tsdown": "^0.23.0",
+    "typescript": "^5.9.0"
+  },
+  "homepage": "https://dshremote.cn",
+  "bugs": {
+    "url": "https://github.com/zhanglaian/dsh-ide/issues"
+  }
+}

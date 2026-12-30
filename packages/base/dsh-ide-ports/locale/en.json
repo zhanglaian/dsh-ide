@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Port registry",
+    "description": "Turns the ports reachable on the remote host into a subscribable fact: a TCP-verified registry, fenced routes, and SSE deltas."
+  }
+}

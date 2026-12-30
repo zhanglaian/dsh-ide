@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gradle ビルドサポート",
+    "description": "Gradle のプロジェクトモデル、classpath、コンパイル、ツールチェーン、環境チェック。"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Backend de navegação de diretórios integrado",
+    "description": "Fornece listagem e criação de diretórios para o seletor integrado. Aguarda a liberação do seam em vez de falhar durante uma atualização em tempo real."
+  }
+}

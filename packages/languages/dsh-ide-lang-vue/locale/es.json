@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Soporte de lenguaje Vue SFC",
+    "description": "Servicio de lenguaje Volar (autocompletado, navegación, referencias, diagnósticos y más), con preferencia por la versión de TypeScript del proyecto."
+  }
+}

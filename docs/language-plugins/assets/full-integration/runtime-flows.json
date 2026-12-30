@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "mode": "architecture",
+  "template_type": "architecture",
+  "style": 1,
+  "quality_profile": "standard",
+  "width": 1740,
+  "height": 700,
+  "title": "启动 / 调试 / 测试：调用链与适配点",
+  "subtitle": "语言包实现步骤与映射；平台执行会话、进程、端口与通用 UI；三条链最终都汇入平台的执行底座与结果模型",
+  "containers": [
+    {
+      "id": "flow-run",
+      "x": 40,
+      "y": 124,
+      "width": 1660,
+      "height": 140,
+      "label": "运行（RunProvider + 运行域 + 执行底座）",
+      "subtitle": "锚点与模板决定入口；prepare 经 build 端口编译；resolveArgv 负责工具链与调试参数；平台管进程 / 日志 / 端口",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "flow-debug",
+      "x": 40,
+      "y": 280,
+      "width": 1660,
+      "height": 140,
+      "label": "调试（locator → adapter → 后端）",
+      "subtitle": "locator 把来源变成场景；prelaunch 先跑前置；adapter 建后端；能力按后端真实支持声明",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "flow-test",
+      "x": 40,
+      "y": 436,
+      "width": 1660,
+      "height": 140,
+      "label": "测试（discover → run → 报告解析）",
+      "subtitle": "provider 负责发现、选择映射与报告解析；执行与工作区访问只走宿主端口；测试 gutter 由平台渲染",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    }
+  ],
+  "nodes": [
+    { "id": "r1", "x": 80, "y": 188, "width": 230, "height": 60, "label": "gutter / 面板 / 任务", "sublabel": "运行入口", "fill": "#ffffff", "stroke": "#cbd5e1" },
+    { "id": "r2", "x": 350, "y": 188, "width": 230, "height": 60, "label": "锚点 → 模板 / via", "sublabel": "runTypes/vias · detector", "fill": "#eff6ff", "stroke": "#bfdbfe" },
+    { "id": "r3", "x": 620, "y": 188, "width": 230, "height": 60, "label": "prepare：编译", "sublabel": "request.build · 初始日志", "fill": "#eff6ff", "stroke": "#bfdbfe" },
+    { "id": "r4", "x": 890, "y": 188, "width": 230, "height": 60, "label": "resolveArgv", "sublabel": "toolchain · 参数 · debugPort", "fill": "#eff6ff", "stroke": "#bfdbfe" },
+    { "id": "r5", "x": 1160, "y": 188, "width": 230, "height": 60, "label": "执行底座 spawn", "sublabel": "日志 · 端口 · 停止/重跑", "fill": "#ffffff", "stroke": "#cbd5e1" },
+    { "id": "r6", "x": 1430, "y": 188, "width": 230, "height": 60, "label": "运行实例", "sublabel": "控制台 · DevLoop 挂载", "fill": "#ffffff", "stroke": "#cbd5e1" },
+
+    { "id": "g1", "x": 80, "y": 344, "width": 230, "height": 60, "label": "运行 / 构建 / 测试项", "sublabel": "launch / attach 来源", "fill": "#ffffff", "stroke": "#cbd5e1" },
+    { "id": "g2", "x": 350, "y": 344, "width": 230, "height": 60, "label": "debug-locator", "sublabel": "生成场景 + prelaunch", "fill": "#eff6ff", "stroke": "#bfdbfe" },
+    { "id": "g3", "x": 620, "y": 344, "width": 230, "height": 60, "label": "prelaunch", "sublabel": "先跑 run / build / test", "fill": "#ffffff", "stroke": "#cbd5e1" },
+    { "id": "g4", "x": 890, "y": 344, "width": 230, "height": 60, "label": "debug-adapter", "sublabel": "createBackend / resolveAdapter", "fill": "#eff6ff", "stroke": "#bfdbfe" },
+    { "id": "g5", "x": 1160, "y": 344, "width": 230, "height": 60, "label": "DAP / 进程内后端", "sublabel": "JDI · debugpy · dlv 等", "fill": "#faf5ff", "stroke": "#d8b4fe" },
+    { "id": "g6", "x": 1430, "y": 344, "width": 230, "height": 60, "label": "调试会话 UI", "sublabel": "断点 · 步进 · 变量 · 热替换", "fill": "#ffffff", "stroke": "#cbd5e1" },
+
+    { "id": "t1", "x": 65, "y": 500, "width": 200, "height": 60, "label": "测试 ▶ / 测试项", "sublabel": "编辑器 / 运行请求", "fill": "#ffffff", "stroke": "#cbd5e1" },
+    { "id": "t2", "x": 300, "y": 500, "width": 200, "height": 60, "label": "discover", "sublabel": "静态扫描 / runner list", "fill": "#eff6ff", "stroke": "#bfdbfe" },
+    { "id": "t3", "x": 535, "y": 500, "width": 200, "height": 60, "label": "TestItem[]", "sublabel": "id · 位置 · 树", "fill": "#ffffff", "stroke": "#cbd5e1" },
+    { "id": "t4", "x": 770, "y": 500, "width": 200, "height": 60, "label": "选择映射 → run", "sublabel": "文件 / 用例 / rerunFailed", "fill": "#eff6ff", "stroke": "#bfdbfe" },
+    { "id": "t5", "x": 1005, "y": 500, "width": 200, "height": 60, "label": "ctx.execution 执行", "sublabel": "runner 命令 · 超时 · 取消", "fill": "#ffffff", "stroke": "#cbd5e1" },
+    { "id": "t6", "x": 1240, "y": 500, "width": 200, "height": 60, "label": "测试运行器", "sublabel": "JUnit / pytest / Vitest", "fill": "#fff7ed", "stroke": "#fdba74" },
+    { "id": "t7", "x": 1475, "y": 500, "width": 200, "height": 60, "label": "报告 → 结果", "sublabel": "TestRunResult → gutter", "fill": "#eff6ff", "stroke": "#bfdbfe" }
+  ],
+  "arrows": [
+    { "id": "r1r2", "source": "r1", "target": "r2", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "r2r3", "source": "r2", "target": "r3", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "r3r4", "source": "r3", "target": "r4", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "r4r5", "source": "r4", "target": "r5", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "r5r6", "source": "r5", "target": "r6", "source_port": "right", "target_port": "left", "flow": "control" },
+
+    { "id": "g1g2", "source": "g1", "target": "g2", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "g2g3", "source": "g2", "target": "g3", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "g3g4", "source": "g3", "target": "g4", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "g4g5", "source": "g4", "target": "g5", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "g5g6", "source": "g5", "target": "g6", "source_port": "right", "target_port": "left", "flow": "control" },
+
+    { "id": "t1t2", "source": "t1", "target": "t2", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "t2t3", "source": "t2", "target": "t3", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "t3t4", "source": "t3", "target": "t4", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "t4t5", "source": "t4", "target": "t5", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "t5t6", "source": "t5", "target": "t6", "source_port": "right", "target_port": "left", "flow": "control" },
+    { "id": "t6t7", "source": "t6", "target": "t7", "source_port": "right", "target_port": "left", "flow": "control" }
+  ],
+  "footer": "颜色：灰 = 平台 / 通用步骤 · 蓝 = 语言包或构建包的 provider 步骤 · 紫 = 调试后端（外部 DAP 或内核扩展）· 橙 = 外部工具 / 运行器",
+  "footer_x": 45,
+  "footer_y": 650
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Suporte à linguagem Python",
+    "description": "Serviço de linguagem pyright (preenchimento, navegação, referências, diagnósticos e mais), deteção de interpretador e ambiente virtual, execução, depuração e verificações de ambiente."
+  }
+}

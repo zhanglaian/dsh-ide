@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Python language support",
+    "description": "pyright language service (completion, navigation, references, diagnostics and more), interpreter and virtual-environment discovery, runs, debugging and environment checks."
+  }
+}

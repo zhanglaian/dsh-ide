@@ -1,0 +1,9 @@
+# 阶段 5 的「前置中间件」夹具。
+#
+# 端口故意用高位（16379），不去抢开发机上已有的 3306（那是用户自己的
+# dsh-site-mysql，别碰）。
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "16379:6379"

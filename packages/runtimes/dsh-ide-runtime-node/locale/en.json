@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Node runtime",
+    "description": "Node runtime and package-manager discovery, run contributions, environment checks and the CDP debug adapter."
+  }
+}

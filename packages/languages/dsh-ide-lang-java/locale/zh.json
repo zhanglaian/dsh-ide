@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Java 语言支持",
+    "description": "jdtls 语言服务（补全/跳转/引用/诊断等）、运行配置、gutter 锚点与环境检查。"
+  }
+}

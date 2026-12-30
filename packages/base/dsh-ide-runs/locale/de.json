@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Ausführungssteuerung",
+    "description": "Scannt den Arbeitsbereich nach startbaren Elementen und startet sie mit einem Klick."
+  }
+}

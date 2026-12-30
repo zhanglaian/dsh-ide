@@ -1,0 +1,88 @@
+/**
+ * 「diff」区域的文案。
+ *
+ * 键前缀 `diff.`；本文件由 `locale/index.ts` 摊平进命名空间 `devtools-git`。
+ *
+ * ⚠️ 这些文案原先硬编码在组件里；键名按英文文案派生。改中文原文时**同时**改键位，
+ *    否则源码里的 `t('…')` 会查不到。
+ */
+
+/** 中文文案。 */
+export const zh = {
+  'diff.fileOpenYet': '还没有打开的文件。',
+  'diff.pickFileUnder': '在右侧「开发工具 → Git」里点一个文件，这里会显示它的 diff。',
+  'diff.staged': '已暂存',
+  'diff.workingTree': '工作区',
+  'diff.newFile': ' · 新文件',
+  'diff.outputTruncated': ' · 输出被截断',
+  'diff.copied': '已复制',
+  'diff.copyRawDiff': '复制 diff 原文',
+  'diff.reload': '重新读取',
+  'diff.closeTab': '关闭这个页签',
+  'diff.nothingWasRead': '没有读到内容。',
+  'diff.rawConflictFile': '冲突文件原文（含 <<<<<<< 标记）',
+  'diff.lineDiffShowing': '没有逐行差异，下面是文件原文',
+  'diff.binaryFileDiff': '二进制文件，没有可显示的差异。',
+  'diff.looking': '这里看的是',
+  'diff.versionButtonBelow': '里的版本；\n                下面的按钮打开的是工作区里的当前版本。',
+  'diff.openedFilePreview': '已在右栏打开文件预览。',
+  'diff.platformPreviewService': '平台的预览服务不可用。',
+  'diff.openPlatformFile': '用平台的文件预览打开',
+  'diff.officialSource': '官方',
+  'diff.officialSourceHint': '差异由官方的「代码审查和变更」插件计算',
+  'diff.layoutSplit': '左右对比',
+  'diff.layoutInline': '单栏对比',
+  'diff.layoutOneSided': '新增或删除的文件只用单栏展示',
+  'diff.wrapOn': '自动换行',
+  'diff.wrapOff': '关闭自动换行',
+  'diff.splitCapped': '只显示前 {p1} 行（改动太大）',
+  'diff.fileHasDiff': '这个文件没有差异（可能只是权限位或换行符变了）。',
+  'diff.wrap': '折行',
+  'diff.wrap2': '不折行',
+  'diff.copy': '复制',
+  'diff.copied2': '已复制',
+  'diff.collapse': '收起',
+  'diff.showRemainingLines': '展开其余 {p1} 行',
+  'diff.collapse2': '收起',
+  'diff.showRemainingLines2': '展开其余 {p1} 行',
+} as const
+
+/** 英文文案；键位与 {@link zh} 一一对应。 */
+export const en: Record<keyof typeof zh, string> = {
+  'diff.fileOpenYet': 'No file is open yet.',
+  'diff.pickFileUnder': 'Pick a file under "Developer tools → Git" on the right and its diff shows up here.\n        ',
+  'diff.staged': 'Staged',
+  'diff.workingTree': 'Working tree',
+  'diff.newFile': ' · new file',
+  'diff.outputTruncated': ' · output truncated',
+  'diff.copied': 'Copied',
+  'diff.copyRawDiff': 'Copy raw diff',
+  'diff.reload': 'Reload',
+  'diff.closeTab': 'Close this tab',
+  'diff.nothingWasRead': 'Nothing was read.',
+  'diff.rawConflictFile': 'Raw conflict file (with <<<<<<< markers)',
+  'diff.lineDiffShowing': 'No line diff; showing the raw file instead',
+  'diff.binaryFileDiff': 'Binary file; no diff to show.',
+  'diff.looking': 'You are looking at the ',
+  'diff.versionButtonBelow': ' version;\n                the button below opens the current working-tree version.\n              ',
+  'diff.openedFilePreview': 'Opened the file preview in the right pane.',
+  'diff.platformPreviewService': 'The platform preview service is unavailable.',
+  'diff.openPlatformFile': 'Open with the platform file preview\n              ',
+  'diff.officialSource': 'Official',
+  'diff.officialSourceHint': 'Diff computed by the official Changes panel',
+  'diff.layoutSplit': 'Side by side',
+  'diff.layoutInline': 'Inline',
+  'diff.layoutOneSided': 'Added or deleted files always show inline',
+  'diff.wrapOn': 'Wrap lines',
+  'diff.wrapOff': 'Turn off line wrap',
+  'diff.splitCapped': 'Showing the first {p1} lines (large change)',
+  'diff.fileHasDiff': 'This file has no diff (maybe only mode bits or line endings changed).',
+  'diff.wrap': 'Wrap',
+  'diff.wrap2': 'No wrap',
+  'diff.copy': 'Copy',
+  'diff.copied2': 'Copied',
+  'diff.collapse': 'Collapse',
+  'diff.showRemainingLines': 'Show the remaining {p1} lines',
+  'diff.collapse2': 'Collapse',
+  'diff.showRemainingLines2': 'Show the remaining {p1} lines',
+}

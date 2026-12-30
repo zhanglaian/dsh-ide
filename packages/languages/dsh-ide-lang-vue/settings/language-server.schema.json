@@ -1,0 +1,98 @@
+{
+  "type": "object",
+  "title": "Vue Language Server",
+  "description": "Settings for the Vue language server (vue-language-server) and the TypeScript SDK it uses, including how both artifacts are installed (auto or manual installation mode).",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Start the Vue language server. Disable to skip launching it without affecting the editor or other providers."
+    },
+    "installPolicy": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "manual"
+      ],
+      "title": "Installation mode",
+      "description": "How the vue-language-server and TypeScript SDK artifacts are resolved. In auto mode the IDE manages the artifacts and auto-installs missing managed artifacts; the custom binary.path and typescriptPath values are retained but ignored for artifact resolution. In manual mode the configured paths are used as-is, including an empty path, with no auto-install or fallback to managed artifacts. When omitted, each non-empty path selects manual mode and each empty path selects auto mode."
+    },
+    "binary": {
+      "type": "object",
+      "title": "Language server binary",
+      "description": "Executable, arguments and environment overrides for vue-language-server. The path field is used only in manual installation mode; in auto mode the IDE manages the server and ignores the retained path for artifact resolution.",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to a custom vue-language-server executable or installation directory, used only in manual mode. In manual mode an empty value means no server path is configured (no auto-install or fallback). In auto mode the value is retained but ignored for artifact resolution: the IDE manages and auto-installs vue-language-server. When installPolicy is omitted, a non-empty value selects manual mode and an empty path selects auto mode."
+        },
+        "arguments": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Extra command-line arguments appended to the final language server launch arguments."
+        },
+        "env": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Extra environment variables for the language server process, each written as KEY=VALUE and split at the first '='. Empty or malformed entries are ignored."
+        }
+      }
+    },
+    "typescriptPath": {
+      "type": "string",
+      "default": "",
+      "description": "Path to a custom TypeScript SDK (package root, lib directory or lib/tsserver.js), used only in manual mode. In manual mode an empty value means no SDK path is configured (no auto-install or fallback). In auto mode the value is retained but ignored for artifact resolution: the IDE prefers the workspace TypeScript and falls back to the managed SDK. When installPolicy is omitted, a non-empty value selects manual mode and an empty path selects auto mode."
+    }
+  },
+  "additionalProperties": false,
+  "i18n": {
+    "zh": {
+      "title": "Vue 语言服务",
+      "description": "配置 Vue 语言服务（vue-language-server）和它使用的 TypeScript SDK。",
+      "properties": {
+        "enabled": {
+          "title": "启用 Vue 语言服务",
+          "description": "关闭后不会启动 vue-language-server，Vue 单文件组件的补全、跳转、诊断等功能不可用。"
+        },
+        "installPolicy": {
+          "title": "安装方式",
+          "description": "自动：由 IDE 管理并安装语言服务器与 TypeScript SDK；手动：只使用填写的路径，不自动下载。",
+          "enumLabels": {
+            "auto": "自动",
+            "manual": "手动"
+          }
+        },
+        "binary": {
+          "title": "语言服务器",
+          "description": "vue-language-server 的路径与高级启动参数。",
+          "properties": {
+            "path": {
+              "title": "vue-language-server 路径或安装目录",
+              "description": "仅手动模式生效。填写可执行文件或其安装目录。留空表示未配置，不会自动回退。"
+            },
+            "arguments": {
+              "title": "额外启动参数",
+              "description": "追加在最终语言服务启动参数的末尾，每项一个参数。"
+            },
+            "env": {
+              "title": "额外环境变量",
+              "description": "每项写成一个 KEY=VALUE；同名的环境变量会覆盖继承值。"
+            }
+          }
+        },
+        "typescriptPath": {
+          "title": "TypeScript SDK 路径",
+          "description": "仅手动模式生效。填写 TypeScript SDK 的包根目录、lib 目录或 lib/tsserver.js。留空表示未配置，不会自动回退。"
+        }
+      }
+    }
+  }
+}

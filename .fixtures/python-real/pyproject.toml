@@ -1,0 +1,10 @@
+[project]
+requires-python = ">=3.9"
+name = "python-shop"
+version = "0.1.0"
+description = "启动管理 v2 的 Python 扩展性夹具"
+dependencies = ["fastapi", "uvicorn"]
+
+[project.scripts]
+serve = "app.main:app"
+worker = "app.worker:run"

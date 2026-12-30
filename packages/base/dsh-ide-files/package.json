@@ -1,0 +1,109 @@
+{
+  "name": "@zhangzhian/dsh-ide-files",
+  "version": "0.10.0",
+  "type": "module",
+  "description": "dsh-ide 的文件组件：文件树 + 对话区文件页签（预览/固定）+ 编辑器与预览",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "files",
+    "editor",
+    "explorer"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhanglaian/dsh-ide.git",
+    "directory": "packages/base/dsh-ide-files"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "lib",
+    "client",
+    "locale",
+    "README.md",
+    "README.en.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "node ../../../scripts/check-css-templates.mjs src/client/styles.ts src/client/keymap/settings/styles.ts && node -e \"require('node:fs').rmSync('client',{recursive:true,force:true})\" && tsc -p tsconfig.json && tsc -p tsconfig.client.json && tsdown && node scripts/copy-sheet-css.mjs",
+    "watch": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json",
+    "prepublishOnly": "pnpm run build",
+    "test": "pnpm build && node ../../../scripts/check-css-templates.mjs src/client/keymap/settings/styles.ts && tsc -p tsconfig.json && tsc -p tsconfig.client.json --noEmit false --outDir .scratch/client --rootDir src && node --test test/*.test.mjs test/client/*.test.mjs"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.3",
+    "@codemirror/commands": "^6.7.1",
+    "@codemirror/lang-css": "^6.3.0",
+    "@codemirror/lang-html": "^6.4.9",
+    "@codemirror/lang-java": "^6.0.2",
+    "@codemirror/lang-javascript": "^6.2.2",
+    "@codemirror/lang-json": "^6.0.1",
+    "@codemirror/lang-markdown": "^6.3.1",
+    "@codemirror/lang-python": "^6.1.6",
+    "@codemirror/lang-yaml": "^6.1.1",
+    "@codemirror/language": "^6.10.8",
+    "@codemirror/legacy-modes": "^6.4.2",
+    "@codemirror/lint": "^6.9.7",
+    "@codemirror/search": "^6.5.8",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.36.1",
+    "@fortune-sheet/react": "1.0.4",
+    "@lezer/highlight": "^1.2.5",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "@zhangzhian/dsh-ide-shared": "workspace:*",
+    "dompurify": "^3.2.3",
+    "exceljs": "4.4.0",
+    "github-slugger": "^2.0.0",
+    "mermaid": "^11.4.1"
+  },
+  "engines": {
+    "dsh": "*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-api-gateway": "*",
+    "@deepseek-ai/dsh-api-workspace-files": "*",
+    "@deepseek-ai/dsh-client-ui-conversation": "*",
+    "@deepseek-ai/dsh-client-ui-primitives": "*",
+    "@deepseek-ai/dsh-client-ui-sidebar-files": "*",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": "*",
+    "@deepseek-ai/dsh-client-shortcuts": "*",
+    "@deepseek-ai/dsh-client-ui-slots": "*",
+    "@deepseek-ai/dsh-fs": "*",
+    "@deepseek-ai/dsh-host-webserver": "*",
+    "@deepseek-ai/dsh-sandbox": "*",
+    "@deepseek-ai/dsh-sandbox-policy": "*",
+    "@deepseek-ai/dsh-session": "*",
+    "@deepseek-ai/dsh-typert-protocol": "*",
+    "@deepseek-ai/schemastery": "~3.18.4"
+  },
+  "devDependencies": {
+    "@types/react": "~18.3.1",
+    "react": "^18.3.1",
+    "tsdown": "^0.23.0",
+    "typescript": "^5.9.0"
+  },
+  "homepage": "https://dshremote.cn",
+  "bugs": {
+    "url": "https://github.com/zhanglaian/dsh-ide/issues"
+  }
+}

@@ -1,0 +1,68 @@
+/**
+ * `dsh-ide-build-gradle` 的中文文案（票 04 补全面板全量）。
+ *
+ * 键位联合来自这里：8 种语言的字典都必须与它完全一致（仓库根 `test/locale.test.mjs`）。
+ * 文案口径与 Maven 工具窗一致：动作写动词（刷新 / 重试）、状态写结果（已启动 / 失败），
+ * 参数用 `{p1}` 模板占位（宿主给的路径 / 原因不拼进句子）。
+ */
+export const zh = {
+  'tab.gradle': 'Gradle',
+  'gradle.title': 'Gradle',
+  'gradle.version': 'Gradle {p1}',
+  'gradle.reload': '刷新',
+  'gradle.reloadTask': '刷新 Gradle 项目',
+'gradle.expandAll': '展开全部',
+'gradle.collapseAll': '收起全部',
+'gradle.offline': '离线模式（--offline）',
+'gradle.settings': 'Gradle 设置',
+'gradle.more': '更多操作',
+'gradle.resolving': '正在解析依赖…',
+'gradle.resolve.failed': '依赖解析失败：{p1}',
+'gradle.offline.failed': '离线开关保存失败：{p1}',
+'gradle.daemons.title': 'Gradle 守护进程',
+'gradle.daemons.close': '关闭',
+'gradle.daemons.loading': '正在读取守护进程状态…',
+'gradle.daemons.empty': '没有输出',
+'gradle.daemons.stop': '停止守护进程',
+'gradle.daemons.status': '守护进程状态…',
+  'gradle.loading': '正在加载 Gradle 模型…',
+  'gradle.tasks': '任务',
+  'gradle.tasks.empty': '这个工程没有可展示的 Gradle 任务',
+  'gradle.dependencies': '依赖',
+  'gradle.empty.notConfigured': '这个工程还没有配置 Gradle',
+  'gradle.empty.download': '下载 Gradle',
+  'gradle.empty.downloading': '正在下载 Gradle…',
+  'gradle.empty.downloaded': 'Gradle 已就绪，正在重新加载…',
+  'gradle.empty.downloadFailed': '下载失败：{p1}',
+  'gradle.empty.choosePath': '选择 Gradle 路径',
+  'gradle.empty.openSettings': '打开设置',
+  'gradle.empty.noProjectConfig': '当前环境没有项目配置入口（没装工作台）',
+  'gradle.error.retry': '重试',
+  'gradle.error.viewOutput': '查看输出',
+  'gradle.error.clientHost': '客户端还没连上宿主',
+  'gradle.error.unknown': 'Gradle 模型加载失败（宿主没有给出原因）',
+  'gradle.run': '执行任务',
+  'gradle.run.started': '已启动 Gradle：{p1}',
+  'gradle.run.failed': '执行失败：{p1}',
+  'action.execute': '执行',
+  'action.executeFailed': '执行失败',
+  'action.noTask': '先在 Gradle 工具窗选中一个任务',
+  'action.replayMissing': '找不到这条 Gradle 执行的记录（可能来自别的工作区，或已被清理）',
+  'gradle.copy.failed': '复制失败：{p1}',
+  'gradle.context.run': '运行任务',
+  'gradle.context.copyPath': '复制任务路径',
+  'gradle.context.copyCli': '复制为 CLI',
+  'gradle.context.reveal': '在 build.gradle 中定位',
+  'gradle.context.revealUnavailable': '没装文件插件，无法打开 build.gradle',
+  'gradle.context.revealMissing': '项目里没有可定位的构建文件',
+  'gradle.context.refresh': '刷新',
+  'gradle.deps.none': '这个工程没有 compileClasspath / runtimeClasspath 这类依赖视图',
+  'gradle.deps.notResolvable': '{p1} 不能解析（没有可展示的依赖）',
+  'gradle.deps.loading': '正在解析依赖…',
+  'gradle.deps.failed': '依赖解析失败：{p1}',
+  'gradle.deps.empty': '{p1} 没有解析出依赖',
+  'gradle.deps.truncated': '依赖条数超过上限，只显示前一部分',
+} as const
+
+/** 本插件的文案键（其余语言按它对齐）。 */
+export type BuildGradleLocaleKey = keyof typeof zh

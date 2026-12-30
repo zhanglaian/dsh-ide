@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Vue SFC 言語サポート",
+    "description": "Volar 言語サービス（補完・ジャンプ・参照・診断など）。プロジェクトの TypeScript バージョンを優先します。"
+  }
+}

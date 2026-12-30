@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Vue-SFC-Sprachunterstützung",
+    "description": "Volar-Sprachdienst (Vervollständigung, Navigation, Referenzen, Diagnose und mehr), bevorzugt die TypeScript-Version des Projekts."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "@zhangzhian/dsh-ide-languages",
+  "version": "0.10.0",
+  "type": "module",
+  "description": "dsh-ide 语言平台 v2 内核：语言与 Provider 注册表、Feature/角色解析器、Feature Gateway、manifest 对账与版本协商、权限端口、客户端编辑器语言注册表与 Fake Provider Harness",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "languages",
+    "devtools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhanglaian/dsh-ide.git",
+    "directory": "packages/base/dsh-ide-languages"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "lib",
+    "client",
+    "locale"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./client/client.js",
+    "./testing": {
+      "types": "./lib/types/testing/index.d.ts",
+      "default": "./lib/testing/index.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('client',{recursive:true,force:true})\" && tsc -p tsconfig.json && tsc -p tsconfig.client.json && tsdown",
+    "watch": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json",
+    "prepublishOnly": "pnpm run build",
+    "test": "tsc -p tsconfig.json && tsc -p tsconfig.client.json && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@zhangzhian/dsh-ide-shared": "workspace:*"
+  },
+  "engines": {
+    "dsh": "*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "tsdown": "^0.23.0",
+    "typescript": "^5.9.0"
+  },
+  "homepage": "https://dshremote.cn",
+  "bugs": {
+    "url": "https://github.com/zhanglaian/dsh-ide/issues"
+  }
+}

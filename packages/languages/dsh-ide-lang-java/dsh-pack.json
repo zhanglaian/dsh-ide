@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "minPlatformVersion": "2.0.0",
+  "id": "java",
+  "name": "Java",
+  "languages": [
+    {
+      "id": "java",
+      "name": "Java",
+      "extensions": [".java"]
+    }
+  ],
+  "editor": [
+    {
+      "id": "java-editor",
+      "languageId": "java",
+      "syntax": true,
+      "snippets": ["snippets/java.json"]
+    }
+  ],
+  "providers": [
+    {
+      "id": "jdtls",
+      "role": "language-server",
+      "name": "jdtls",
+      "scope": "language",
+      "languages": ["java"],
+      "features": [
+        { "id": "definition", "version": 1 },
+        { "id": "declaration", "version": 1 },
+        { "id": "typeDefinition", "version": 1 },
+        { "id": "references", "version": 1 },
+        { "id": "implementation", "version": 1 },
+        { "id": "hover", "version": 1 },
+        { "id": "completion", "version": 1 },
+        { "id": "documentSymbols", "version": 1 },
+        { "id": "workspaceSymbols", "version": 1 },
+        { "id": "diagnostics", "version": 1 },
+        { "id": "rename", "version": 1 },
+        { "id": "codeActions", "version": 1 },
+        { "id": "callHierarchyPrepare", "version": 1 },
+        { "id": "callHierarchyIncomingCalls", "version": 1 },
+        { "id": "callHierarchyOutgoingCalls", "version": 1 },
+        { "id": "typeHierarchyPrepare", "version": 1 },
+        { "id": "typeHierarchySupertypes", "version": 1 },
+        { "id": "typeHierarchySubtypes", "version": 1 }
+      ],
+      "priority": 100,
+      "activation": { "lazy": true },
+      "settingsSchema": "settings/jdtls.schema.json"
+    },
+    {
+      "id": "jdi",
+      "role": "debug-adapter",
+      "name": "Java built-in JDI",
+      "scope": "language",
+      "languages": ["java"],
+      "capabilities": ["attach", "evaluate", "hotSwap"],
+      "targetKinds": ["process"]
+    },
+    {
+      "id": "locator",
+      "role": "debug-locator",
+      "name": "Java debug locator",
+      "scope": "language",
+      "languages": ["java"],
+      "capabilities": ["locate"]
+    },
+    {
+      "id": "run",
+      "role": "run",
+      "name": "Java run",
+      "scope": "workspace",
+      "capabilities": ["templates", "prepare", "resolveArgv"]
+    },
+    {
+      "id": "test",
+      "role": "test",
+      "name": "Java tests",
+      "scope": "language",
+      "languages": ["java"],
+      "capabilities": ["discover", "run", "rerunFailed"],
+      "availability": "auto",
+      "settingsSchema": "settings/test.schema.json"
+    }
+  ],
+  "permissions": ["project.read", "process.exec"]
+}

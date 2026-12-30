@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "minPlatformVersion": "2.0.0",
+  "id": "node",
+  "name": "Node.js runtime",
+  "providers": [
+    {
+      "id": "run",
+      "name": "Node.js run",
+      "role": "run",
+      "scope": "workspace",
+      "capabilities": ["templates", "resolveArgv"]
+    },
+    {
+      "id": "toolchain",
+      "name": "Node.js toolchain",
+      "role": "toolchain",
+      "scope": "global",
+      "capabilities": ["resolve", "inspect"]
+    }
+  ],
+  "permissions": ["project.read", "process.exec"]
+}

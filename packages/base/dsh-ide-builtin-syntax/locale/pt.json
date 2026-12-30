@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sintaxe integrada",
+    "description": "Realce de sintaxe do CodeMirror e metadados de edição para formatos de arquivo comuns sem um pacote de linguagem dedicado, registrados pela superfície do Language Platform v2."
+  }
+}

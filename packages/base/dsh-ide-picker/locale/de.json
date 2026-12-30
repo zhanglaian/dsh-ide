@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Integriertes Verzeichnis-Browsing-Backend",
+    "description": "Stellt Auflistung und Erstellung von Verzeichnissen für den integrierten Picker bereit. Wartet auf die Freigabe des Seams, statt bei einem Live-Update zu scheitern."
+  }
+}

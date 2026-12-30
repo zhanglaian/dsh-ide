@@ -1,0 +1,80 @@
+{
+  "name": "@zhangzhian/dsh-ide-runtime-node",
+  "version": "0.10.0",
+  "type": "module",
+  "description": "Node 运行时：Node 运行时与包管理器探测、运行贡献与 CDP 调试适配器。",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "node",
+    "runtime",
+    "javascript",
+    "devtools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhanglaian/dsh-ide.git",
+    "directory": "packages/runtimes/dsh-ide-runtime-node"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "lib",
+    "dsh-pack.json",
+    "client",
+    "locale",
+    "cordis.patch.yml",
+    "icon.svg"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./dsh-pack.json": "./dsh-pack.json"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('client',{recursive:true,force:true})\" && tsc -p tsconfig.json && tsc -p tsconfig.client.json && tsdown",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json",
+    "prepublishOnly": "pnpm run build",
+    "test": "tsc -p tsconfig.json && tsc -p tsconfig.client.json --noEmit false --outDir .scratch/client --rootDir src && node --test test/anchors.test.mjs && node test/node.test.mjs && node test/node-live.test.mjs && node test/node-lifecycle.test.mjs && node test/node-identity.test.mjs && node --test test/cdp-backend.test.mjs && node --test test/cdp-breakpoints.test.mjs && node --test test/sourcemap.test.mjs && node --test test/browser-cdp.test.mjs && node --test test/node-debug.test.mjs && node --test test/client/*.test.mjs && node --test test/v2.test.mjs",
+    "watch": "tsdown --watch"
+  },
+  "dependencies": {
+    "@zhangzhian/dsh-ide-shared": "workspace:^"
+  },
+  "engines": {
+    "dsh": "*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-fs": "*",
+    "@deepseek-ai/dsh-subprocess": "*",
+    "@deepseek-ai/dsh-client-ui-slots": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "typescript": "^5.9.0",
+    "tsdown": "^0.23.0"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "icon": "./icon.svg",
+  "homepage": "https://dshremote.cn",
+  "bugs": {
+    "url": "https://github.com/zhanglaian/dsh-ide/issues"
+  }
+}

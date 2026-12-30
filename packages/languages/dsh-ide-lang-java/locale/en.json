@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Java language support",
+    "description": "jdtls language service (completion, navigation, references, diagnostics and more), run configurations, gutter anchors and environment checks."
+  }
+}

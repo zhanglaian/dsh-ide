@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Built-in syntax",
+    "description": "CodeMirror syntax highlighting and editing metadata for common file formats without a dedicated language pack, registered through the Language Platform v2 editor language surface."
+  }
+}

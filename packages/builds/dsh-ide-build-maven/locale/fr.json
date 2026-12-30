@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prise en charge du build Maven",
+    "description": "Modèle de projet, classpath, compilation, toolchain, vérifications d’environnement et la fenêtre Maven."
+  }
+}

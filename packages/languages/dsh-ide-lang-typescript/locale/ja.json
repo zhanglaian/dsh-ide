@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "TypeScript / JavaScript 言語サポート",
+    "description": "tsserver 言語サービス（補完・ジャンプ・参照・診断など）、tsconfig の認識、実行と型チェック。"
+  }
+}

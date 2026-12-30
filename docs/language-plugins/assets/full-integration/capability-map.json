@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "mode": "architecture",
+  "template_type": "architecture",
+  "style": 1,
+  "quality_profile": "standard",
+  "width": 1400,
+  "height": 1010,
+  "title": "Java 级语言接入：功能全景与协作关系",
+  "subtitle": "语言包 / 构建包只做声明与业务实现；LSP 会话、执行、调试会话、测试 UI、权限与安装由平台统一承载",
+  "containers": [
+    {
+      "id": "lane-a",
+      "x": 40,
+      "y": 124,
+      "width": 1320,
+      "height": 140,
+      "label": "A · 语言智能（编辑器 ↔ LSP）",
+      "subtitle": "平台负责 LSP 会话与 DTO 映射；语言包只定位并声明启动规格；build 包的 lspSettings 注入语言服务",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "lane-b",
+      "x": 40,
+      "y": 280,
+      "width": 1320,
+      "height": 140,
+      "label": "B · 构建与工具链（build-* + toolchain）",
+      "subtitle": "独立于语言包：同一语言可换 Maven / Gradle；classpath / compile 供运行与测试，lspSettings 注入语言服务",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "lane-c",
+      "x": 40,
+      "y": 436,
+      "width": 1320,
+      "height": 140,
+      "label": "C · 运行（RunProvider + 运行领域 + 锚点）",
+      "subtitle": "prepare 经 build 端口编译；resolveArgv 注入 toolchain / debug 参数；进程、日志、端口、停止重跑由平台管",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "lane-d",
+      "x": 40,
+      "y": 592,
+      "width": 1320,
+      "height": 140,
+      "label": "D · 调试（locator → adapter → 调试后端）",
+      "subtitle": "场景由 DebugScenario 描述（launch / attach + prelaunch）；能力按后端真实支持声明；断点 / 步进 / 变量 UI 由平台提供",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "lane-e",
+      "x": 40,
+      "y": 748,
+      "width": 1320,
+      "height": 140,
+      "label": "E · 测试（TestProvider）",
+      "subtitle": "discover 只读发现；run 经执行端口调用测试框架并解析报告；编辑器测试 gutter 与状态由平台渲染",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a1",
+      "x": 65,
+      "y": 188,
+      "width": 200,
+      "height": 60,
+      "label": "编辑器 / 大纲 / 问题",
+      "sublabel": "平台 UI",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a2",
+      "x": 315,
+      "y": 188,
+      "width": 220,
+      "height": 60,
+      "label": "平台语言内核",
+      "sublabel": "feature 解析 · LSP 会话 · 握手",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a3",
+      "x": 585,
+      "y": 188,
+      "width": 230,
+      "height": 60,
+      "label": "language-server provider",
+      "sublabel": "resolveServer · features",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "a4",
+      "x": 865,
+      "y": 188,
+      "width": 220,
+      "height": 60,
+      "label": "jdtls / 目标 LSP",
+      "sublabel": "stdio · 初始化握手",
+      "fill": "#fff7ed",
+      "stroke": "#fdba74"
+    },
+    {
+      "id": "a5",
+      "x": 1135,
+      "y": 188,
+      "width": 200,
+      "height": 60,
+      "label": "结果回编辑器",
+      "sublabel": "补全 / 跳转 / 诊断 / 重构",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "b1",
+      "x": 65,
+      "y": 344,
+      "width": 200,
+      "height": 60,
+      "label": "项目 / 构建文件",
+      "sublabel": "pom.xml / build.gradle / …",
+      "fill": "#fff7ed",
+      "stroke": "#fdba74"
+    },
+    {
+      "id": "b2",
+      "x": 315,
+      "y": 344,
+      "width": 230,
+      "height": 60,
+      "label": "build / toolchain provider",
+      "sublabel": "projectModel · classpath · compile",
+      "fill": "#ecfdf5",
+      "stroke": "#6ee7b7"
+    },
+    {
+      "id": "b3",
+      "x": 585,
+      "y": 344,
+      "width": 230,
+      "height": 60,
+      "label": "平台构建 / 工具链端口",
+      "sublabel": "classpath · compile · lspSettings",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "b4",
+      "x": 865,
+      "y": 344,
+      "width": 220,
+      "height": 60,
+      "label": "mvn / gradle / 目标工具",
+      "sublabel": "解析依赖 · 编译 · 安装",
+      "fill": "#fff7ed",
+      "stroke": "#fdba74"
+    },
+    {
+      "id": "b5",
+      "x": 1135,
+      "y": 344,
+      "width": 200,
+      "height": 60,
+      "label": "结果供给",
+      "sublabel": "语言服务 / 运行 / 测试",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "c1",
+      "x": 65,
+      "y": 500,
+      "width": 200,
+      "height": 60,
+      "label": "运行入口",
+      "sublabel": "gutter ▶ · 运行面板 · 任务",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "c2",
+      "x": 315,
+      "y": 500,
+      "width": 230,
+      "height": 60,
+      "label": "RunProvider + 运行锚点",
+      "sublabel": "templates · prepare · resolveArgv",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "c3",
+      "x": 585,
+      "y": 500,
+      "width": 230,
+      "height": 60,
+      "label": "运行域 + 执行底座",
+      "sublabel": "runTypes/vias · toolchain · spawn",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "c4",
+      "x": 865,
+      "y": 500,
+      "width": 220,
+      "height": 60,
+      "label": "目标程序进程",
+      "sublabel": "编译产物 · 运行时 · 依赖",
+      "fill": "#fff7ed",
+      "stroke": "#fdba74"
+    },
+    {
+      "id": "c5",
+      "x": 1135,
+      "y": 500,
+      "width": 200,
+      "height": 60,
+      "label": "运行实例",
+      "sublabel": "控制台 · 端口 · 停止 / 重跑",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "d1",
+      "x": 65,
+      "y": 656,
+      "width": 200,
+      "height": 60,
+      "label": "运行 / 构建 / 测试入口",
+      "sublabel": "run / build / test 来源",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "d2",
+      "x": 315,
+      "y": 656,
+      "width": 230,
+      "height": 60,
+      "label": "debug-locator",
+      "sublabel": "生成 launch / attach + prelaunch",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "d3",
+      "x": 585,
+      "y": 656,
+      "width": 230,
+      "height": 60,
+      "label": "debug-adapter",
+      "sublabel": "resolveAdapter / createBackend",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "d4",
+      "x": 865,
+      "y": 656,
+      "width": 220,
+      "height": 60,
+      "label": "DAP 适配器 / 进程内后端",
+      "sublabel": "JDI · debugpy · dlv · lldb-dap",
+      "fill": "#faf5ff",
+      "stroke": "#d8b4fe"
+    },
+    {
+      "id": "d5",
+      "x": 1135,
+      "y": 656,
+      "width": 200,
+      "height": 60,
+      "label": "被调试进程 / 浏览器",
+      "sublabel": "断点 · 步进 · 变量 · 热替换",
+      "fill": "#fff7ed",
+      "stroke": "#fdba74"
+    },
+    {
+      "id": "e1",
+      "x": 65,
+      "y": 812,
+      "width": 200,
+      "height": 60,
+      "label": "测试入口 / 测试项",
+      "sublabel": "文件 · 用例 · 失败重跑",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "e2",
+      "x": 315,
+      "y": 812,
+      "width": 230,
+      "height": 60,
+      "label": "test provider",
+      "sublabel": "discover · run · rerunFailed",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "e3",
+      "x": 585,
+      "y": 812,
+      "width": 230,
+      "height": 60,
+      "label": "执行 + 工作区端口",
+      "sublabel": "process.exec · project.read",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "e4",
+      "x": 865,
+      "y": 812,
+      "width": 220,
+      "height": 60,
+      "label": "测试运行器",
+      "sublabel": "JUnit · pytest · vitest · 目标框架",
+      "fill": "#fff7ed",
+      "stroke": "#fdba74"
+    },
+    {
+      "id": "e5",
+      "x": 1135,
+      "y": 812,
+      "width": 200,
+      "height": 60,
+      "label": "结果 / 报告",
+      "sublabel": "passed / failed / skipped",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    }
+  ],
+  "arrows": [
+    {
+      "id": "a1a2",
+      "source": "a1",
+      "target": "a2",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a2a3",
+      "source": "a2",
+      "target": "a3",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a3a4",
+      "source": "a3",
+      "target": "a4",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a4a5",
+      "source": "a4",
+      "target": "a5",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "b1b2",
+      "source": "b1",
+      "target": "b2",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "b2b3",
+      "source": "b2",
+      "target": "b3",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "b3b4",
+      "source": "b3",
+      "target": "b4",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "b4b5",
+      "source": "b4",
+      "target": "b5",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "c1c2",
+      "source": "c1",
+      "target": "c2",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "c2c3",
+      "source": "c2",
+      "target": "c3",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "c3c4",
+      "source": "c3",
+      "target": "c4",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "c4c5",
+      "source": "c4",
+      "target": "c5",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "d1d2",
+      "source": "d1",
+      "target": "d2",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "d2d3",
+      "source": "d2",
+      "target": "d3",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "d3d4",
+      "source": "d3",
+      "target": "d4",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "d4d5",
+      "source": "d4",
+      "target": "d5",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "e1e2",
+      "source": "e1",
+      "target": "e2",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "e2e3",
+      "source": "e2",
+      "target": "e3",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "e3e4",
+      "source": "e3",
+      "target": "e4",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "e4e5",
+      "source": "e4",
+      "target": "e5",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    }
+  ],
+  "footer": "颜色：灰 = 平台已有 · 蓝 = 语言包(lang-*) 实现 · 绿 = 构建/工具链包(build-*) 实现 · 紫 = 调试后端（外部 DAP 或内核扩展）· 橙 = 外部工具 / 进程",
+  "footer_x": 45,
+  "footer_y": 960
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH IDE",
+    "description": "Das DSH-IDE-Basisbundle: Dateien, Git, Ausführungssteuerung, Arbeitsbereich, Terminal und IDE-Konfiguration."
+  }
+}

@@ -1,0 +1,13 @@
+packages:
+  - .
+  - packages/*/*
+
+autoInstallPeers: false
+
+minimumReleaseAgeExclude:
+  - '@zhangzhian/dsh-remote@0.8.1 || 0.8.2 || 0.8.3'
+
+nodeLinker: hoisted
+
+patchedDependencies:
+  '@fortune-sheet/react@1.0.4': patches/@fortune-sheet__react@1.0.4.patch

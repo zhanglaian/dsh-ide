@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DSH_INSTALL: /tmp/dsh-install
+      PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN: "false"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.6.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install DSH runtime for dev links
+        run: |
+          mkdir -p "$DSH_INSTALL"
+          cd "$DSH_INSTALL"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund --ignore-scripts @deepseek-ai/dsh@0.4.0-rc.1
+          echo "$DSH_INSTALL/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test

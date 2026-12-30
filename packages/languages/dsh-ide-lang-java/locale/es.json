@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Soporte de lenguaje Java",
+    "description": "Servicio de lenguaje jdtls (autocompletado, navegación, referencias, diagnósticos y más), configuraciones de ejecución, anclas del gutter y comprobaciones de entorno."
+  }
+}

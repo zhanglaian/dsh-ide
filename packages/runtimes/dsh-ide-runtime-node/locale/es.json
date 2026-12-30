@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Runtime de Node",
+    "description": "Detección del runtime de Node y del gestor de paquetes, contribuciones de ejecución, comprobaciones de entorno y adaptador de depuración CDP."
+  }
+}

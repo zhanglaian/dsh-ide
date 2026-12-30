@@ -1,0 +1,52 @@
+{
+  "name": "dsh-plugins",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/dev-link.mjs",
+    "dev-link": "node scripts/dev-link.mjs",
+    "profile-link": "node scripts/profile-link.mjs",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test && node --test test/*.test.mjs",
+    "test:terminal-links": "node scripts/smoke-terminal-links.mjs",
+    "readme:sync": "node scripts/sync-readme.mjs",
+    "archive": "node scripts/deprecate-package.mjs",
+    "release": "node scripts/publish.mjs",
+    "release:status": "node scripts/release-status.mjs",
+    "publish-auth": "node scripts/setup-publish-auth.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@deepseek-ai/dsh-client-locale": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-store": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-ui-context-menu": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-ui-layout": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-ui-session": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-ui-settings": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-ui-sidebar-files": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-ui-workspace": "0.2.2-rc.3",
+    "@types/node": "^26.6.2",
+    "@types/react": "~18.3.1",
+    "@types/react-dom": "~18.3.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsdown": "^0.23.0",
+    "typescript": "^5.9.0",
+    "unrun": "0.3.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhanglaian/dsh-ide.git"
+  },
+  "homepage": "https://dshremote.cn",
+  "bugs": {
+    "url": "https://github.com/zhanglaian/dsh-ide/issues"
+  }
+}

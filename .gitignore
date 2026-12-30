@@ -1,0 +1,71 @@
+node_modules/
+*.log
+.DS_Store
+
+# 编辑器 / 系统垃圾
+.idea/
+*.iml
+*.swp
+Thumbs.db
+
+# 编译中间产物（tsc --incremental / 补丁残留）
+*.tsbuildinfo
+
+# e2e 脚本的临时覆盖层（正常会自动删；进程被强杀时兜底忽略）
+.e2e-*.patch.yml
+*.orig
+*.rej
+
+# 构建产物：lib/ 来自 tsc，client/ 来自 tsdown，都可以用 pnpm build 重新生成
+packages/*/*/lib/
+packages/*/*/client/
+
+# 发布预演（scripts/publish.mjs）打出来的 tarball：看完成分就扔，别进仓库。
+.publish/
+
+# 验收夹具跑 Maven 时会生成 target/。
+# ⚠️ 只忽略 boot-shop 的：cloud-shop 里那个 target/ 是**故意留的诱饵**
+#    （验证"target 里的旧副本不该被当成模块"），要跟着仓库走。
+.fixtures/boot-shop/**/target/
+
+# 示例工程被 jdtls 导入后会就地生 Eclipse 工程描述（.project / .classpath / .settings/）。
+# 它们是语言服务的缓存，不是夹具内容：忽略掉，别每次开 Java 语言服务都脏工作区。
+.fixtures/**/.project
+.fixtures/**/.classpath
+.fixtures/**/.settings/
+
+# 本地草稿、探针与验收记录：只留在本机，不跟踪，也不进入公开仓库。
+/.scratch/
+
+# 客户端测试的编译中间产物：`pnpm test` 会把 src/client 编到 <包>/.scratch/client/，
+# 只为让 node --test 能 import。**每次跑测试都重新生成**，不该进仓库
+# （提交过一次，66 个文件混进历史）。
+packages/*/*/.scratch/
+
+# 端到端冒烟的临时截图/中间产物（scripts/smoke-terminal-links.mjs 等）：看完就扔，不进仓库
+.tmp/
+
+# 临时打包产物（tsdown 直接用默认 outDir 时会出现）：正式产物是 lib/ 与 client/
+packages/*/*/dist/
+
+# 项目级缓存（类比 .idea）：启动管理 v2 的扫描缓存 + 自动化任务进度。
+# 用户 2026-11-16 指定：缓存放工作区 .dshremote/，不进 git。
+.dshremote/
+
+# AgentTeams 团队运行时状态（看板/收件箱/内存态；协作临时产物，不进仓库）。
+.agent-teams/
+
+# Rust 扫描器（f4dfacc 已下线，源码不在 HEAD）：target/ 是 cargo 编译缓存，
+# scanner/ 是本地构建出来的二进制（发布走 optionalDependencies 平台包）。
+# 别用 `git ls-files` 判它们是否过期 —— 忽略规则本来就只对未跟踪文件生效，
+# 「0 个跟踪文件」正是它们该有的状态；删了规则，旧工作区的 1.1G 缓存就会
+# 重新出现在 `git status` 里（2026-11-20 就是这么冒出 20466 个文件的）。
+rust/target/
+packages/base/dsh-ide-runs/scanner/
+
+# 本地演示栈的临时 patch（端口每次启动都变，按控制台输出生成）
+dev.remote.stack.patch.yml
+
+# Agent 工作树（Agent Teams / 多票并行时的 checkout）：每张票一个独立 worktree，
+# 是本地协作产物，不是仓库内容，不该出现在任何 checkout 的 git status 里。
+.agents/

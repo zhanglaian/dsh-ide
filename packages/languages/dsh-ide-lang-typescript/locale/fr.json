@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prise en charge des langages TypeScript / JavaScript",
+    "description": "Service de langage tsserver (complétion, navigation, références, diagnostics, etc.), prise en compte de tsconfig, exécution et vérification des types."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "type": "object",
+  "title": "Vue tests (Vitest)",
+  "description": "Settings for the Vue test provider. Vitest is executed through the host execution port (process.exec).",
+  "properties": {
+    "runner": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "node",
+        "node_modules/vitest/vitest.mjs"
+      ],
+      "description": "Launcher argv prefix placed before every Vitest CLI invocation (for example [\"pnpm\", \"exec\", \"vitest\"] or [\"node\", \"tools/vitest.mjs\"]). Each entry is a separate argv element, never passed through a shell. The default [\"node\", \"node_modules/vitest/vitest.mjs\"] falls back once to [\"npx\", \"--no-install\", \"vitest\"] when the local vitest.mjs entry is missing."
+    },
+    "discoverArgs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "list",
+        "--json",
+        "--staticParse",
+        "--includeTaskLocation"
+      ],
+      "description": "Arguments for test discovery. The first entry must be the Vitest subcommand (default \"list\"). The requested uri is inserted after the subcommand as one positional filter argument, before the remaining flags; extraArgs follow the remaining flags."
+    },
+    "runArgs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "run",
+        "--reporter=json",
+        "--includeTaskLocation"
+      ],
+      "description": "Arguments for a test run; the first entry must be the Vitest subcommand (default \"run\"). Selected file paths, and \"-t <pattern>\" for selected test ids, are appended as separate arguments after extraArgs."
+    },
+    "extraArgs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Extra arguments appended for both discovery and runs (after discoverArgs/runArgs and before any selected test ids or -t pattern). Each entry is a separate argv element."
+    },
+    "timeoutMs": {
+      "type": "number",
+      "default": 120000,
+      "description": "Execution timeout in milliseconds (per Vitest invocation). Non-positive, non-finite or non-numeric values are ignored at runtime."
+    }
+  },
+  "additionalProperties": false,
+  "i18n": {
+    "zh": {
+      "title": "Vue 测试（Vitest）",
+      "description": "配置 Vue 测试的 Vitest 启动命令、发现 / 运行参数和超时。",
+      "properties": {
+        "runner": {
+          "title": "Vitest 启动命令",
+          "description": "每次调用 Vitest 时放在最前面的 argv 前缀，例如 [\"pnpm\", \"exec\", \"vitest\"] 或 [\"node\", \"tools/vitest.mjs\"]；每项作为独立参数传递，不经过 shell。"
+        },
+        "discoverArgs": {
+          "title": "测试发现参数",
+          "description": "传给 Vitest 的发现参数。第一项是 Vitest 子命令（默认 list），请求的文件路径会插在子命令之后。"
+        },
+        "runArgs": {
+          "title": "测试运行参数",
+          "description": "传给 Vitest 的运行参数。第一项是 Vitest 子命令（默认 run），选中的文件或测试会在末尾追加。"
+        },
+        "extraArgs": {
+          "title": "额外测试参数",
+          "description": "同时追加到发现与运行命令的参数，每项作为独立 argv 元素。"
+        },
+        "timeoutMs": {
+          "title": "测试超时（毫秒）",
+          "description": "单次 Vitest 调用的超时时间（毫秒）；非正数或非法值在运行时忽略。"
+        }
+      }
+    }
+  }
+}

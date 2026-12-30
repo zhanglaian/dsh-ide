@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "組み込み構文",
+    "description": "専用の言語パックがない一般的なファイル形式に、Language Platform v2 のエディター言語登録面を通じて CodeMirror の構文ハイライトと編集メタデータを提供します。"
+  }
+}

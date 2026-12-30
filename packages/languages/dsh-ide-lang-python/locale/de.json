@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Python-Sprachunterstützung",
+    "description": "pyright-Sprachdienst (Vervollständigung, Navigation, Referenzen, Diagnose und mehr), Erkennung von Interpreter und virtueller Umgebung, Ausführung, Debugging und Umgebungsprüfungen."
+  }
+}

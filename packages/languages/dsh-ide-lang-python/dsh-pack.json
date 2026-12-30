@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "minPlatformVersion": "2.0.0",
+  "id": "python",
+  "name": "Python",
+  "languages": [
+    {
+      "id": "python",
+      "name": "Python",
+      "extensions": [".py", ".pyi"]
+    }
+  ],
+  "editor": [
+    {
+      "id": "python-editor",
+      "languageId": "python",
+      "syntax": true,
+      "snippets": ["snippets/python.json"]
+    }
+  ],
+  "providers": [
+    {
+      "id": "pyright",
+      "role": "language-server",
+      "name": "Python language server",
+      "scope": "language",
+      "languages": ["python"],
+      "settingsSchema": "settings/pyright.schema.json",
+      "features": [
+        { "id": "definition", "version": 1 },
+        { "id": "declaration", "version": 1 },
+        { "id": "typeDefinition", "version": 1 },
+        { "id": "implementation", "version": 1 },
+        { "id": "references", "version": 1 },
+        { "id": "hover", "version": 1 },
+        { "id": "completion", "version": 1 },
+        { "id": "documentSymbols", "version": 1 },
+        { "id": "workspaceSymbols", "version": 1 },
+        { "id": "signatureHelp", "version": 1 },
+        { "id": "rename", "version": 1 },
+        { "id": "codeActions", "version": 1 },
+        { "id": "diagnostics", "version": 1 },
+        { "id": "documentHighlight", "version": 1 },
+        { "id": "callHierarchyPrepare", "version": 1 },
+        { "id": "callHierarchyIncomingCalls", "version": 1 },
+        { "id": "callHierarchyOutgoingCalls", "version": 1 }
+      ]
+    },
+    {
+      "id": "refactor",
+      "role": "language-server",
+      "name": "Python refactorings",
+      "scope": "language",
+      "languages": ["python"],
+      "features": [{ "id": "codeActions", "version": 1 }]
+    },
+    {
+      "id": "type-hierarchy",
+      "role": "native-semantic",
+      "name": "Python type hierarchy",
+      "scope": "language",
+      "languages": ["python"],
+      "features": [
+        { "id": "typeHierarchyPrepare", "version": 1 },
+        { "id": "typeHierarchySupertypes", "version": 1 },
+        { "id": "typeHierarchySubtypes", "version": 1 }
+      ]
+    },
+    {
+      "id": "ruff-format",
+      "role": "formatter",
+      "name": "Ruff formatter",
+      "scope": "language",
+      "languages": ["python"],
+      "features": [{ "id": "formatting", "version": 1 }],
+      "availability": "auto"
+    },
+    {
+      "id": "ruff-lint",
+      "role": "linter",
+      "name": "Ruff linter",
+      "scope": "language",
+      "languages": ["python"],
+      "features": [{ "id": "diagnostics", "version": 1 }],
+      "availability": "auto"
+    },
+    {
+      "id": "test",
+      "role": "test",
+      "name": "Python tests",
+      "scope": "language",
+      "languages": ["python"],
+      "capabilities": ["discover", "run", "rerunFailed"],
+      "availability": "auto",
+      "settingsSchema": "settings/test.schema.json"
+    },
+    {
+      "id": "run",
+      "role": "run",
+      "name": "Python run",
+      "scope": "language",
+      "languages": ["python"],
+      "capabilities": ["templates", "prepare", "resolveArgv"]
+    },
+    {
+      "id": "toolchain",
+      "role": "toolchain",
+      "name": "Python toolchain",
+      "scope": "language",
+      "languages": ["python"],
+      "capabilities": ["resolve", "inspect"]
+    },
+    {
+      "id": "debugpy",
+      "role": "debug-adapter",
+      "name": "Python debug adapter (debugpy)",
+      "scope": "language",
+      "languages": ["python"],
+      "capabilities": ["attach", "launch", "conditionalBreakpoints", "hitCondition", "logPoints", "evaluate"],
+      "targetKinds": ["process"]
+    },
+    {
+      "id": "debug-locator",
+      "role": "debug-locator",
+      "name": "Python debug locator",
+      "scope": "language",
+      "languages": ["python"],
+      "capabilities": ["locate"]
+    },
+    {
+      "id": "knowledge",
+      "role": "knowledge",
+      "name": "Python knowledge",
+      "scope": "language",
+      "languages": ["python"],
+      "capabilities": ["docs", "context"]
+    }
+  ],
+  "permissions": ["project.read", "process.exec", "external.read"]
+}

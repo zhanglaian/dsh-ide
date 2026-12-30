@@ -1,0 +1,77 @@
+{
+  "name": "@zhangzhian/dsh-ide-runs",
+  "version": "0.10.0",
+  "type": "module",
+  "description": "dsh-ide 的启动管理组件：运行配置 + 运行实例 + 运行日志工作台 + run_* 工具",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "runs",
+    "devtools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhanglaian/dsh-ide.git",
+    "directory": "packages/base/dsh-ide-runs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "lib",
+    "client",
+    "locale"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsdown",
+    "watch": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json",
+    "prepublishOnly": "pnpm run build",
+    "test": "tsc -p tsconfig.json && node test/tools-registration.test.mjs && node test/agent-dev-tools.test.mjs && node test/agent-toolchain-tools.test.mjs && node test/agent-run-tools.test.mjs && node test/agent-test-tools.test.mjs && node test/browser-debug-target.test.mjs && node test/dap-backend.test.mjs && node test/dap-breakpoints-enhance.test.mjs && node test/debug-enhance.test.mjs && node test/debug-breakpoint-store.test.mjs && node test/debug-service-enhance.test.mjs && node test/jdi-conditional-smoke.test.mjs && node test/debug-shared-redefine.test.mjs && node test/debug-v2-adapter.test.mjs && node test/dev-attach.test.mjs && node test/dev-recovery.test.mjs && node test/dev-toolchain-owner.test.mjs && node test/dev-watcher.test.mjs && node test/e2e-run-ports.test.mjs && node test/execution.test.mjs && node test/failure-diagnostics.test.mjs && node test/global-settings-catalog.test.mjs && node test/global-settings.test.mjs && node test/java-requirement.test.mjs && node test/launch-build.test.mjs && node test/launch-capability.test.mjs && node test/launch-core.test.mjs && node test/launch-failure-contract.test.mjs && node test/launch-migration.test.mjs && node test/launch-store.test.mjs && node test/launch-toolchain-issue.test.mjs && node test/launch-upgrade.test.mjs && node test/live.test.mjs && node test/prepare-build-port.test.mjs && node test/project-config.test.mjs && node test/recovery-pid.test.mjs && node test/registry-surfaces.test.mjs && node test/remote-parity.test.mjs && node test/run-config.test.mjs && node test/run-editor.test.mjs && node test/run-v2-provider.test.mjs && node test/runs.test.mjs && node test/real-python-tests.test.mjs && node test/real-java-tests.test.mjs && node test/real-java-debug-state.test.mjs && node test/real-run-language-acceptance.test.mjs && node test/test-runner.test.mjs && node test/stale-launch.test.mjs && node test/toolchain-acquisition.test.mjs && node test/toolchain-port-plugin-kinds.test.mjs && node test/toolchain-validate.test.mjs && tsc -p tsconfig.client.json --noEmit false --outDir .scratch/client --rootDir src && node --test test/client/*.test.mjs"
+  },
+  "dependencies": {
+    "@zhangzhian/dsh-ide-ports": "workspace:*",
+    "@zhangzhian/dsh-ide-shared": "workspace:*"
+  },
+  "engines": {
+    "dsh": "*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-api-workspace-files": "*",
+    "@deepseek-ai/dsh-client-ui-primitives": "*",
+    "@deepseek-ai/dsh-fs": "*",
+    "@deepseek-ai/dsh-storage-domain": "*",
+    "@deepseek-ai/dsh-subprocess": "*",
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/dsh-typert-protocol": "*",
+    "@deepseek-ai/dsh-util-values": "*",
+    "@deepseek-ai/schemastery": "~3.18.4"
+  },
+  "devDependencies": {
+    "@types/react": "~18.3.1",
+    "react": "^18.3.1",
+    "tsdown": "^0.23.0",
+    "typescript": "^5.9.0"
+  },
+  "homepage": "https://dshremote.cn",
+  "bugs": {
+    "url": "https://github.com/zhanglaian/dsh-ide/issues"
+  }
+}

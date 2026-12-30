@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Registro de puertos",
+    "description": "Convierte los puertos accesibles del host remoto en un hecho suscribible: registro verificado por TCP, rutas delimitadas y deltas SSE."
+  }
+}

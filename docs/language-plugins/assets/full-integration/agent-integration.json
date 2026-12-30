@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "mode": "architecture",
+  "template_type": "architecture",
+  "style": 1,
+  "quality_profile": "standard",
+  "width": 1500,
+  "height": 1120,
+  "title": "Agent 如何用上你的语言能力",
+  "subtitle": "Agent 不直连 LSP / 构建 / 测试 / 调试进程：工具面 → 平台 Host 服务 → 你注册的 provider；多数能力无需额外 Agent 代码",
+  "containers": [
+    {
+      "id": "agent-1",
+      "x": 40,
+      "y": 124,
+      "width": 1420,
+      "height": 140,
+      "label": "语言智能 · 7 个 Agent 工具（只读）",
+      "subtitle": "工具自动出现；有没有结果取决于你的 feature 与语言服务是否健康",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "agent-2",
+      "x": 40,
+      "y": 278,
+      "width": 1420,
+      "height": 140,
+      "label": "语言服务运维 · 语言知识",
+      "subtitle": "状态 / 日志 / 重启走 language-server；知识查询走 knowledge provider",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "agent-3",
+      "x": 40,
+      "y": 432,
+      "width": 1420,
+      "height": 140,
+      "label": "构建 · 5 个 Agent 工具",
+      "subtitle": "实现 build provider 即可；Agent 工具按角色发现 provider，不认具体语言",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "agent-4",
+      "x": 40,
+      "y": 586,
+      "width": 1420,
+      "height": 140,
+      "label": "测试 · 4 个 Agent 工具",
+      "subtitle": "实现 test provider 即可；ide_test_cancel 依赖 provider 响应取消信号",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "agent-5",
+      "x": 40,
+      "y": 740,
+      "width": 1420,
+      "height": 140,
+      "label": "运行 / 工具链 / 开发循环",
+      "subtitle": "RunProvider + 运行域 + 锚点决定可启动项；DevLoop 决定热更新；工具链 Agent 支持有平台限制",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "agent-6",
+      "x": 40,
+      "y": 894,
+      "width": 1420,
+      "height": 140,
+      "label": "调试只读 / 端口",
+      "subtitle": "调试会话与调试 UI 由平台维护；当前只开放只读快照，没有调试控制类工具",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a1l",
+      "x": 65,
+      "y": 188,
+      "width": 330,
+      "height": 60,
+      "label": "Agent 工具调用",
+      "sublabel": "7 个 ide_* 语言工具",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a1m",
+      "x": 455,
+      "y": 188,
+      "width": 430,
+      "height": 60,
+      "label": "devtoolsLanguageAgent → Feature Gateway",
+      "sublabel": "与编辑器共用同一套解析 / 归因",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a1r",
+      "x": 945,
+      "y": 188,
+      "width": 480,
+      "height": 60,
+      "label": "language-server 的 5 个 feature + 服务状态",
+      "sublabel": "diagnostics / definition / references / documentSymbols / codeActions",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "a2l",
+      "x": 65,
+      "y": 342,
+      "width": 330,
+      "height": 60,
+      "label": "Agent 工具调用",
+      "sublabel": "语言服务启停 · 知识查询",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a2m",
+      "x": 455,
+      "y": 342,
+      "width": 430,
+      "height": 60,
+      "label": "ServerStatusEndpoint · KnowledgeService",
+      "sublabel": "状态 / 日志 / 启停；聚合 docs / context",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a2r",
+      "x": 945,
+      "y": 342,
+      "width": 480,
+      "height": 60,
+      "label": "language-server 状态 · knowledge provider",
+      "sublabel": "不注册 Agent 工具；由平台统一挂载",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "a3l",
+      "x": 65,
+      "y": 496,
+      "width": 330,
+      "height": 60,
+      "label": "Agent 工具调用",
+      "sublabel": "modules / classpath / compile / status / cancel",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a3m",
+      "x": 455,
+      "y": 496,
+      "width": 430,
+      "height": 60,
+      "label": "devtoolsBuildAgent → RoleGateway.build",
+      "sublabel": "句柄按会话 + 根隔离；输出有界",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a3r",
+      "x": 945,
+      "y": 496,
+      "width": 480,
+      "height": 60,
+      "label": "build provider",
+      "sublabel": "detect · projectModel · classpath · compile；尊重取消",
+      "fill": "#ecfdf5",
+      "stroke": "#6ee7b7"
+    },
+    {
+      "id": "a4l",
+      "x": 65,
+      "y": 650,
+      "width": 330,
+      "height": 60,
+      "label": "Agent 工具调用",
+      "sublabel": "tests_list / test_run / test_result / test_cancel",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a4m",
+      "x": 455,
+      "y": 650,
+      "width": 430,
+      "height": 60,
+      "label": "RunsService.testDiscover / testRun / testCancel",
+      "sublabel": "协调器管理 runId 与有界输出",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a4r",
+      "x": 945,
+      "y": 650,
+      "width": 480,
+      "height": 60,
+      "label": "test provider",
+      "sublabel": "discover · run · rerunFailed；遵守 AbortSignal",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "a5l",
+      "x": 65,
+      "y": 804,
+      "width": 330,
+      "height": 60,
+      "label": "Agent 工具调用",
+      "sublabel": "run_* · run_config_* · dev_* · ide_toolchain_*",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a5m",
+      "x": 455,
+      "y": 804,
+      "width": 430,
+      "height": 60,
+      "label": "RunsService（运行 / 配置 / 开发 / 工具链）",
+      "sublabel": "run queue · toolchain · DevLoop · 运行配置",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a5r",
+      "x": 945,
+      "y": 804,
+      "width": 480,
+      "height": 60,
+      "label": "RunProvider + runTypes/vias + 锚点 + DevLoop + toolchain",
+      "sublabel": "当前限制见文档：run_config_add 入口类型 / 工具链摘要 / dev_*",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "a6l",
+      "x": 65,
+      "y": 958,
+      "width": 330,
+      "height": 60,
+      "label": "Agent 工具调用",
+      "sublabel": "ide_debug_state · ide_ports_list",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a6m",
+      "x": 455,
+      "y": 958,
+      "width": 430,
+      "height": 60,
+      "label": "RunsService 调试快照 · 端口注册表",
+      "sublabel": "只读；端口来自受管运行",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "a6r",
+      "x": 945,
+      "y": 958,
+      "width": 480,
+      "height": 60,
+      "label": "debug adapter / locator 让会话存在",
+      "sublabel": "后端与调试 UI 同源；当前无控制类工具",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    }
+  ],
+  "arrows": [
+    {
+      "id": "a1lm",
+      "source": "a1l",
+      "target": "a1m",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a1mr",
+      "source": "a1m",
+      "target": "a1r",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a2lm",
+      "source": "a2l",
+      "target": "a2m",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a2mr",
+      "source": "a2m",
+      "target": "a2r",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a3lm",
+      "source": "a3l",
+      "target": "a3m",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a3mr",
+      "source": "a3m",
+      "target": "a3r",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a4lm",
+      "source": "a4l",
+      "target": "a4m",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a4mr",
+      "source": "a4m",
+      "target": "a4r",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a5lm",
+      "source": "a5l",
+      "target": "a5m",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a5mr",
+      "source": "a5m",
+      "target": "a5r",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a6lm",
+      "source": "a6l",
+      "target": "a6m",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a6mr",
+      "source": "a6m",
+      "target": "a6r",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "control"
+    }
+  ],
+  "footer": "颜色：灰 = 平台已有 · 蓝 = 语言包 provider · 绿 = 构建包 provider。语言包不注册 Agent 工具；/ide、ide-workflow Skill 与 IDE workspace facts 也读同一组 Host 服务",
+  "footer_x": 45,
+  "footer_y": 1080
+}

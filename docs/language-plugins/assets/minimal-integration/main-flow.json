@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "mode": "flowchart",
+  "template_type": "flowchart",
+  "style": 1,
+  "quality_profile": "standard",
+  "width": 1120,
+  "height": 1200,
+  "title": "接入一门新语言 · Language Platform v2 流程",
+  "subtitle": "语言包负责声明与实现；内核负责 LSP/DAP 会话、进程、权限、设置与产物安装",
+  "containers": [
+    {
+      "id": "stage-a",
+      "x": 45,
+      "y": 124,
+      "width": 1030,
+      "height": 324,
+      "label": "阶段 A · 声明身份与接线",
+      "subtitle": "先固定标识，再写 manifest；包入口只负责注册，不写语言逻辑",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "stage-b",
+      "x": 45,
+      "y": 470,
+      "width": 1030,
+      "height": 370,
+      "label": "阶段 B · 实现 provider 与编辑器贡献",
+      "subtitle": "provider 不直接 spawn、写盘或安装；能力只从宿主端口取",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    },
+    {
+      "id": "stage-c",
+      "x": 45,
+      "y": 862,
+      "width": 1030,
+      "height": 244,
+      "label": "阶段 C · 对账、验收与发布",
+      "subtitle": "对账通过后再发布；SKIP 不计 PASS",
+      "fill": "#f8fafc",
+      "stroke": "#dbe5f1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "rect",
+      "x": 210,
+      "y": 190,
+      "width": 460,
+      "height": 62,
+      "label": "① 定分类与稳定标识",
+      "sublabel": "lang-* 包 · pack id · languageId · 扩展名",
+      "fill": "#ffffff",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "n2",
+      "kind": "rect",
+      "x": 210,
+      "y": 274,
+      "width": 460,
+      "height": 62,
+      "label": "② 写 dsh-pack.json（schema v1）",
+      "sublabel": "languages / editor / providers / permissions",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "n3",
+      "kind": "rect",
+      "x": 210,
+      "y": 358,
+      "width": 460,
+      "height": 62,
+      "label": "③ 宿主入口注册三层",
+      "sublabel": "manifest → language → providers；失败逆序回滚",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "n4",
+      "kind": "rect",
+      "x": 210,
+      "y": 536,
+      "width": 460,
+      "height": 64,
+      "label": "④ 实现 language-server provider",
+      "sublabel": "resolveServer() 返回启动规格；features 只声明真实能力",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "d1",
+      "kind": "hexagon",
+      "x": 280,
+      "y": 628,
+      "width": 320,
+      "height": 66,
+      "label": "只做语言服务？",
+      "fill": "#fffbeb",
+      "stroke": "#f59e0b"
+    },
+    {
+      "id": "nopt",
+      "kind": "rect",
+      "x": 730,
+      "y": 624,
+      "width": 300,
+      "height": 74,
+      "label": "按需追加角色 provider",
+      "sublabel": "run · test · debug · build · knowledge",
+      "fill": "#fff7ed",
+      "stroke": "#fb923c"
+    },
+    {
+      "id": "n5",
+      "kind": "rect",
+      "x": 210,
+      "y": 744,
+      "width": 460,
+      "height": 64,
+      "label": "⑤ 注册编辑器贡献",
+      "sublabel": "ctx.devtoolsEditorLanguages；语法 / 片段 / 结构",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "n6",
+      "kind": "rect",
+      "x": 210,
+      "y": 928,
+      "width": 460,
+      "height": 64,
+      "label": "⑥ 测试与真实验收",
+      "sublabel": "单测 + 真实工具门控 + 真实 DSH 安装；SKIP 不算通过",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "n7",
+      "kind": "rect",
+      "x": 210,
+      "y": 1014,
+      "width": 460,
+      "height": 64,
+      "label": "⑦ 发布或安装",
+      "sublabel": "files / exports / locale / README · dsh plugin add",
+      "fill": "#ecfdf5",
+      "stroke": "#6ee7b7"
+    }
+  ],
+  "arrows": [
+    {
+      "id": "a1",
+      "source": "n1",
+      "target": "n2",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "a2",
+      "source": "n2",
+      "target": "n3",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "a3",
+      "source": "n3",
+      "target": "n4",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "a4",
+      "source": "n4",
+      "target": "d1",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "a5",
+      "source": "d1",
+      "target": "n5",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "label": "是 · 最小闭环"
+    },
+    {
+      "id": "a6",
+      "source": "d1",
+      "target": "nopt",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "data",
+      "label": "否 · 按需扩展"
+    },
+    {
+      "id": "a7",
+      "source": "nopt",
+      "target": "n5",
+      "source_port": "bottom",
+      "target_port": "right",
+      "flow": "data"
+    },
+    {
+      "id": "a8",
+      "source": "n5",
+      "target": "n6",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "a9",
+      "source": "n6",
+      "target": "n7",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    }
+  ],
+  "legend_orientation": "horizontal",
+  "legend": [
+    {
+      "flow": "control",
+      "label": "必须路径"
+    },
+    {
+      "flow": "data",
+      "label": "按需分支"
+    }
+  ],
+  "footer": "依据 docs/language-plugins/onboarding.md 与 language-v2 当前源码 · PLATFORM_VERSION 2.0.0",
+  "footer_x": 45,
+  "footer_y": 1180
+}

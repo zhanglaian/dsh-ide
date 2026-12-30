@@ -1,0 +1,51 @@
+# dsh-ide 的**基础组合包清单**（bundle layer）—— 插件页上那张基础卡片就是它。
+#
+# ⚠️ 每一行 = 插件页上的一个基础组件，且每一行指向一个独立的包。
+# 同一个包**只能出现一行**：两条活跃行会让宿主模块跑两遍（工具重名），
+# 不同名的行还会撞 `ClientPackageCompositionError`。回归断言见 `test/patch.test.mjs`。
+#
+# ★ 语言 / 运行时 / 构建不再由基础包携带、也不再插在这里：
+#   7 个可选包各自带一份 `cordis.patch.yml`，通过 `dsh.bundle.patch` 只插自己。
+#   想用哪门语言，就在插件页单独安装对应组合包；基础包只装真正的基础 IDE 组件。
+#
+# ★ 行 id 保持 `devtools-*`（以及 `ide-config`）不变：它们是用户 profile 里
+#   `cordis.patch.yml` 覆盖与开关的稳定键，不随包名品牌改。
+#
+# 想给某一行改配置：在 profile 自己的 `cordis.patch.yml` 里写一条同 id 的行，
+# 或者在这里的对应行下面加 `config:` 段（例如 `logLevel: debug`）。
+- insert:
+    # IDE 配置页外壳：左侧栏一条「IDE 配置」，点开是全部开发相关配置的总表。
+    # 宿主半身是空的 apply() —— 这一行只为让 Loader 认到包名。
+    - id: ide-config
+      name: "@zhangzhian/dsh-ide-config"
+    - id: devtools-files
+      name: "@zhangzhian/dsh-ide-files"
+    # 内置语法包（基础组件，不是语言包）：经 Language Platform v2 的编辑器语言
+    # 注册面提供常见文件格式的 CodeMirror 语法高亮与编辑元数据；文件无 v2 贡献
+    # 或语法加载失败时编辑器回退纯文本。
+    - id: devtools-builtin-syntax
+      name: "@zhangzhian/dsh-ide-builtin-syntax"
+    - id: devtools-git
+      name: "@zhangzhian/dsh-ide-git"
+    - id: devtools-runs
+      name: "@zhangzhian/dsh-ide-runs"
+    # 语言平台 v2 内核：语言 / Provider 注册表、Feature Resolver 与 Gateway、
+    # manifest 对账与版本协商、权限端口、客户端编辑器语言注册表（基础组件，不是语言包）。
+    - id: devtools-languages
+      name: "@zhangzhian/dsh-ide-languages"
+    # Agent 入口（纯宿主包）：注册全局 `/ide` 命令（状态 / 诊断 / 语言服务日志与启停）
+    # 和内嵌 `ide-workflow` Skill；通过 `devtoolsLanguageAgent` 服务复用语言平台。
+    - id: ide-agent
+      name: "@zhangzhian/dsh-ide-agent"
+    # 端口注册表（纯宿主包，没有客户端半）：挂
+    # GET /__dsh_remote/ports + SSE /events + POST /report，客户端订阅它做自动转发。
+    # 它和 runs 是两个独立组件：runs 通过模块级单例 `reportRunRecords()` 把
+    # run 的端口候选送进来；本包没加载时那边是 no-op，互不阻塞。
+    - id: devtools-ports
+      name: "@zhangzhian/dsh-ide-ports"
+    - id: devtools-workbench
+      name: "@zhangzhian/dsh-ide-workbench"
+    # 右侧栏终端：接管平台内置的 `terminal` 页签（extension 顶 builtin），
+    # 自己渲染 xterm 并注册 link provider —— 输出里的 URL 支持 Ctrl/Cmd+点击。
+    - id: devtools-terminal
+      name: "@zhangzhian/dsh-ide-terminal"

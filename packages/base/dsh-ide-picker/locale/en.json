@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "In-app directory browsing backend",
+    "description": "Serves directory listing and creation for the in-app picker. Waits for the seam to be released instead of failing during a live update."
+  }
+}

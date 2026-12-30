@@ -1,0 +1,87 @@
+{
+  "name": "@zhangzhian/dsh-ide-lang-java",
+  "version": "0.10.0",
+  "type": "module",
+  "description": "Java 语言支持：jdtls 语言服务（补全/跳转/引用/诊断等）、运行配置、gutter 锚点、调试与热更新开发回路。",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "java",
+    "devtools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhanglaian/dsh-ide.git",
+    "directory": "packages/languages/dsh-ide-lang-java"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "lib",
+    "client",
+    "locale",
+    "snippets",
+    "settings",
+    "dsh-pack.json",
+    "cordis.patch.yml",
+    "icon.svg"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./dsh-pack.json": "./dsh-pack.json"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('client',{recursive:true,force:true})\" && tsc -p tsconfig.json && tsc -p tsconfig.client.json && tsdown",
+    "watch": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json",
+    "prepublishOnly": "pnpm run build",
+    "test": "tsc -p tsconfig.json && tsc -p tsconfig.client.json --noEmit false --outDir .scratch/client --rootDir src && node --test test/anchors.test.mjs && node test/materialize.test.mjs && node test/source-launch.test.mjs && node test/dev-loop-policy.test.mjs && node test/dev-runtime.test.mjs && node test/preparation.test.mjs && node test/jdwp-attach.test.mjs && node test/session-crash-guard.test.mjs && node test/jdtls-manifest.test.mjs && node test/temurin-pin.test.mjs && node test/java-artifacts.test.mjs && node test/language-service.test.mjs && node test/registration.test.mjs && node test/javac-diagnostics.test.mjs && node test/editor-language.test.mjs && node --test test/v2.test.mjs && node --test test/v2-settings.test.mjs && node --test test/v2-prepare.test.mjs && node --test test/real-v2-jdi.test.mjs test/real-v2-jdtls.test.mjs test/real-v2-jdtls-refactor.test.mjs"
+  },
+  "dependencies": {
+    "@codemirror/lang-java": "^6.0.2",
+    "@zhangzhian/dsh-ide-files": "workspace:*",
+    "@zhangzhian/dsh-ide-languages": "workspace:*",
+    "@zhangzhian/dsh-ide-shared": "workspace:^"
+  },
+  "engines": {
+    "dsh": "*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-client-locale": "*",
+    "@deepseek-ai/dsh-client-ui-slots": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "typescript": "^5.9.0",
+    "@types/react": "~18.3.1",
+    "react": "^18.3.1",
+    "tsdown": "^0.23.0"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "external": [
+        "@zhangzhian/dsh-ide-files/client"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "icon": "./icon.svg",
+  "homepage": "https://dshremote.cn",
+  "bugs": {
+    "url": "https://github.com/zhanglaian/dsh-ide/issues"
+  }
+}

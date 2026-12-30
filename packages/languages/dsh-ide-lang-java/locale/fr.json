@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prise en charge du langage Java",
+    "description": "Service de langage jdtls (complétion, navigation, références, diagnostics, etc.), configurations d’exécution, ancres de gouttière et vérifications d’environnement."
+  }
+}

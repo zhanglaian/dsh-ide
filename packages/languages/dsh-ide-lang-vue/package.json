@@ -1,0 +1,87 @@
+{
+  "name": "@zhangzhian/dsh-ide-lang-vue",
+  "version": "0.10.0",
+  "type": "module",
+  "description": "Vue SFC 语言支持：Volar 语言服务（补全/跳转/引用/诊断等），优先使用项目 TypeScript 版本。",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "vue",
+    "sfc",
+    "language",
+    "devtools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhanglaian/dsh-ide.git",
+    "directory": "packages/languages/dsh-ide-lang-vue"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "lib",
+    "settings",
+    "dsh-pack.json",
+    "client",
+    "locale",
+    "snippets",
+    "cordis.patch.yml",
+    "icon.svg"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./dsh-pack.json": "./dsh-pack.json"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('client',{recursive:true,force:true})\" && tsc -p tsconfig.json && tsc -p tsconfig.client.json && tsdown",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json",
+    "prepublishOnly": "pnpm run build",
+    "test": "tsc -p tsconfig.json && tsc -p tsconfig.client.json --noEmit false --outDir .scratch/client --rootDir src && node test/language-service.test.mjs && node --test test/vue-run-anchor.test.mjs && node --test test/run-debug.test.mjs && node --test test/client/*.test.mjs && node test/editor-language.test.mjs && node --test test/v2.test.mjs && node --test test/v2-settings.test.mjs && node --test test/real-v2-vue.test.mjs && node --test test/real-v2-vue-debug.test.mjs && node --test test/v2-test.test.mjs && node --test test/v2-hierarchy.test.mjs && node --test test/real-v2-vitest.test.mjs && node --test test/real-v2-vue-refactor.test.mjs && node --test test/real-v2-vue-hierarchy.test.mjs",
+    "watch": "tsdown --watch"
+  },
+  "dependencies": {
+    "@codemirror/lang-html": "^6.4.9",
+    "@zhangzhian/dsh-ide-files": "workspace:*",
+    "@zhangzhian/dsh-ide-languages": "workspace:*",
+    "@zhangzhian/dsh-ide-runtime-node": "workspace:^",
+    "@zhangzhian/dsh-ide-shared": "workspace:^"
+  },
+  "engines": {
+    "dsh": "*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-client-ui-slots": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "typescript": "^5.9.0",
+    "tsdown": "^0.23.0"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "external": [
+        "@zhangzhian/dsh-ide-files/client"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "icon": "./icon.svg",
+  "homepage": "https://dshremote.cn",
+  "bugs": {
+    "url": "https://github.com/zhanglaian/dsh-ide/issues"
+  }
+}

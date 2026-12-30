@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sintaxis integrada",
+    "description": "Resaltado de sintaxis de CodeMirror y metadatos de edición para formatos de archivo comunes sin un paquete de lenguaje dedicado, registrados mediante la superficie de Language Platform v2."
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "name": "@zhangzhian/dsh-ide-shared",
+  "version": "0.10.0",
+  "type": "module",
+  "description": "dsh-ide 各组件包共用的纯函数与类型（不是插件组件：不插 loader 行，插件页里看不见）",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhanglaian/dsh-ide.git",
+    "directory": "packages/base/dsh-ide-shared"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "lib"
+  ],
+  "exports": {
+    "./log": {
+      "types": "./lib/types/log.d.ts",
+      "default": "./lib/log.js"
+    },
+    "./wake": {
+      "types": "./lib/types/wake.d.ts",
+      "default": "./lib/wake.js"
+    },
+    "./repo-paths": {
+      "types": "./lib/types/repo-paths.d.ts",
+      "default": "./lib/repo-paths.js"
+    },
+    "./ide-home": {
+      "types": "./lib/types/ide-home.d.ts",
+      "default": "./lib/ide-home.js"
+    },
+    "./fs-util": {
+      "types": "./lib/types/fs-util.d.ts",
+      "default": "./lib/fs-util.js"
+    },
+    "./tool-scope": {
+      "types": "./lib/types/tool-scope.d.ts",
+      "default": "./lib/tool-scope.js"
+    },
+    "./workspace-scope": {
+      "types": "./lib/types/workspace-scope.d.ts",
+      "default": "./lib/workspace-scope.js"
+    },
+    "./anchors": {
+      "types": "./lib/types/anchors.d.ts",
+      "default": "./lib/anchors.js"
+    },
+    "./debug": {
+      "types": "./lib/types/debug.d.ts",
+      "default": "./lib/debug.js"
+    },
+    "./run-anchor": {
+      "types": "./lib/types/run-anchor.d.ts",
+      "default": "./lib/run-anchor.js"
+    },
+    "./language-v2": {
+      "types": "./lib/types/language-v2/index.d.ts",
+      "default": "./lib/language-v2/index.js"
+    },
+    "./snippet": {
+      "types": "./lib/types/snippet.d.ts",
+      "default": "./lib/snippet.js"
+    },
+    "./run-failure": {
+      "types": "./lib/types/run-failure.d.ts",
+      "default": "./lib/run-failure.js"
+    },
+    "./command-line": {
+      "types": "./lib/types/command-line.d.ts",
+      "default": "./lib/command-line.js"
+    },
+    "./launch": {
+      "types": "./lib/types/launch.d.ts",
+      "default": "./lib/launch.js"
+    },
+    "./detect": {
+      "types": "./lib/types/detect.d.ts",
+      "default": "./lib/detect.js"
+    },
+    "./maven": {
+      "types": "./lib/types/maven.d.ts",
+      "default": "./lib/maven.js"
+    },
+    "./subprocess": {
+      "types": "./lib/types/subprocess.d.ts",
+      "default": "./lib/subprocess.js"
+    },
+    "./client-kit": {
+      "types": "./lib/types/client-kit.d.ts",
+      "default": "./lib/client-kit.js"
+    },
+    "./path-link": {
+      "types": "./lib/types/path-link.d.ts",
+      "default": "./lib/path-link.js"
+    },
+    "./encoding": {
+      "types": "./lib/types/encoding.d.ts",
+      "default": "./lib/encoding.js"
+    },
+    "./build-metadata": {
+      "types": "./lib/types/build-metadata.d.ts",
+      "default": "./lib/build-metadata.js"
+    },
+    "./build-tool": {
+      "types": "./lib/types/build-tool.d.ts",
+      "default": "./lib/build-tool.js"
+    },
+    "./settings-tab": {
+      "types": "./lib/types/settings-tab.d.ts",
+      "default": "./lib/settings-tab.js"
+    },
+    "./toolchain": {
+      "types": "./lib/types/toolchain.d.ts",
+      "default": "./lib/toolchain.js"
+    },
+    "./ide-config": {
+      "types": "./lib/types/ide-config.d.ts",
+      "default": "./lib/ide-config.js"
+    },
+    "./ide-config-domain": {
+      "types": "./lib/types/ide-config-domain.d.ts",
+      "default": "./lib/ide-config-domain.js"
+    },
+    "./search": {
+      "types": "./lib/types/search/index.d.ts",
+      "default": "./lib/search/index.js"
+    },
+    "./package.json": "./package.json",
+    "./diagnostics": {
+      "types": "./lib/types/diagnostics.d.ts",
+      "default": "./lib/diagnostics.js"
+    },
+    "./llm": {
+      "types": "./lib/types/llm.d.ts",
+      "default": "./lib/llm.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "pnpm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:contracts": "tsc -p test/tsconfig.json",
+    "test": "tsc -p tsconfig.json && tsc -p test/tsconfig.json && node test/ide-home.test.mjs && node test/log.test.mjs && node test/paths.test.mjs && node test/fs-util.test.mjs && node test/path-link.test.mjs && node test/subprocess.test.mjs && node test/encoding.test.mjs && node test/build-tool.test.mjs && node test/toolchain.test.mjs && node test/run-anchor.test.mjs && node test/anchors.test.mjs && node test/tool-scope.test.mjs && node test/workspace-scope.test.mjs && node test/search-match.test.mjs && node test/search-declarations.test.mjs && node test/command-line.test.mjs && node test/run-failure.test.mjs && node test/diagnostics.test.mjs && node test/ide-config.test.mjs && node test/language-v2.test.mjs && node test/snippet.test.mjs && node test/llm.test.mjs"
+  },
+  "engines": {
+    "dsh": "*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-api-workspace-files": "*",
+    "@deepseek-ai/dsh-fs": "*",
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "typescript": "^5.9.0"
+  },
+  "homepage": "https://dshremote.cn",
+  "bugs": {
+    "url": "https://github.com/zhanglaian/dsh-ide/issues"
+  }
+}

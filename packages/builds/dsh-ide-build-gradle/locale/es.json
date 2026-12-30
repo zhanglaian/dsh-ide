@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Soporte de compilación Gradle",
+    "description": "Modelo de proyecto, classpath, compilación, toolchain y comprobaciones de entorno de Gradle."
+  }
+}

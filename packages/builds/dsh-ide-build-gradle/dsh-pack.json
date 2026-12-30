@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "minPlatformVersion": "2.0.0",
+  "id": "gradle",
+  "name": "Gradle",
+  "providers": [
+    {
+      "id": "build",
+      "role": "build",
+      "name": "Gradle build",
+      "scope": "workspace",
+      "capabilities": [
+        "detect",
+        "projectModel",
+        "classpath",
+        "compile"
+      ]
+    },
+    {
+      "id": "toolchain",
+      "role": "toolchain",
+      "name": "Gradle toolchain",
+      "scope": "workspace",
+      "capabilities": [
+        "resolve",
+        "inspect",
+        "install"
+      ]
+    },
+    {
+      "id": "run",
+      "role": "run",
+      "name": "Gradle run",
+      "scope": "workspace",
+      "capabilities": [
+        "templates",
+        "resolveArgv"
+      ]
+    }
+  ],
+  "permissions": [
+    "project.read",
+    "process.exec",
+    "network"
+  ]
+}

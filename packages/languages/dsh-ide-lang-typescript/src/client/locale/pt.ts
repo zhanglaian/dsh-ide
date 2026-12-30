@@ -1,0 +1,14 @@
+/**
+ * pt 文案（键位与 `zh` 对齐；由翻译流水线生成）。
+ */
+
+export const pt = {
+  "languageService.typescript.label": "Serviço de linguagem TypeScript",
+  "languageService.typescript.phase.stopped": "Parado",
+  "languageService.typescript.phase.starting": "Iniciando",
+  "languageService.typescript.phase.indexing": "Indexando",
+  "languageService.typescript.phase.ready": "Pronto",
+  "languageService.typescript.artifact.server.label": "typescript-language-server",
+  "languageService.typescript.artifact.typescript.label": "TypeScript SDK",
+  "languageService.typescript.phase.failed": "Falhou",
+}

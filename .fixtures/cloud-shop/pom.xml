@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.cloud</groupId>
+  <artifactId>cloud-shop</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>common</module>
+    <module>gateway</module>
+    <module>api</module>
+    <module>services</module>
+  </modules>
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+  <profiles>
+    <profile>
+      <id>extra</id>
+      <modules><module>ghost-module</module></modules>
+    </profile>
+  </profiles>
+</project>

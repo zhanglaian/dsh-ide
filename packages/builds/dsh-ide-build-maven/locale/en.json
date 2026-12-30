@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Maven build support",
+    "description": "Maven project model, classpath, compile, toolchain, environment checks and the Maven tool window."
+  }
+}

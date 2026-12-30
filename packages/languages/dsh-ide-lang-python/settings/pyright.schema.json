@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "title": "Python language server (pyright)",
+  "description": "Settings for the Python language server provider (python#pyright). Controls whether the server starts, how its server artifact is installed (auto or manual installation mode), and its extra arguments/environment. Values are merged from schema defaults through user-global settings to workspace-project settings.",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the Python language server (pyright) is enabled. When false, pyright does not start; editor syntax highlighting and other Python providers keep working."
+    },
+    "installPolicy": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "manual"
+      ],
+      "title": "Installation mode",
+      "description": "How the pyright server artifact is resolved. In auto mode the IDE manages the server and auto-installs a missing managed pyright; the custom binary.path value is retained but ignored for artifact resolution. In manual mode the configured binary.path is used as-is, including an empty path, with no auto-install or fallback to the managed installation. When omitted, a non-empty path selects manual mode and an empty or whitespace-only path selects auto mode. The Python interpreter is always discovered automatically and is not affected by this setting."
+    },
+    "binary": {
+      "type": "object",
+      "title": "Server binary",
+      "description": "How to locate and launch the pyright language server executable. The path field is used only in manual installation mode; in auto mode the IDE manages the server and ignores the retained path for artifact resolution. The Python interpreter is resolved separately from the selected toolchain and project environment.",
+      "properties": {
+        "path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to a custom pyright-langserver executable or to an installation directory containing it, used only in manual mode. In manual mode the path is used as-is and an empty value means no server path is configured (no auto-install or fallback). In auto mode the value is retained but ignored for artifact resolution: the IDE manages and auto-installs pyright in the global language-servers directory. When installPolicy is omitted, a non-empty value selects manual mode and an empty or whitespace-only value selects auto mode."
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional command-line arguments appended after the default --stdio argument when launching pyright-langserver."
+        },
+        "env": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra environment variables for the pyright process, each written as KEY=VALUE. Entries are split at the first =; empty or malformed entries are ignored. Later entries override earlier entries and the inherited environment for the same key."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "i18n": {
+    "zh": {
+      "title": "Python 语言服务",
+      "description": "配置 Python 语言服务（pyright）的启停、安装方式、自定义路径和高级启动参数。",
+      "properties": {
+        "enabled": {
+          "title": "启用 Python 语言服务",
+          "description": "关闭后不会启动 pyright，补全、跳转、诊断等 Python 语言功能不可用；语法高亮等其它功能不受影响。"
+        },
+        "installPolicy": {
+          "title": "安装方式",
+          "description": "自动：由 IDE 管理并安装 pyright；手动：只使用填写的路径，不自动下载。Python 解释器始终按工具链与项目环境自动识别。",
+          "enumLabels": {
+            "auto": "自动",
+            "manual": "手动"
+          }
+        },
+        "binary": {
+          "title": "Python 语言服务器",
+          "description": "pyright 服务本体的路径与高级启动参数。",
+          "properties": {
+            "path": {
+              "title": "pyright 路径或安装目录",
+              "description": "仅手动模式生效。填写 pyright-langserver 可执行文件，或包含它的安装目录。留空表示未配置，不会自动回退。"
+            },
+            "arguments": {
+              "title": "额外启动参数",
+              "description": "追加在默认 --stdio 参数之后，每项一个参数。"
+            },
+            "env": {
+              "title": "额外环境变量",
+              "description": "每项写成一个 KEY=VALUE；同名的环境变量会覆盖继承值。"
+            }
+          }
+        }
+      }
+    }
+  }
+}

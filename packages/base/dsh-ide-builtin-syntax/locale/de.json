@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Integrierte Syntax",
+    "description": "CodeMirror-Syntaxhervorhebung und Bearbeitungsmetadaten für gängige Dateiformate ohne eigenes Sprachpaket, registriert über die Language-Platform-v2-Oberfläche."
+  }
+}

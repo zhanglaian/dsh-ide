@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  明文 HTTP 放行策略。
+
+  背景：Android 9（API 28）起，targetSdk >= 28 的应用默认禁止明文 HTTP。
+  而本应用的两条链路走的都是明文：
+
+    1. 隧道：http://127.0.0.1:<系统分配的本地端口>/  → SSH 转发 → 远端 dev server
+    2. 直连兜底：http://<用户填写的远端地址>:<端口>/     → 远端 dev server
+
+  两条都不放行的话，WebView 会直接报 net::ERR_CLEARTEXT_NOT_PERMITTED 白屏，
+  App 完全不可用。
+
+  为什么 base-config 也要放开（而不是只放行回环）：
+    第 2 条「直连兜底」的目标是**用户自己填写的任意远端主机**，无法在编译期枚举。
+    参考实现是 Electron，桌面端没有这层限制，行为上必须对齐。
+
+  安全权衡（明确写在这里，不藏着）：
+    - 隧道链路里明文只存在于**设备本机回环**上，出设备就是 SSH 加密的，
+      这一段放开没有任何额外风险。
+    - 直连链路是用户主动选择明文的自己的服务器；这与浏览器直接访问
+      http:// 站点是同一性质。
+    - 代价是：本应用内的**任何**明文请求都不会再被系统拦截。
+      如果将来要收紧，正确做法是删掉 base-config、只保留回环 domain-config，
+      但那样必须同时把「直连兜底」限制为 https。
+-->
+<network-security-config>
+    <!-- 回环：隧道出口。这一条是核心链路，任何情况下都不能少。 -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">::1</domain>
+    </domain-config>
+
+    <!-- 其余目标：覆盖「直连兜底」指向的、编译期无法枚举的自定义主机。 -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

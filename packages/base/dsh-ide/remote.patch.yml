@@ -1,0 +1,16 @@
+# DSH Remote —— 基础包从 npm 携带的远程接入组件。
+#
+# 源码在独立的 dsh-remote 仓库（本仓库不再包含它）；基础包只声明普通 npm 版本依赖并插这一行，
+# 使安装 @zhangzhian/dsh-ide 时由 npm 自动装上它。行名用发布包名，客户端 bundle 也按它发现。
+#
+# ⚠️ 只有这里可以插 dsh-remote 行：dsh-remote 自己不是 DSH 组合包，不要再给它加自插
+#    bundle，也不要在 dev / profile overlay 里再 insert 一次；同一包两条活跃行会让
+#    宿主模块跑两遍，客户端也可能撞重复注册。
+#
+# remoteAccess: false 是安装默认值：入口可见，但用户在本机面板打开开关并登录前不联网。
+# 用户之后在面板里的选择由 ~/.dsh/remote/settings.json 持久化。
+- insert:
+    - id: dsh-remote
+      name: "@zhangzhian/dsh-remote"
+      config:
+        remoteAccess: false

@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "title": "TypeScript tests",
+  "description": "Settings for the TypeScript / JavaScript test provider. Tests are executed through the host execution port (process.exec) with the Node.js built-in test runner or Vitest.",
+  "properties": {
+    "runner": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "node-test",
+        "vitest"
+      ],
+      "default": "auto",
+      "description": "Which test runner to use. \"auto\" selects Vitest when the project declares vitest (package.json dependency/script, vitest.config.*, or node_modules/vitest), otherwise the Node.js built-in test runner (node --test)."
+    },
+    "nodeCommand": {
+      "type": "string",
+      "default": "",
+      "description": "Node.js executable used for node --test and to launch Vitest. Empty uses the Node.js runtime that hosts the DSH IDE."
+    },
+    "vitestCommand": {
+      "type": "string",
+      "default": "",
+      "description": "Vitest executable, wrapper or vitest.mjs entry. Empty auto-detects <root>/node_modules/vitest/vitest.mjs, then <root>/node_modules/.bin/vitest, then \"vitest\" on the execution PATH."
+    },
+    "extraArgs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Extra CLI arguments appended to both discovery and run commands (each entry is a separate argv element)."
+    },
+    "timeoutMs": {
+      "type": "number",
+      "default": 120000,
+      "description": "Execution timeout in milliseconds. Non-positive, non-finite or non-numeric values are ignored at runtime."
+    }
+  },
+  "additionalProperties": false,
+  "i18n": {
+    "zh": {
+      "title": "TypeScript 测试",
+      "description": "配置 TypeScript / JavaScript 测试运行器（Node 内置测试或 Vitest）与高级参数。",
+      "properties": {
+        "runner": {
+          "title": "测试运行器",
+          "description": "自动：项目声明了 vitest 时使用 Vitest，否则使用 Node.js 内置测试运行器。",
+          "enumLabels": {
+            "auto": "自动",
+            "node-test": "Node 内置测试",
+            "vitest": "Vitest"
+          }
+        },
+        "nodeCommand": {
+          "title": "Node.js 路径",
+          "description": "运行 node --test 或启动 Vitest 的 Node.js 可执行文件。留空时使用宿主 DSH IDE 的 Node.js。"
+        },
+        "vitestCommand": {
+          "title": "Vitest 路径",
+          "description": "Vitest 可执行文件、wrapper 或 vitest.mjs 入口。留空时自动查找项目 node_modules 中的 Vitest，再回退到 PATH。"
+        },
+        "extraArgs": {
+          "title": "额外测试参数",
+          "description": "同时追加到发现与运行命令，每项一个参数。"
+        },
+        "timeoutMs": {
+          "title": "测试超时（毫秒）",
+          "description": "单次测试执行的超时时间（毫秒）；非正数或非法值在运行时忽略。"
+        }
+      }
+    }
+  }
+}

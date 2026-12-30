@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "mode": "flowchart",
+  "template_type": "flowchart",
+  "style": 1,
+  "quality_profile": "standard",
+  "width": 1400,
+  "height": 1060,
+  "title": "开发顺序与依赖：从骨架到 Java 级完整接入",
+  "subtitle": "P2 与 P3 在 P1 之后可并行；P5 依赖构建，P6 依赖运行；橙色虚线为可选/按语言能力推进",
+  "nodes": [
+    {
+      "id": "p0",
+      "x": 470,
+      "y": 140,
+      "width": 460,
+      "height": 64,
+      "label": "P0 评估与范围锁定",
+      "sublabel": "选 LSP / 构建 / 测试 / 调试 / 热更新方案，锁定范围",
+      "fill": "#f8fafc",
+      "stroke": "#cbd5e1"
+    },
+    {
+      "id": "p1",
+      "x": 470,
+      "y": 236,
+      "width": 460,
+      "height": 64,
+      "label": "P1 包骨架 + 注册 + 编辑器",
+      "sublabel": "manifest · 入口注册 · 编辑器贡献 · 真实 DSH 可安装",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "p2",
+      "x": 90,
+      "y": 352,
+      "width": 410,
+      "height": 64,
+      "label": "P2 语言服务核心",
+      "sublabel": "provider + 产物/安装 + 设置 + 18 项基线 feature",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "p2b",
+      "x": 90,
+      "y": 452,
+      "width": 410,
+      "height": 64,
+      "label": "P2b 高级语言能力",
+      "sublabel": "重构（动作/表单）· 调用/类型层次 · 只读类源码",
+      "fill": "#eff6ff",
+      "stroke": "#bfdbfe"
+    },
+    {
+      "id": "p3",
+      "x": 900,
+      "y": 352,
+      "width": 410,
+      "height": 64,
+      "label": "P3 构建与工具链",
+      "sublabel": "build-* / toolchain：projectModel · classpath · compile",
+      "fill": "#ecfdf5",
+      "stroke": "#6ee7b7"
+    },
+    {
+      "id": "p4",
+      "x": 630,
+      "y": 468,
+      "width": 300,
+      "height": 64,
+      "label": "P4 运行",
+      "sublabel": "RunProvider · 锚点 · 项目配置",
+      "fill": "#fff7ed",
+      "stroke": "#fdba74"
+    },
+    {
+      "id": "p5",
+      "x": 1080,
+      "y": 468,
+      "width": 280,
+      "height": 64,
+      "label": "P5 测试",
+      "sublabel": "discover · run · rerunFailed · 报告解析",
+      "fill": "#fff7ed",
+      "stroke": "#fdba74"
+    },
+    {
+      "id": "p6",
+      "x": 630,
+      "y": 590,
+      "width": 300,
+      "height": 64,
+      "label": "P6 调试",
+      "sublabel": "locator · adapter · launch/attach",
+      "fill": "#fff7ed",
+      "stroke": "#fdba74"
+    },
+    {
+      "id": "p7",
+      "x": 630,
+      "y": 700,
+      "width": 300,
+      "height": 64,
+      "label": "P7 热更新循环（可选）",
+      "sublabel": "watcher → 编译 → 热替换 / 重启",
+      "fill": "#fffbeb",
+      "stroke": "#fcd34d"
+    },
+    {
+      "id": "p8",
+      "x": 390,
+      "y": 840,
+      "width": 600,
+      "height": 72,
+      "label": "P8 验收 · 文档 · 发布",
+      "sublabel": "真实工具测试 · 真实 DSH 安装 · i18n / README · DoD",
+      "fill": "#f5f3ff",
+      "stroke": "#c4b5fd"
+    }
+  ],
+  "arrows": [
+    {
+      "id": "p0p1",
+      "source": "p0",
+      "target": "p1",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "p1p2",
+      "source": "p1",
+      "target": "p2",
+      "source_port": "left",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "p1p3",
+      "source": "p1",
+      "target": "p3",
+      "source_port": "right",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "p2p2b",
+      "source": "p2",
+      "target": "p2b",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "p3p4",
+      "source": "p3",
+      "target": "p4",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "p3p5",
+      "source": "p3",
+      "target": "p5",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "p4p6",
+      "source": "p4",
+      "target": "p6",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "p6p7",
+      "source": "p6",
+      "target": "p7",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "data",
+      "dashed": true
+    },
+    {
+      "id": "p2bp8",
+      "source": "p2b",
+      "target": "p8",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "p5p8",
+      "source": "p5",
+      "target": "p8",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "p6p8",
+      "source": "p6",
+      "target": "p8",
+      "source_port": "left",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "p7p8",
+      "source": "p7",
+      "target": "p8",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "data",
+      "dashed": true
+    }
+  ],
+  "legend_orientation": "horizontal",
+  "legend": [
+    {
+      "flow": "control",
+      "label": "前置依赖 / 必须完成"
+    },
+    {
+      "flow": "data",
+      "label": "可选或按语言能力"
+    }
+  ],
+  "footer": "颜色：灰 = 决策 · 蓝 = 语言服务线 · 绿 = 构建线 · 橙 = 运行/测试/调试 · 黄 = 可选增强 · 紫 = 验收发布",
+  "footer_x": 45,
+  "footer_y": 1020
+}

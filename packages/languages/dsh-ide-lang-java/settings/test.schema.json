@@ -1,0 +1,92 @@
+{
+  "type": "object",
+  "title": "Java tests",
+  "description": "Settings for the Java test provider. Maven/Gradle test runs are executed through the host execution port (process.exec); reports are read through the workspace port (project.read).",
+  "properties": {
+    "mavenCommand": {
+      "type": "string",
+      "default": "",
+      "description": "Maven executable, install directory, bin/mvn path or wrapper path. Empty uses the host Maven toolchain provider (when registered), then the project mvnw wrapper, then \"mvn\" on the execution PATH."
+    },
+    "gradleCommand": {
+      "type": "string",
+      "default": "",
+      "description": "Gradle executable, install directory, bin/gradle path or wrapper path. Empty uses the host Gradle toolchain provider (when registered), then the project gradlew wrapper, then \"gradle\" on the execution PATH."
+    },
+    "jdkPath": {
+      "type": "string",
+      "default": "",
+      "description": "JDK home or bin/java path used as JAVA_HOME for test runs. Empty uses the Java language service JDK runtime artifact (managed Temurin or the configured jdtls jdkPath); when still unresolved the host environment is passed through."
+    },
+    "buildTool": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "maven",
+        "gradle"
+      ],
+      "default": "auto",
+      "description": "Which build tool to use when the workspace root has both poms and Gradle scripts. \"auto\" prefers Maven when pom.xml exists, otherwise Gradle."
+    },
+    "extraArgs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Extra CLI arguments inserted before Maven goals / Gradle tasks for both runs (for example [\"-DskipITs\"] or [\"--info\"]). Each entry is a separate argv element."
+    },
+    "offline": {
+      "type": "boolean",
+      "default": false,
+      "description": "Allow Maven / Gradle to resolve and download missing test dependencies (default). Set true to pass -o / --offline and forbid dependency downloads."
+    },
+    "timeoutMs": {
+      "type": "number",
+      "default": 300000,
+      "description": "Execution timeout in milliseconds. Non-positive, non-finite or non-numeric values are ignored at runtime."
+    }
+  },
+  "additionalProperties": false,
+  "i18n": {
+    "zh": {
+      "title": "Java 测试",
+      "description": "配置 Java 测试使用的 Maven / Gradle 命令、JDK 和高级参数。",
+      "properties": {
+        "mavenCommand": {
+          "title": "Maven 命令或路径",
+          "description": "Maven 可执行文件、安装目录、bin/mvn 或 wrapper 路径。留空时依次查找宿主 Maven 工具链、项目 mvnw 和 PATH 中的 mvn。"
+        },
+        "gradleCommand": {
+          "title": "Gradle 命令或路径",
+          "description": "Gradle 可执行文件、安装目录、bin/gradle 或 wrapper 路径。留空时依次查找宿主 Gradle 工具链、项目 gradlew 和 PATH 中的 gradle。"
+        },
+        "jdkPath": {
+          "title": "测试使用的 JDK",
+          "description": "作为 JAVA_HOME 使用的 JDK 主目录或 bin/java 路径。留空时沿用 Java 语言服务的 JDK 运行时，仍无法解析时使用宿主环境。"
+        },
+        "buildTool": {
+          "title": "构建工具",
+          "description": "项目同时存在 pom.xml 与 Gradle 脚本时使用的构建工具。自动模式优先 Maven，没有 Maven 时使用 Gradle。",
+          "enumLabels": {
+            "auto": "自动",
+            "maven": "Maven",
+            "gradle": "Gradle"
+          }
+        },
+        "extraArgs": {
+          "title": "额外测试参数",
+          "description": "同时追加到 Maven 目标 / Gradle 任务之前的额外命令行参数，例如 [\"-DskipITs\"] 或 [\"--info\"]。"
+        },
+        "offline": {
+          "title": "离线运行",
+          "description": "开启后使用 -o / --offline，禁止 Maven / Gradle 下载缺失的测试依赖；关闭时允许联网解析依赖。"
+        },
+        "timeoutMs": {
+          "title": "测试超时（毫秒）",
+          "description": "单次测试执行的超时时间（毫秒）；非正数或非法值在运行时忽略。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+# 「官方右栏浏览器」—— 平台组合层。
+#
+# 为什么单独一个文件：`cordis.patch.yml` 的每一行 = 插件页上的**一个组件**，而且
+# 每一行指向**本仓库的一个包**（`test/patch.test.mjs` 钉死了这条规则）。下面这行改
+# 的是 dsh 安装自带的 `@deepseek-ai/dsh-client-ui-sidebar-browser`，性质不同，所以
+# 分开写、分开断言 —— 和 `picker.patch.yml` / `shell.patch.yml` 一个道理。
+#
+# ## 加的是什么
+#
+# 右栏「新标签页」的引导列表里多一张「浏览器」卡片（web 上快捷键 ⌥⌘T / Alt+Ctrl+T）。
+# 它带地址栏、前进 / 后退 / 刷新、沙箱开关，页面跑在 `<iframe>` 里。
+#
+# ## 平台为什么默认关掉它
+#
+# `@deepseek-ai/dsh-web-app` 的 bundle patch 里那一行是：
+#
+#   - id: ui-sidebar-browser
+#     name: '@deepseek-ai/dsh-client-ui-sidebar-browser'
+#     disabled: !!js "ctx.get('profileContext')?.name !== 'desktop'"
+#
+# 也就是 **web profile 默认关、桌面壳才开**：桌面壳有真正的 webview（独立 guest
+# 进程），web 侧只有 iframe，而 iframe 打不开**不许被嵌**的站点 ——
+# `X-Frame-Options: DENY/SAMEORIGIN`、`CSP frame-ancestors` 这两样在公网站点上很常见
+# （登录页尤其）。平台不想让 web 用户点开一个大概率白屏的面板。
+#
+# ## 为什么开发工具打开它
+#
+# 开发工具用户的日常恰好是 iframe **能**打开的那一类：自己起的 dev server
+# （vite / next / storybook / 后端的预览页 …），本地回环端口几乎都不发反嵌头。
+# 起完服务直接在右栏看页面，不用跳出去开一个浏览器标签页 —— 这就是「可以用」。
+#
+# 公网站点（尤其登录后页面）仍可能白屏，那是 iframe 的物理上限，不是这里没接好：
+# 那类页面用地址栏右侧的「在系统浏览器中打开」。
+#
+# ## 两个写法上的决定
+#
+# 1. **行里故意不写 `name`**：id 定向 patch 不带 name 也合法（平台自己的
+#    `picker.patch.yml` 停 `directory-picker` 那一行就没写），而且省掉了"平台改包名
+#    → name 对不上 → patch 被静默跳过"的风险。目标包就是
+#    `@deepseek-ai/dsh-client-ui-sidebar-browser`。
+# 2. **`disabled: false` 是在覆盖上一层的 `!!js` 表达式**，不是新增一行（id 相同）。
+#    所以本层必须排在 `@deepseek-ai/dsh-web-app` **之后** —— `dsh plugin add` 把新
+#    bundle 追加到 `dsh.profile.bundles` 末尾，满足顺序；手动把本 bundle 挪到
+#    web-app 前面，这条 patch 会落空（只 warn 不报错），于是右栏没有「浏览器」卡片。
+#
+# ## 不想要这一项
+#
+# 在 profile 自己的 `cordis.patch.yml` 里写一条同 id 的行（三层 patch 里 profile 层
+# 最后应用）：
+#
+#   - id: ui-sidebar-browser
+#     disabled: true
+- id: ui-sidebar-browser
+  disabled: false

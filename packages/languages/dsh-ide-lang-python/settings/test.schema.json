@@ -1,0 +1,80 @@
+{
+  "type": "object",
+  "title": "Python tests",
+  "description": "Settings for the Python test provider. pytest is executed through the host execution port (process.exec).",
+  "properties": {
+    "command": {
+      "type": "string",
+      "default": "python",
+      "description": "Python interpreter executable used to run pytest."
+    },
+    "discoverArgs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "-m",
+        "pytest",
+        "--collect-only",
+        "-q"
+      ],
+      "description": "Arguments for test discovery; replaces the default \"-m pytest --collect-only -q\". The requested uri is appended as a separate argument when present."
+    },
+    "runArgs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "-m",
+        "pytest",
+        "-v",
+        "--tb=short"
+      ],
+      "description": "Arguments for a test run; replaces the default \"-m pytest -v --tb=short\". Selected test ids or file paths are appended as separate arguments."
+    },
+    "extraArgs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Extra arguments appended after discoverArgs/runArgs (and before the uri or selected test ids) for both discovery and runs."
+    },
+    "timeoutMs": {
+      "type": "number",
+      "default": 120000,
+      "description": "Execution timeout in milliseconds. Non-positive, non-finite or non-numeric values are ignored at runtime."
+    }
+  },
+  "additionalProperties": false,
+  "i18n": {
+    "zh": {
+      "title": "Python 测试",
+      "description": "配置 Python 测试解释器、pytest 发现 / 运行参数和超时。",
+      "properties": {
+        "command": {
+          "title": "Python 解释器",
+          "description": "用来运行 pytest 的 Python 解释器命令或路径。"
+        },
+        "discoverArgs": {
+          "title": "测试发现参数",
+          "description": "发现测试时传给 Python 的参数，会替换默认的 \"-m pytest --collect-only -q\"。"
+        },
+        "runArgs": {
+          "title": "测试运行参数",
+          "description": "运行测试时传给 Python 的参数，会替换默认的 \"-m pytest -v --tb=short\"。"
+        },
+        "extraArgs": {
+          "title": "额外测试参数",
+          "description": "同时追加在发现参数 / 运行参数之后，用于补充 pytest 选项。"
+        },
+        "timeoutMs": {
+          "title": "测试超时（毫秒）",
+          "description": "单次测试执行的超时时间（毫秒）；非正数或非法值在运行时忽略。"
+        }
+      }
+    }
+  }
+}

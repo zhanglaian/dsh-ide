@@ -1,0 +1,113 @@
+{
+  "type": "object",
+  "title": "Java language server (jdtls)",
+  "description": "Settings for the Java language service provider (jdtls). Controls whether the language server starts, how its server and JDK artifacts are installed (auto or manual installation mode), which jdtls binary/install root and JDK runtime it uses, its extra arguments/environment, and its maximum JVM heap size.",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "title": "Enable Java language service",
+      "description": "When false, the Java language server (jdtls) is not started and its language features are unavailable. Editor syntax highlighting and other roles remain available."
+    },
+    "installPolicy": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "manual"
+      ],
+      "title": "Installation mode",
+      "description": "How the jdtls server and JDK artifacts are resolved. In auto mode the IDE manages the artifacts and auto-installs missing managed artifacts; the custom binary.path and jdkPath values are retained but ignored for artifact resolution. In manual mode the configured paths are used as-is, including an empty path, with no auto-install or fallback to managed artifacts. When omitted, a non-empty path selects manual mode and an empty path selects auto mode for each artifact."
+    },
+    "binary": {
+      "type": "object",
+      "title": "Java language server binary (jdtls)",
+      "description": "How the jdtls language server is located and launched. The path field is used only in manual installation mode; in auto mode the IDE manages the server and ignores the retained path for artifact resolution.",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "default": "",
+          "title": "jdtls executable or install root",
+          "description": "Custom jdtls executable path or install root (a directory containing plugins/org.eclipse.equinox.launcher_*.jar and a config_* directory, or a launcher jar), used only in manual mode. In manual mode an empty value means no server path is configured (no auto-install or fallback). In auto mode the value is retained but ignored for artifact resolution: the IDE manages and auto-installs jdtls under ~/.dsh/dshIDE (and supports legacy install roots). When installPolicy is omitted, a non-empty value selects manual mode and an empty value selects auto mode."
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "title": "Extra jdtls arguments",
+          "description": "Extra command-line arguments appended after the jdtls launch arguments produced by the Java language service."
+        },
+        "env": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "title": "Extra jdtls environment variables",
+          "description": "Environment entries as KEY=VALUE strings (the value may contain '='). Entries that are empty or have no '=' are ignored; entries with the same key override the existing launch environment."
+        }
+      }
+    },
+    "jdkPath": {
+      "type": "string",
+      "default": "",
+      "title": "JDK home for jdtls (Java runtime)",
+      "description": "Custom JDK home used to launch jdtls as-is, used only in manual mode (no version check and no fallback to the managed JDK). In manual mode an empty value means no JDK path is configured. In auto mode the value is retained but ignored for artifact resolution: the IDE manages and auto-installs the JDK runtime. When installPolicy is omitted, a non-empty value selects manual mode and an empty value selects auto mode."
+    },
+    "maxHeapMb": {
+      "type": "number",
+      "default": 1024,
+      "title": "jdtls maximum heap size (MB)",
+      "description": "Maximum JVM heap size in megabytes passed to jdtls as -Xmx<value>m. Defaults to 1024. Non-positive or non-finite values fall back to the configured/default heap size at runtime."
+    }
+  },
+  "additionalProperties": false,
+  "i18n": {
+    "zh": {
+      "title": "Java 语言服务",
+      "description": "配置 Java 语言服务（jdtls）的启停、安装方式、组件路径和高级运行参数。",
+      "properties": {
+        "enabled": {
+          "title": "启用 Java 语言服务",
+          "description": "关闭后不会启动 jdtls，补全、跳转、诊断等 Java 语言功能不可用；语法高亮等其它功能不受影响。"
+        },
+        "installPolicy": {
+          "title": "安装方式",
+          "description": "自动：由 IDE 管理并安装 jdtls 与 JDK 组件；手动：只使用填写的路径，不自动下载。",
+          "enumLabels": {
+            "auto": "自动",
+            "manual": "手动"
+          }
+        },
+        "binary": {
+          "title": "Java 语言服务器",
+          "description": "jdtls 服务本体的路径与高级启动参数。",
+          "properties": {
+            "path": {
+              "title": "jdtls 路径或安装目录",
+              "description": "仅手动模式生效。可填 jdtls 可执行文件、安装目录（内含 plugins/org.eclipse.equinox.launcher_*.jar 与 config_*），或启动器 jar。留空表示未配置，不会自动回退。"
+            },
+            "arguments": {
+              "title": "额外启动参数",
+              "description": "追加在 jdtls 默认启动参数之后，每项一个参数。"
+            },
+            "env": {
+              "title": "额外环境变量",
+              "description": "每项写成一个 KEY=VALUE；同名环境变量会覆盖继承值。"
+            }
+          }
+        },
+        "jdkPath": {
+          "title": "jdtls 使用的 JDK",
+          "description": "仅手动模式生效。填写启动 jdtls 的 JDK 主目录；不做版本检查，也不会回退到受管 JDK。留空表示未配置。"
+        },
+        "maxHeapMb": {
+          "title": "最大堆内存（MB）",
+          "description": "传给 jdtls 的最大 JVM 堆内存，单位 MB，默认 1024。"
+        }
+      }
+    }
+  }
+}

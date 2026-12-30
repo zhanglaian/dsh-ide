@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Plateforme de langages",
+    "description": "Noyau des extensions de langage : registres de langages et de fournisseurs, résolution des capacités, rapprochement des manifestes et registre des langages de l’éditeur."
+  }
+}

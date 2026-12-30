@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "minPlatformVersion": "2.0.0",
+  "id": "maven",
+  "name": "Maven",
+  "providers": [
+    {
+      "id": "build",
+      "role": "build",
+      "name": "Maven build",
+      "scope": "workspace",
+      "capabilities": [
+        "detect",
+        "projectModel",
+        "classpath",
+        "compile"
+      ]
+    },
+    {
+      "id": "toolchain",
+      "role": "toolchain",
+      "name": "Maven toolchain",
+      "scope": "workspace",
+      "capabilities": [
+        "resolve",
+        "inspect",
+        "install"
+      ]
+    },
+    {
+      "id": "run",
+      "role": "run",
+      "name": "Maven run",
+      "scope": "workspace",
+      "capabilities": [
+        "templates",
+        "resolveArgv"
+      ]
+    }
+  ],
+  "permissions": [
+    "project.read",
+    "process.exec",
+    "network"
+  ]
+}

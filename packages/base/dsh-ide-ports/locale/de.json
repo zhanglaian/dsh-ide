@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Port-Registry",
+    "description": "Macht die auf dem Remote-Host erreichbaren Ports zu einem abonnierbaren Fakt: TCP-verifiziertes Register, abgegrenzte Routen und SSE-Deltas."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "TypeScript / JavaScript-Sprachunterstützung",
+    "description": "tsserver-Sprachdienst (Vervollständigung, Navigation, Referenzen, Diagnose und mehr), tsconfig-Erkennung, Ausführung und Typprüfung."
+  }
+}

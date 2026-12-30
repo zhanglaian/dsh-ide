@@ -1,0 +1,22 @@
+<project>
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.shop</groupId><artifactId>boot-shop</artifactId><version>1.0.0</version></parent>
+  <artifactId>order-service</artifactId>
+  <dependencies>
+    <dependency><groupId>com.shop</groupId><artifactId>common</artifactId><version>1.0.0</version></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
+  </dependencies>
+  <build><plugins><plugin>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-maven-plugin</artifactId>
+    <!--
+      故意让"配置里写的端口"和"实际监听的端口"不一致：
+      application.properties 里是 8082（扫描器读到的就是它），
+      这里把运行时参数覆盖成 8083。
+      真实场景里这种覆盖太常见了 —— 插件 configuration、命令行参数、
+      环境变量、profile 专属配置文件，扫描器都读不到。
+      界面必须把这种不一致显式告诉用户，而不是默默显示"预计 8082"。
+    -->
+    <configuration><arguments><argument>--server.port=8083</argument></arguments></configuration>
+  </plugin></plugins></build>
+</project>

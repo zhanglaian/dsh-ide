@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DSH Mobile</string>
+    <!-- 前台服务的常驻通知：这是系统要求，不是我们想打扰用户。文案要解释清楚它在干什么。 -->
+    <string name="keep_alive_channel_name">隧道保活</string>
+    <string name="keep_alive_channel_description">保持 SSH 隧道在应用切到后台时不被系统冻结</string>
+</resources>

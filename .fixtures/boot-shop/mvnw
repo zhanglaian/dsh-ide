@@ -1,0 +1,21 @@
+#!/bin/sh
+# 简化版的 Maven Wrapper（夹具专用）。
+#
+# 真实的 mvnw 会去下载一个指定版本的 Maven 发行包并缓存起来；这里只做
+# 「找到一份 Maven 然后 exec 过去」，因为验收环境里 Maven 不在 PATH 上
+# （宿主进程的 PATH 和我们 shell 的不一样）。
+#
+# 为什么夹具里要有它：扫描器**优先**用 `./mvnw`（真实项目都带 wrapper，
+# 用 wrapper 才能保证构建版本和 CI 一致），所以有它才走得到那条分支。
+set -e
+if [ -n "$MAVEN_HOME" ] && [ -x "$MAVEN_HOME/bin/mvn" ]; then
+  exec "$MAVEN_HOME/bin/mvn" "$@"
+fi
+if [ -n "$DSH_FIXTURE_MVN" ] && [ -x "$DSH_FIXTURE_MVN" ]; then
+  exec "$DSH_FIXTURE_MVN" "$@"
+fi
+if command -v mvn >/dev/null 2>&1; then
+  exec mvn "$@"
+fi
+echo "mvnw: 找不到 Maven。设置 MAVEN_HOME 或 DSH_FIXTURE_MVN，或把 mvn 放进 PATH。" >&2
+exit 127

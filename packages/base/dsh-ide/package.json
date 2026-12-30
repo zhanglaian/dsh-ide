@@ -1,0 +1,75 @@
+{
+  "name": "@zhangzhian/dsh-ide",
+  "version": "0.10.0",
+  "type": "module",
+  "description": "DSH IDE 基础组合包：文件树与编辑器 + Git 面板 + 启动管理 + 底部工作台 + 终端 + IDE 配置 + DSH Remote（清单包，语言/运行时/构建各自独立）",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "git",
+    "devtools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhanglaian/dsh-ide.git",
+    "directory": "packages/base/dsh-ide"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "picker.patch.yml",
+    "browser.patch.yml",
+    "remote.patch.yml",
+    "icon.svg",
+    "images",
+    "locale"
+  ],
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./picker.patch.yml": "./picker.patch.yml",
+    "./browser.patch.yml": "./browser.patch.yml",
+    "./remote.patch.yml": "./remote.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml",
+        "./picker.patch.yml",
+        "./browser.patch.yml",
+        "./remote.patch.yml"
+      ]
+    }
+  },
+  "dependencies": {
+    "@zhangzhian/dsh-ide-agent": "workspace:*",
+    "@zhangzhian/dsh-ide-builtin-syntax": "workspace:*",
+    "@zhangzhian/dsh-ide-config": "workspace:*",
+    "@zhangzhian/dsh-ide-files": "workspace:*",
+    "@zhangzhian/dsh-ide-git": "workspace:*",
+    "@zhangzhian/dsh-ide-languages": "workspace:*",
+    "@zhangzhian/dsh-ide-picker": "workspace:*",
+    "@zhangzhian/dsh-ide-ports": "workspace:*",
+    "@zhangzhian/dsh-ide-runs": "workspace:*",
+    "@zhangzhian/dsh-ide-terminal": "workspace:*",
+    "@zhangzhian/dsh-ide-workbench": "workspace:*",
+    "@zhangzhian/dsh-remote": "0.8.3"
+  },
+  "engines": {
+    "dsh": "*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-ui-directory-picker-browse": "*",
+    "@deepseek-ai/dsh-host-directory-picker-browse": "*"
+  },
+  "homepage": "https://dshremote.cn",
+  "bugs": {
+    "url": "https://github.com/zhanglaian/dsh-ide/issues"
+  }
+}

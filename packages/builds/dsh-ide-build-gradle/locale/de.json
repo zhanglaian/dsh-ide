@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gradle-Build-Unterstützung",
+    "description": "Gradle-Projektmodell, Klassenpfad, Kompilierung, Toolchain und Umgebungsprüfungen."
+  }
+}

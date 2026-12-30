@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Registre des ports",
+    "description": "Transforme les ports joignables sur l'hôte distant en un fait abonnable : registre vérifié par TCP, routes cloisonnées et deltas SSE."
+  }
+}

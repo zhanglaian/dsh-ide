@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1120" width="1500" height="1120" data-generator="fireworks-tech-graph" data-schema-version="1" data-text-metrics="heuristic-v1" data-style-id="1" data-visual-theme="Flat Icon" data-diagram-type="architecture" data-motion-scene="" data-semantic-profile="generic" data-semantic-valid="true" data-quality-profile="standard" data-max-bends-per-edge="12" data-max-total-bends="100" data-max-route-stretch="5.0" data-max-bridged-crossings="8" data-min-node-gap="0.0" data-min-container-gutter="0.0" data-min-label-clearance="2.0" data-min-segment-length="0.0">
+  <defs>
+    <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/>
+    </marker>
+    <marker id="arrowC" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowE" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#f97316"/>
+    </marker>
+    <marker id="arrowF" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ef4444"/>
+    </marker>
+    <marker id="arrowH" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6b7280"/>
+    </marker>
+    <filter id="shadowSoft" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <filter id="shadowGlass" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#020617" flood-opacity="0.28"/>
+    </filter>
+    <style>
+    text { font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Microsoft JhengHei', 'SimHei', sans-serif; }
+    .title { font-size: 30px; font-weight: 700; fill: #111827; }
+    .subtitle { font-size: 14px; font-weight: 500; fill: #6b7280; }
+    .section { font-size: 13px; font-weight: 700; fill: #2563eb; letter-spacing: 1.4px; }
+    .section-sub { font-size: 12px; font-weight: 500; fill: #64748b; }
+    .node-title { font-weight: 700; fill: #111827; }
+    .node-sub { font-weight: 500; fill: #6b7280; }
+    .node-type { font-size: 12px; font-weight: 700; fill: #64748b; letter-spacing: 0.08em; }
+    .arrow-label { font-size: 12px; font-weight: 600; fill: #6b7280; }
+    .legend { font-size: 12px; font-weight: 500; fill: #6b7280; }
+    .footnote { font-size: 12px; font-weight: 500; fill: #64748b; }
+    .metric-label { font-size: 8.5px; font-weight: 700; fill: #64748b; text-transform: uppercase; }
+    .metric-value { font-size: 9.5px; font-weight: 700; fill: #111827; }
+    </style>
+  </defs>
+  <rect data-graph-role="background" width="1500.0" height="1120.0" fill="#ffffff"/>
+  <text x="750.0" y="56" text-anchor="middle" class="title">Agent 如何用上你的语言能力</text>
+  <text x="750.0" y="82" text-anchor="middle" class="subtitle">Agent 不直连 LSP / 构建 / 测试 / 调试进程：工具面 → 平台 Host 服务 → 你注册的 provider；多数能力无需额外 Agent 代码</text>
+  <g id="agent-1" data-graph-role="container" data-container-id="agent-1" data-semantic-role="boundary" data-graph-bounds="40,124,1460,264">
+  <rect data-graph-role="container" x="40.0" y="124.0" width="1420.0" height="140.0" rx="16.0" fill="#f8fafc" stroke="#dbe5f1" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="58.0" y="148.0" class="section">语言智能 · 7 个 AGENT 工具（只读）</text>
+  <text x="58.0" y="168.0" class="section-sub">工具自动出现；有没有结果取决于你的 feature 与语言服务是否健康</text>
+    <rect id="agent-1-header" data-graph-role="reserved" data-reserved-kind="container-header" x="48" y="130" width="399.36" height="54" fill="none" stroke="none"/>
+  </g>
+  <g id="agent-2" data-graph-role="container" data-container-id="agent-2" data-semantic-role="boundary" data-graph-bounds="40,278,1460,418">
+  <rect data-graph-role="container" x="40.0" y="278.0" width="1420.0" height="140.0" rx="16.0" fill="#f8fafc" stroke="#dbe5f1" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="58.0" y="302.0" class="section">语言服务运维 · 语言知识</text>
+  <text x="58.0" y="322.0" class="section-sub">状态 / 日志 / 重启走 language-server；知识查询走 knowledge provider</text>
+    <rect id="agent-2-header" data-graph-role="reserved" data-reserved-kind="container-header" x="48" y="284" width="443.52" height="54" fill="none" stroke="none"/>
+  </g>
+  <g id="agent-3" data-graph-role="container" data-container-id="agent-3" data-semantic-role="boundary" data-graph-bounds="40,432,1460,572">
+  <rect data-graph-role="container" x="40.0" y="432.0" width="1420.0" height="140.0" rx="16.0" fill="#f8fafc" stroke="#dbe5f1" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="58.0" y="456.0" class="section">构建 · 5 个 AGENT 工具</text>
+  <text x="58.0" y="476.0" class="section-sub">实现 build provider 即可；Agent 工具按角色发现 provider，不认具体语言</text>
+    <rect id="agent-3-header" data-graph-role="reserved" data-reserved-kind="container-header" x="48" y="438" width="448.08" height="54" fill="none" stroke="none"/>
+  </g>
+  <g id="agent-4" data-graph-role="container" data-container-id="agent-4" data-semantic-role="boundary" data-graph-bounds="40,586,1460,726">
+  <rect data-graph-role="container" x="40.0" y="586.0" width="1420.0" height="140.0" rx="16.0" fill="#f8fafc" stroke="#dbe5f1" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="58.0" y="610.0" class="section">测试 · 4 个 AGENT 工具</text>
+  <text x="58.0" y="630.0" class="section-sub">实现 test provider 即可；ide_test_cancel 依赖 provider 响应取消信号</text>
+    <rect id="agent-4-header" data-graph-role="reserved" data-reserved-kind="container-header" x="48" y="592" width="443.04" height="54" fill="none" stroke="none"/>
+  </g>
+  <g id="agent-5" data-graph-role="container" data-container-id="agent-5" data-semantic-role="boundary" data-graph-bounds="40,740,1460,880">
+  <rect data-graph-role="container" x="40.0" y="740.0" width="1420.0" height="140.0" rx="16.0" fill="#f8fafc" stroke="#dbe5f1" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="58.0" y="764.0" class="section">运行 / 工具链 / 开发循环</text>
+  <text x="58.0" y="784.0" class="section-sub">RunProvider + 运行域 + 锚点决定可启动项；DevLoop 决定热更新；工具链 Agent 支持有平台限制</text>
+    <rect id="agent-5-header" data-graph-role="reserved" data-reserved-kind="container-header" x="48" y="746" width="567.12" height="54" fill="none" stroke="none"/>
+  </g>
+  <g id="agent-6" data-graph-role="container" data-container-id="agent-6" data-semantic-role="boundary" data-graph-bounds="40,894,1460,1034">
+  <rect data-graph-role="container" x="40.0" y="894.0" width="1420.0" height="140.0" rx="16.0" fill="#f8fafc" stroke="#dbe5f1" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="58.0" y="918.0" class="section">调试只读 / 端口</text>
+  <text x="58.0" y="938.0" class="section-sub">调试会话与调试 UI 由平台维护；当前只开放只读快照，没有调试控制类工具</text>
+    <rect id="agent-6-header" data-graph-role="reserved" data-reserved-kind="container-header" x="48" y="900" width="433.44" height="54" fill="none" stroke="none"/>
+  </g>
+  <path id="a1lm" data-graph-role="edge" data-edge-id="a1lm" data-source="a1l" data-target="a1m" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 395,218 L 455,218" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="a1mr" data-graph-role="edge" data-edge-id="a1mr" data-source="a1m" data-target="a1r" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 885,218 L 945,218" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="a2lm" data-graph-role="edge" data-edge-id="a2lm" data-source="a2l" data-target="a2m" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 395,372 L 455,372" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="a2mr" data-graph-role="edge" data-edge-id="a2mr" data-source="a2m" data-target="a2r" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 885,372 L 945,372" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="a3lm" data-graph-role="edge" data-edge-id="a3lm" data-source="a3l" data-target="a3m" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 395,526 L 455,526" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="a3mr" data-graph-role="edge" data-edge-id="a3mr" data-source="a3m" data-target="a3r" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 885,526 L 945,526" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="a4lm" data-graph-role="edge" data-edge-id="a4lm" data-source="a4l" data-target="a4m" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 395,680 L 455,680" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="a4mr" data-graph-role="edge" data-edge-id="a4mr" data-source="a4m" data-target="a4r" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 885,680 L 945,680" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="a5lm" data-graph-role="edge" data-edge-id="a5lm" data-source="a5l" data-target="a5m" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 395,834 L 455,834" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="a5mr" data-graph-role="edge" data-edge-id="a5mr" data-source="a5m" data-target="a5r" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 885,834 L 945,834" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="a6lm" data-graph-role="edge" data-edge-id="a6lm" data-source="a6l" data-target="a6m" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 395,988 L 455,988" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="a6mr" data-graph-role="edge" data-edge-id="a6mr" data-source="a6m" data-target="a6r" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 885,988 L 945,988" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <g id="node-a1l" data-graph-role="node" data-node-id="a1l" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="65,188,395,248">
+  <rect x="65.0" y="188.0" width="330.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="Agent 工具调用" data-text-max-width="306.0" x="230.0" y="218.0" text-anchor="middle" class="node-title" font-size="18">Agent 工具调用</text>
+  <text data-text-role="subtitle" data-full-text="7 个 ide_* 语言工具" data-text-max-width="306.0" x="230.0" y="240.0" text-anchor="middle" class="node-sub" font-size="12">7 个 ide_* 语言工具</text>
+  </g>
+  <g id="node-a1m" data-graph-role="node" data-node-id="a1m" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="455,188,885,248">
+  <rect x="455.0" y="188.0" width="430.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="devtoolsLanguageAgent → Feature Gateway" data-text-max-width="406.0" x="670.0" y="218.0" text-anchor="middle" class="node-title" font-size="17.32">devtoolsLanguageAgent → Feature Gateway</text>
+  <text data-text-role="subtitle" data-full-text="与编辑器共用同一套解析 / 归因" data-text-max-width="406.0" x="670.0" y="240.0" text-anchor="middle" class="node-sub" font-size="12">与编辑器共用同一套解析 / 归因</text>
+  </g>
+  <g id="node-a1r" data-graph-role="node" data-node-id="a1r" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="945,188,1425,248">
+  <rect x="945.0" y="188.0" width="480.0" height="60.0" rx="10.0" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="language-server 的 5 个 feature + 服务状态" data-text-max-width="456.0" x="1185.0" y="218.0" text-anchor="middle" class="node-title" font-size="18">language-server 的 5 个 feature + 服务状态</text>
+  <text data-text-role="subtitle" data-full-text="diagnostics / definition / references / documentSymbols / codeActions" data-text-max-width="456.0" x="1185.0" y="240.0" text-anchor="middle" class="node-sub" font-size="11.58">diagnostics / definition / references / documentSymbols / codeActions</text>
+  </g>
+  <g id="node-a2l" data-graph-role="node" data-node-id="a2l" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="65,342,395,402">
+  <rect x="65.0" y="342.0" width="330.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="Agent 工具调用" data-text-max-width="306.0" x="230.0" y="372.0" text-anchor="middle" class="node-title" font-size="18">Agent 工具调用</text>
+  <text data-text-role="subtitle" data-full-text="语言服务启停 · 知识查询" data-text-max-width="306.0" x="230.0" y="394.0" text-anchor="middle" class="node-sub" font-size="12">语言服务启停 · 知识查询</text>
+  </g>
+  <g id="node-a2m" data-graph-role="node" data-node-id="a2m" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="455,342,885,402">
+  <rect x="455.0" y="342.0" width="430.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="ServerStatusEndpoint · KnowledgeService" data-text-max-width="406.0" x="670.0" y="372.0" text-anchor="middle" class="node-title" font-size="17.56">ServerStatusEndpoint · KnowledgeService</text>
+  <text data-text-role="subtitle" data-full-text="状态 / 日志 / 启停；聚合 docs / context" data-text-max-width="406.0" x="670.0" y="394.0" text-anchor="middle" class="node-sub" font-size="12">状态 / 日志 / 启停；聚合 docs / context</text>
+  </g>
+  <g id="node-a2r" data-graph-role="node" data-node-id="a2r" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="945,342,1425,402">
+  <rect x="945.0" y="342.0" width="480.0" height="60.0" rx="10.0" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="language-server 状态 · knowledge provider" data-text-max-width="456.0" x="1185.0" y="372.0" text-anchor="middle" class="node-title" font-size="18">language-server 状态 · knowledge provider</text>
+  <text data-text-role="subtitle" data-full-text="不注册 Agent 工具；由平台统一挂载" data-text-max-width="456.0" x="1185.0" y="394.0" text-anchor="middle" class="node-sub" font-size="12">不注册 Agent 工具；由平台统一挂载</text>
+  </g>
+  <g id="node-a3l" data-graph-role="node" data-node-id="a3l" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="65,496,395,556">
+  <rect x="65.0" y="496.0" width="330.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="Agent 工具调用" data-text-max-width="306.0" x="230.0" y="526.0" text-anchor="middle" class="node-title" font-size="18">Agent 工具调用</text>
+  <text data-text-role="subtitle" data-full-text="modules / classpath / compile / status / cancel" data-text-max-width="306.0" x="230.0" y="548.0" text-anchor="middle" class="node-sub" font-size="11.7">modules / classpath / compile / status / cancel</text>
+  </g>
+  <g id="node-a3m" data-graph-role="node" data-node-id="a3m" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="455,496,885,556">
+  <rect x="455.0" y="496.0" width="430.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="devtoolsBuildAgent → RoleGateway.build" data-text-max-width="406.0" x="670.0" y="526.0" text-anchor="middle" class="node-title" font-size="18">devtoolsBuildAgent → RoleGateway.build</text>
+  <text data-text-role="subtitle" data-full-text="句柄按会话 + 根隔离；输出有界" data-text-max-width="406.0" x="670.0" y="548.0" text-anchor="middle" class="node-sub" font-size="12">句柄按会话 + 根隔离；输出有界</text>
+  </g>
+  <g id="node-a3r" data-graph-role="node" data-node-id="a3r" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="945,496,1425,556">
+  <rect x="945.0" y="496.0" width="480.0" height="60.0" rx="10.0" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="build provider" data-text-max-width="456.0" x="1185.0" y="526.0" text-anchor="middle" class="node-title" font-size="18">build provider</text>
+  <text data-text-role="subtitle" data-full-text="detect · projectModel · classpath · compile；尊重取消" data-text-max-width="456.0" x="1185.0" y="548.0" text-anchor="middle" class="node-sub" font-size="12">detect · projectModel · classpath · compile；尊重取消</text>
+  </g>
+  <g id="node-a4l" data-graph-role="node" data-node-id="a4l" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="65,650,395,710">
+  <rect x="65.0" y="650.0" width="330.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="Agent 工具调用" data-text-max-width="306.0" x="230.0" y="680.0" text-anchor="middle" class="node-title" font-size="18">Agent 工具调用</text>
+  <text data-text-role="subtitle" data-full-text="tests_list / test_run / test_result / test_cancel" data-text-max-width="306.0" x="230.0" y="702.0" text-anchor="middle" class="node-sub" font-size="10.87">tests_list / test_run / test_result / test_cancel</text>
+  </g>
+  <g id="node-a4m" data-graph-role="node" data-node-id="a4m" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="455,650,885,710">
+  <rect x="455.0" y="650.0" width="430.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="RunsService.testDiscover / testRun / testCancel" data-text-max-width="406.0" x="670.0" y="680.0" text-anchor="middle" class="node-title" font-size="14.83">RunsService.testDiscover / testRun / testCancel</text>
+  <text data-text-role="subtitle" data-full-text="协调器管理 runId 与有界输出" data-text-max-width="406.0" x="670.0" y="702.0" text-anchor="middle" class="node-sub" font-size="12">协调器管理 runId 与有界输出</text>
+  </g>
+  <g id="node-a4r" data-graph-role="node" data-node-id="a4r" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="945,650,1425,710">
+  <rect x="945.0" y="650.0" width="480.0" height="60.0" rx="10.0" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="test provider" data-text-max-width="456.0" x="1185.0" y="680.0" text-anchor="middle" class="node-title" font-size="18">test provider</text>
+  <text data-text-role="subtitle" data-full-text="discover · run · rerunFailed；遵守 AbortSignal" data-text-max-width="456.0" x="1185.0" y="702.0" text-anchor="middle" class="node-sub" font-size="12">discover · run · rerunFailed；遵守 AbortSignal</text>
+  </g>
+  <g id="node-a5l" data-graph-role="node" data-node-id="a5l" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="65,804,395,864">
+  <rect x="65.0" y="804.0" width="330.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="Agent 工具调用" data-text-max-width="306.0" x="230.0" y="834.0" text-anchor="middle" class="node-title" font-size="18">Agent 工具调用</text>
+  <text data-text-role="subtitle" data-full-text="run_* · run_config_* · dev_* · ide_toolchain_*" data-text-max-width="306.0" x="230.0" y="856.0" text-anchor="middle" class="node-sub" font-size="11.65">run_* · run_config_* · dev_* · ide_toolchain_*</text>
+  </g>
+  <g id="node-a5m" data-graph-role="node" data-node-id="a5m" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="455,804,885,864">
+  <rect x="455.0" y="804.0" width="430.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="RunsService（运行 / 配置 / 开发 / 工具链）" data-text-max-width="406.0" x="670.0" y="834.0" text-anchor="middle" class="node-title" font-size="17.88">RunsService（运行 / 配置 / 开发 / 工具链）</text>
+  <text data-text-role="subtitle" data-full-text="run queue · toolchain · DevLoop · 运行配置" data-text-max-width="406.0" x="670.0" y="856.0" text-anchor="middle" class="node-sub" font-size="12">run queue · toolchain · DevLoop · 运行配置</text>
+  </g>
+  <g id="node-a5r" data-graph-role="node" data-node-id="a5r" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="945,804,1425,864">
+  <rect x="945.0" y="804.0" width="480.0" height="60.0" rx="10.0" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="RunProvider + runTypes/vias + 锚点 + DevLoop + toolchain" data-text-max-width="456.0" x="1185.0" y="834.0" text-anchor="middle" class="node-title" font-size="14.38">RunProvider + runTypes/vias + 锚点 + DevLoop + toolchain</text>
+  <text data-text-role="subtitle" data-full-text="当前限制见文档：run_config_add 入口类型 / 工具链摘要 / dev_*" data-text-max-width="456.0" x="1185.0" y="856.0" text-anchor="middle" class="node-sub" font-size="12">当前限制见文档：run_config_add 入口类型 / 工具链摘要 / dev_*</text>
+  </g>
+  <g id="node-a6l" data-graph-role="node" data-node-id="a6l" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="65,958,395,1018">
+  <rect x="65.0" y="958.0" width="330.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="Agent 工具调用" data-text-max-width="306.0" x="230.0" y="988.0" text-anchor="middle" class="node-title" font-size="18">Agent 工具调用</text>
+  <text data-text-role="subtitle" data-full-text="ide_debug_state · ide_ports_list" data-text-max-width="306.0" x="230.0" y="1010.0" text-anchor="middle" class="node-sub" font-size="12">ide_debug_state · ide_ports_list</text>
+  </g>
+  <g id="node-a6m" data-graph-role="node" data-node-id="a6m" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="455,958,885,1018">
+  <rect x="455.0" y="958.0" width="430.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="RunsService 调试快照 · 端口注册表" data-text-max-width="406.0" x="670.0" y="988.0" text-anchor="middle" class="node-title" font-size="18">RunsService 调试快照 · 端口注册表</text>
+  <text data-text-role="subtitle" data-full-text="只读；端口来自受管运行" data-text-max-width="406.0" x="670.0" y="1010.0" text-anchor="middle" class="node-sub" font-size="12">只读；端口来自受管运行</text>
+  </g>
+  <g id="node-a6r" data-graph-role="node" data-node-id="a6r" data-semantic-role="node" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="945,958,1425,1018">
+  <rect x="945.0" y="958.0" width="480.0" height="60.0" rx="10.0" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.8" filter="url(#shadowSoft)"/>
+  <text data-text-role="title" data-full-text="debug adapter / locator 让会话存在" data-text-max-width="456.0" x="1185.0" y="988.0" text-anchor="middle" class="node-title" font-size="18">debug adapter / locator 让会话存在</text>
+  <text data-text-role="subtitle" data-full-text="后端与调试 UI 同源；当前无控制类工具" data-text-max-width="456.0" x="1185.0" y="1010.0" text-anchor="middle" class="node-sub" font-size="12">后端与调试 UI 同源；当前无控制类工具</text>
+  </g>
+  <g id="footer" data-graph-role="reserved" data-graph-bounds="45,1068,920,1084">
+  <text x="45.0" y="1080.0" class="footnote">颜色：灰 = 平台已有 · 蓝 = 语言包 provider · 绿 = 构建包 provider。语言包不注册 Agent 工具；/ide、ide-workflow Skill 与 IDE workspace facts 也读同一组 Host 服务</text>
+  </g>
+</svg>

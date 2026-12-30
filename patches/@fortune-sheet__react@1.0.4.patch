@@ -1,0 +1,56 @@
+diff --git a/dist/index.esm.js b/dist/index.esm.js
+index c4486a2b38bec4eff10cdfda4d3748d40bfb71ba..f44f78352e453468d33d8f8e3c185ac7ad3676b0 100644
+--- a/dist/index.esm.js
++++ b/dist/index.esm.js
+@@ -921,7 +921,7 @@ var InputBox = function InputBox() {
+     return {};
+   }, [context.luckysheetfile, context.currentSheetId, context.luckysheetCellUpdate, firstSelection]);
+   useLayoutEffect(function () {
+-    if (!context.allowEdit) {
++    if (!context.allowEdit && context.forceFormulaRef) {
+       setContext(function (ctx) {
+         var flowdata = getFlowdata(ctx);
+         if (!_.isNil(flowdata) && ctx.forceFormulaRef) {
+@@ -6733,12 +6733,12 @@ var FxEditor = function FxEditor() {
+         if (isInlineStringCell(cell)) {
+           value = getInlineStringNoStyle(r, c, d);
+         } else if (cell.f) {
+-          value = getCellValue(r, c, d, "f");
++          value = context.allowEdit === false ? cell.f : getCellValue(r, c, d, "f");
+         } else {
+           value = valueShowEs(r, c, d);
+         }
+       }
+-      refs.fxInput.current.innerHTML = escapeHTMLTag(escapeScriptTag(value));
++      if (context.allowEdit === false) refs.fxInput.current.textContent = value; else refs.fxInput.current.innerHTML = escapeHTMLTag(escapeScriptTag(value));
+     } else {
+       refs.fxInput.current.innerHTML = "";
+     }
+diff --git a/dist/index.js b/dist/index.js
+index e4045518773578e3faaa3a58985a5585f9683088..d0033d9767e11fb1cbcd6d20edb8ce3c45683b0b 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -932,7 +932,7 @@ var InputBox = function InputBox() {
+     return {};
+   }, [context.luckysheetfile, context.currentSheetId, context.luckysheetCellUpdate, firstSelection]);
+   React.useLayoutEffect(function () {
+-    if (!context.allowEdit) {
++    if (!context.allowEdit && context.forceFormulaRef) {
+       setContext(function (ctx) {
+         var flowdata = core.getFlowdata(ctx);
+         if (!___default['default'].isNil(flowdata) && ctx.forceFormulaRef) {
+@@ -6744,12 +6744,12 @@ var FxEditor = function FxEditor() {
+         if (core.isInlineStringCell(cell)) {
+           value = core.getInlineStringNoStyle(r, c, d);
+         } else if (cell.f) {
+-          value = core.getCellValue(r, c, d, "f");
++          value = context.allowEdit === false ? cell.f : core.getCellValue(r, c, d, "f");
+         } else {
+           value = core.valueShowEs(r, c, d);
+         }
+       }
+-      refs.fxInput.current.innerHTML = core.escapeHTMLTag(core.escapeScriptTag(value));
++      if (context.allowEdit === false) refs.fxInput.current.textContent = value; else refs.fxInput.current.innerHTML = core.escapeHTMLTag(core.escapeScriptTag(value));
+     } else {
+       refs.fxInput.current.innerHTML = "";
+     }

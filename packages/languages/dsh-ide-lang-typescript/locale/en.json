@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "TypeScript / JavaScript language support",
+    "description": "tsserver language service (completion, navigation, references, diagnostics and more), tsconfig awareness, runs and type checking."
+  }
+}

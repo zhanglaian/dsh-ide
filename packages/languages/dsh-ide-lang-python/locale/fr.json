@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prise en charge du langage Python",
+    "description": "Service de langage pyright (complétion, navigation, références, diagnostics, etc.), détection de l’interpréteur et de l’environnement virtuel, exécution, débogage et vérifications d’environnement."
+  }
+}

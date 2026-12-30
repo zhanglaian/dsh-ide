@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH IDE",
+    "description": "DSH IDE のベースバンドル：ファイル、Git、実行管理、ワークベンチ、ターミナル、IDE 設定。"
+  }
+}

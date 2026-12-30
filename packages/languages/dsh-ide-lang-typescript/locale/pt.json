@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Suporte às linguagens TypeScript / JavaScript",
+    "description": "Serviço de linguagem tsserver (preenchimento, navegação, referências, diagnósticos e mais), leitura de tsconfig, execução e verificação de tipos."
+  }
+}

@@ -1,0 +1,5 @@
+{
+  // 夹具：语法不完整（缺收尾大括号），解析器应给 tsconfig.invalid-json
+  "compilerOptions": {
+    "strict": true,
+  }

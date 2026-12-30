@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Maven-Build-Unterstützung",
+    "description": "Maven-Projektmodell, Klassenpfad, Kompilierung, Toolchain, Umgebungsprüfungen und das Maven-Toolfenster."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Maven 构建支持",
+    "description": "项目模型、classpath、编译、工具链、环境检查与 Maven 工具窗。"
+  }
+}

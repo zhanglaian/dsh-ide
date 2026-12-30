@@ -1,0 +1,12 @@
+/** 宿主内核公开面：`LanguagePlatform`、知识服务与相关类型。 */
+export * from './kernel.js'
+export * from './knowledge.js'
+export * from './knowledge-tool.js'
+export * from './workspace-edit-gateway.js'
+export * from './lsp/index.js'
+export * from './ports.js'
+export * from './role-gateway.js'
+export * from './debug-backend.js'
+export * from './external-tools.js'
+export * from './document-content.js'
+export * from './document-endpoint.js'
