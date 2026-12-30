@@ -31,12 +31,13 @@ const ROOT_KEY = '/ws'
  * @returns `predicate` 的真值。
  */
 async function waitFor(predicate, label = '条件') {
-  for (let round = 0; round < 500; round++) {
+  const deadline = Date.now() + 10_000
+  for (;;) {
     const value = predicate()
     if (value) return value
-    await new Promise((done) => setImmediate(done))
+    if (Date.now() > deadline) throw new Error(`等待超时：${label}`)
+    await new Promise((done) => setTimeout(done, 5))
   }
-  throw new Error(`等待超时：${label}`)
 }
 
 /** 快照里的声明名，排序后便于断言。 */

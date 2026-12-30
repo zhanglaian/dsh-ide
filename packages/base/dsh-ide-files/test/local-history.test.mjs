@@ -38,12 +38,13 @@ import { DevtoolsFilesService } from '../lib/service.js'
 
 /** 等一个同步条件成立（让出事件循环）。 */
 async function waitFor(predicate, label = '条件') {
-  for (let round = 0; round < 500; round++) {
+  const deadline = Date.now() + 10_000
+  for (;;) {
     const value = predicate()
     if (value) return value
-    await new Promise((done) => setImmediate(done))
+    if (Date.now() > deadline) throw new Error(`等待超时：${label}`)
+    await new Promise((done) => setTimeout(done, 5))
   }
-  throw new Error(`等待超时：${label}`)
 }
 
 /** 版本令牌（与假 fs 的 stat 保持一致）。 */
