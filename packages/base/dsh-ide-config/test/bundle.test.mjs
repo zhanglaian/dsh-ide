@@ -1710,12 +1710,14 @@ test('★ 首页节面板：id 等于节 id，并声明 ide.config.home.section 
   )
 })
 
-test('★ 账号与远程 SSR：只渲染贡献方分段，不再带版本与更新', () => {
+test('★ 账号与远程 SSR：贡献方分段 + 开源与客户端，不再带版本与更新', () => {
   const { exports } = applied({ keepHome: true })
   const html = render(exports.IdeConfigHome, {
     renderSlot: (name) => require_('react').createElement('div', { 'data-section': name }, '登录'),
   })
   assert.match(html, /data-ide-config-home=""/, '账号与远程根节点没有标记')
+  assert.match(html, /data-ide-config-community=""/, '账号与远程底部没有「开源与客户端」区')
+  assert.match(html, /data-ide-config-github=""/, '没有 GitHub 开源卡')
   assert.ok(!html.includes('DSH 开发工具'), '降级后的账号页不该再渲染品牌头')
   assert.ok(!html.includes('把 IDE 搬进 DSH'), '降级后的账号页不该再渲染宣传句')
   assert.ok(html.includes('data-section="ide.config.home.section"'), '没有渲染分段子槽')
@@ -1745,7 +1747,7 @@ test('★ 检查更新：只查 npm 的 latest，失败只说一句失败', asyn
 
 // ── 基础包自带的 DSH Remote 下载入口（不依赖 dsh-remote 安装） ─────────────
 
-test('★ 侧栏下载入口：展开态有下载、设置、暂停一天；折叠态只留图标链接', () => {
+test('★ 侧栏下载入口：展开态是下载卡 + 一个更多按钮；折叠态只留图标链接', () => {
   const { exports } = loadBundle()
   exports.resetDownloadPromoForTests()
   const wide = render(exports.SidebarPromo, { wide: true })
@@ -1756,10 +1758,11 @@ test('★ 侧栏下载入口：展开态有下载、设置、暂停一天；折�
   assert.ok(wide.includes('target="_blank"'))
   assert.ok(wide.includes('rel="noopener noreferrer"'))
   assert.ok(wide.includes('aria-label="DSH Remote 下载入口"'))
+  assert.ok(wide.includes('data-dsh-ide-sidebar-promo-settings=""'))
   assert.ok(wide.includes('aria-label="DSH Remote 下载入口设置"'))
   assert.ok(wide.includes('aria-haspopup="dialog"'))
-  assert.ok(wide.includes('aria-label="关闭 DSH Remote 下载入口 1 天"'))
-  assert.ok(wide.includes('title="1 天内不再显示"'))
+  assert.equal((wide.match(/<button/g) ?? []).length, 1, '展开态卡片只保留一个更多按钮')
+  assert.ok(!wide.includes('隐藏 1 天'), '暂停入口不该再挤在卡片上')
   assert.ok(!wide.includes('role="dialog"'), '没点设置就渲染了弹层')
 
   const rail = render(exports.SidebarPromo, { wide: false })
@@ -1796,13 +1799,50 @@ test('★ 侧栏下载入口：暂停 24 小时 / 永久关闭时隐藏，重新
   exports.resetDownloadPromoForTests()
 })
 
-test('★ 首页永久开关：即使没有远程插件也有「下载入口」设置节，可再次打开', () => {
+test('★ 开源与客户端：GitHub 卡提供 Star 与源码入口，打开新标签页', () => {
   const { exports } = loadBundle()
-  const html = render(exports.DownloadEntrySection, {})
+  const html = render(exports.CommunitySection, {})
+  assert.match(html, /data-ide-config-community=""/)
+  assert.match(html, /data-ide-config-github=""/)
+  assert.ok(html.includes('开源与客户端'))
+  assert.ok(html.includes('zhanglaian/dsh-ide'))
+  assert.ok(html.includes('https://github.com/zhanglaian/dsh-ide'))
+  assert.ok(html.includes('在 GitHub 上 Star'))
+  assert.ok(html.includes('查看源码'))
+  assert.ok(html.includes('aria-label="在 GitHub 上 Star（在新标签页打开）"'), 'Star 的可访问名称要包含可见文字')
+  assert.ok(html.includes('aria-label="查看源码（在新标签页打开）"'), '查看源码的可访问名称要包含可见文字')
+  assert.ok(html.includes('MIT'))
+  assert.ok(html.includes('target="_blank"'))
+  assert.ok(html.includes('rel="noopener noreferrer"'))
+  assert.ok(html.includes('data-ide-config-promo-section=""'), '同一节里还要有 DSH Remote 客户端卡')
+})
+
+test('★ 开源与客户端：DSH Remote 卡区分已显示 / 已隐藏 / 已暂停', () => {
+  const { exports } = loadBundle()
+  exports.resetDownloadPromoForTests()
+  let html = render(exports.DownloadEntrySection, {})
   assert.match(html, /data-ide-config-promo-section=""/)
-  assert.ok(html.includes('下载入口'))
-  assert.ok(html.includes('显示 DSH Remote 下载入口'))
+  assert.match(html, /data-state="shown"/)
+  assert.ok(html.includes('DSH Remote 客户端'))
+  assert.ok(html.includes('下载 DSH Remote'))
+  assert.ok(html.includes('href="https://dshremote.cn/download"'))
+  assert.ok(html.includes('aria-label="下载 DSH Remote（在新标签页打开）"'), '下载链接的可访问名称要包含可见文字')
+  assert.ok(html.includes('已显示'))
+  assert.ok(html.includes('在侧栏和「远程接入」下方显示下载入口'))
   assert.ok(html.includes('永久隐藏'))
-  assert.ok(html.includes('只隐藏 1 天'))
+  assert.ok(html.includes('「隐藏 1 天」只会暂停显示'))
   assert.match(html, /data-primitive="Switch"/)
+
+  exports.setDownloadPromoEnabled(false)
+  html = render(exports.DownloadEntrySection, {})
+  assert.match(html, /data-state="hidden"/)
+  assert.ok(html.includes('已隐藏'))
+  assert.ok(!html.includes('>已显示<'))
+
+  exports.setDownloadPromoEnabled(true)
+  exports.snoozeDownloadPromo()
+  html = render(exports.DownloadEntrySection, {})
+  assert.match(html, /data-state="snoozed"/)
+  assert.ok(html.includes('已暂停 1 天'))
+  exports.resetDownloadPromoForTests()
 })

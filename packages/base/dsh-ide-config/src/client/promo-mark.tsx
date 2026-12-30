@@ -69,22 +69,62 @@ export function DownloadIcon({ size = 14 }: { readonly size?: number }): ReactNo
   )
 }
 
-/** 关闭。 */
-export function CloseIcon({ size = 14 }: { readonly size?: number }): ReactNode {
+/** 更多操作（三点菜单）。 */
+export function MoreIcon({ size = 16 }: { readonly size?: number }): ReactNode {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="5" cy="12" r="1.7" />
+      <circle cx="12" cy="12" r="1.7" />
+      <circle cx="19" cy="12" r="1.7" />
+    </svg>
+  )
+}
+
+/** 打开外部链接。 */
+export function ArrowUpRightIcon({ size = 13 }: { readonly size?: number }): ReactNode {
   return (
     <StrokeIcon size={size}>
-      <path d="M6 6l12 12M18 6 6 18" />
+      <path d="M7 17 17 7M8.5 7H17v8.5" />
     </StrokeIcon>
   )
 }
 
-/** 下载入口设置（三枚滑杆）。 */
-export function PromoSettingsIcon({ size = 15 }: { readonly size?: number }): ReactNode {
+/** 五角星（GitHub Star / 装饰）。 */
+export function StarIcon({ size = 14 }: { readonly size?: number }): ReactNode {
   return (
-    <StrokeIcon size={size}>
-      <path d="M4 7h8M17 7h3M4 17h3M12 17h8" />
-      <circle cx="14.5" cy="7" r="2" />
-      <circle cx="9.5" cy="17" r="2" />
-    </StrokeIcon>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M12 2.6l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.4l-5.8 3.06 1.1-6.46L2.61 9.42l6.49-.94L12 2.6Z" />
+    </svg>
+  )
+}
+
+/** GitHub 官方 Octocat 标（GitHub brand mark）。 */
+export function GitHubMark({ size = 20 }: { readonly size?: number }): ReactNode {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      role="presentation"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+    </svg>
   )
 }

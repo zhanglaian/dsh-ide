@@ -303,31 +303,33 @@ body[data-ds-dark-theme] .dsh-ide-config-page{--dsh-ide-accent-ink:var(--dsw-sta
   width: 100%;
   min-width: 0;
   margin: 8px 0 2px;
-  padding: 9px 6px 9px 9px;
+  padding: 7px 7px 7px 8px;
   overflow: hidden;
-  border: .5px solid color-mix(in srgb, var(--dsw-alias-state-business-primary) 22%, var(--dsw-alias-border-l2));
+  border: .5px solid var(--dsw-alias-border-l2);
   border-radius: var(--dsw-radius-md);
   background:
-    radial-gradient(120px 64px at 0% 50%, color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent), transparent 78%),
-    linear-gradient(100deg, color-mix(in srgb, var(--dsw-alias-state-business-primary) 7%, var(--dsw-alias-bg-layer-1)) 0%, var(--dsw-alias-bg-layer-1) 100%);
+    radial-gradient(120px 60px at 0% 50%, color-mix(in srgb, var(--dsw-alias-state-business-primary) 11%, transparent), transparent 78%),
+    linear-gradient(105deg, color-mix(in srgb, var(--dsw-alias-state-business-primary) 5%, var(--dsw-alias-bg-layer-1)) 0%, var(--dsw-alias-bg-layer-1) 100%);
   box-shadow: var(--dsw-shadow-lv1);
   transition: border-color .16s ease, box-shadow .16s ease;
 }
-.dsh-ide-config-sidebar-promo:hover { border-color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 36%, var(--dsw-alias-border-l2)); box-shadow: var(--dsw-shadow-lv2); }
-.dsh-ide-config-sidebar-promo-top { display: flex; align-items: flex-start; gap: 2px; min-width: 0; }
+.dsh-ide-config-sidebar-promo:hover { border-color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 30%, var(--dsw-alias-border-l2)); box-shadow: var(--dsw-shadow-lv2); }
+.dsh-ide-config-sidebar-promo-top { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .dsh-ide-config-sidebar-promo-link {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
+  padding: 2px 0;
   border-radius: var(--dsw-radius-sm);
   color: inherit;
   text-decoration: none;
 }
 .dsh-ide-config-sidebar-promo-link:focus-visible,
-.dsh-ide-config-sidebar-promo-iconbtn:focus-visible,
+.dsh-ide-config-sidebar-promo-more:focus-visible,
 .dsh-ide-config-sidebar-promo-rail:focus-visible,
+.dsh-ide-config-sidebar-promo-panel-snooze:focus-visible,
 .dsh-ide-config-sidebar-promo-panel-close:focus-visible {
   outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
   outline-offset: 2px;
@@ -347,22 +349,22 @@ body[data-ds-dark-theme] .dsh-ide-config-page{--dsh-ide-accent-ink:var(--dsw-sta
 .dsh-ide-config-sidebar-promo-name { min-width: 0; overflow: hidden; font-size: 12.5px; font-weight: 600; line-height: 17px; letter-spacing: -.005em; color: var(--dsw-alias-label-primary); text-overflow: ellipsis; white-space: nowrap; }
 .dsh-ide-config-sidebar-promo-sub { display: inline-flex; align-items: center; gap: 3px; min-width: 0; overflow: hidden; color: var(--dsw-alias-state-business-primary); font-size: 11px; font-weight: 500; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
 .dsh-ide-config-sidebar-promo-sub svg { flex: none; }
-.dsh-ide-config-sidebar-promo-controls { display: flex; align-items: center; flex: none; gap: 0; }
-.dsh-ide-config-sidebar-promo-iconbtn {
+.dsh-ide-config-sidebar-promo-more {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   flex: none;
   padding: 0;
   border: 0;
-  border-radius: var(--dsw-radius-xs);
+  border-radius: var(--dsw-radius-sm);
   background: transparent;
   color: var(--dsw-alias-label-tertiary);
   cursor: pointer;
   transition: background-color .14s ease, color .14s ease;
 }
-.dsh-ide-config-sidebar-promo-iconbtn:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.dsh-ide-config-sidebar-promo-more:hover,
+.dsh-ide-config-sidebar-promo-more[aria-expanded=true] { background: var(--dsw-alias-interactive-bg-active); color: var(--dsw-alias-label-primary); }
 .dsh-ide-config-sidebar-promo-rail {
   display: grid;
   place-items: center;
@@ -404,26 +406,80 @@ body[data-ds-dark-theme] .dsh-ide-config-page{--dsh-ide-accent-ink:var(--dsw-sta
 .dsh-ide-config-sidebar-promo-panel-label { display: block; font-size: 12.5px; font-weight: 500; line-height: 19px; color: var(--dsw-alias-label-primary); }
 .dsh-ide-config-sidebar-promo-panel-rowmain p { margin: 2px 0 0; font-size: 11.5px; line-height: 17px; color: var(--dsw-alias-label-secondary); }
 .dsh-ide-config-sidebar-promo-panel-note { margin: 9px 0 0; font-size: 11.5px; line-height: 17px; color: var(--dsw-alias-label-secondary); }
-.dsh-ide-config-sidebar-promo-panel-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
-.dsh-ide-config-sidebar-promo-panel-close { height: 30px; padding: 0 11px; border: .5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-sm); background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color .14s ease; }
+.dsh-ide-config-sidebar-promo-panel-foot { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.dsh-ide-config-sidebar-promo-panel-snooze { height: 30px; padding: 0 9px; border: 0; border-radius: var(--dsw-radius-sm); background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color .14s ease, color .14s ease; }
+.dsh-ide-config-sidebar-promo-panel-snooze:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.dsh-ide-config-sidebar-promo-panel-close { height: 30px; margin-left: auto; padding: 0 11px; border: .5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-sm); background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color .14s ease; }
 .dsh-ide-config-sidebar-promo-panel-close:hover { background: var(--dsw-alias-interactive-bg-hover); }
 
-/* 「账号与远程」底部的永久开关：沿用远程接入段的节标题 + 发丝线行口径。 */
-.dsh-ide-config-promo-section { display: flex; flex-direction: column; min-width: 0; margin-top: 26px; }
-.dsh-ide-config-promo-section-title { margin: 0; font-size: 15px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; color: var(--dsw-alias-label-primary); }
-.dsh-ide-config-promo-section-rows { display: flex; flex-direction: column; min-width: 0; margin-top: 12px; overflow: hidden; border: .5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-md); background: var(--dsw-alias-bg-layer-1); }
-.dsh-ide-config-promo-section-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 320px); column-gap: 32px; align-items: center; min-width: 0; padding: 16px 18px; }
-.dsh-ide-config-promo-section-main { min-width: 0; }
-.dsh-ide-config-promo-section-label { display: block; font-size: 13px; font-weight: 500; line-height: 20px; color: var(--dsw-alias-label-primary); }
-.dsh-ide-config-promo-section-hint { margin: 2px 0 0; max-width: 68ch; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
-.dsh-ide-config-promo-section-control { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; min-width: 0; min-height: 20px; }
-@media (max-width: 900px) {
-  .dsh-ide-config-promo-section-row { grid-template-columns: minmax(0, 1fr); row-gap: 10px; align-items: start; padding: 14px; }
-  .dsh-ide-config-promo-section-control { justify-content: flex-start; }
+/* ── 「开源与客户端」：深色 GitHub 开源卡 + 浅色 DSH Remote 客户端卡 ──────── */
+.dsh-ide-config-community { display: flex; flex-direction: column; min-width: 0; margin-top: 26px; container-type: inline-size; container-name: dsh-ide-config-community; }
+.dsh-ide-config-community-title { margin: 0; font-size: 15px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; color: var(--dsw-alias-label-primary); }
+.dsh-ide-config-community-grid { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(252px, 1fr); gap: 12px; align-items: stretch; min-width: 0; margin-top: 12px; }
+
+.dsh-ide-config-github {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: 200px;
+  padding: 18px 20px 16px;
+  overflow: hidden;
+  border: 1px solid var(--dsw-static-neutral-bluish-800);
+  border-radius: var(--dsw-radius-md);
+  background:
+    radial-gradient(360px 200px at 100% 0%, color-mix(in srgb, var(--dsw-static-deepseek-400) 22%, transparent), transparent 70%),
+    linear-gradient(145deg, var(--dsw-static-neutral-bluish-1000) 0%, var(--dsw-static-neutral-bluish-950) 100%);
+  color: var(--dsw-static-neutral-bluish-50);
+  box-shadow: var(--dsw-shadow-lv1);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.dsh-ide-config-github:hover { border-color: var(--dsw-static-neutral-bluish-750); box-shadow: var(--dsw-shadow-lv2); }
+.dsh-ide-config-github-watermark { position: absolute; z-index: -1; right: -18px; top: -20px; width: 148px; height: 148px; color: var(--dsw-static-neutral-bluish-500); opacity: .22; pointer-events: none; }
+.dsh-ide-config-github-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dsh-ide-config-github-mark { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none; border: 1px solid color-mix(in srgb, var(--dsw-static-neutral-bluish-50) 16%, transparent); border-radius: var(--dsw-radius-sm); background: color-mix(in srgb, var(--dsw-static-neutral-bluish-50) 7%, transparent); color: var(--dsw-static-neutral-bluish-50); }
+.dsh-ide-config-github-repo { min-width: 0; overflow: hidden; font-family: var(--dsh-ide-mono); font-size: 11.5px; line-height: 18px; letter-spacing: -.01em; color: var(--dsw-static-neutral-bluish-300); text-overflow: ellipsis; white-space: nowrap; }
+.dsh-ide-config-github-license { display: inline-flex; align-items: center; height: 19px; flex: none; margin-left: auto; padding: 0 7px; border: 1px solid var(--dsw-static-neutral-bluish-800); border-radius: 999px; background: var(--dsw-static-neutral-bluish-900); color: var(--dsw-static-neutral-bluish-400); font-family: var(--dsh-ide-mono); font-size: 9.5px; font-weight: 600; line-height: 19px; letter-spacing: .04em; }
+.dsh-ide-config-github-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.dsh-ide-config-github-title { margin: 0; font-size: 17px; font-weight: 600; line-height: 24px; letter-spacing: -.02em; color: var(--dsw-static-neutral-bluish-50); text-wrap: balance; }
+.dsh-ide-config-github-desc { margin: 0; max-width: 48ch; font-size: 12px; line-height: 19px; color: var(--dsw-static-neutral-bluish-400); overflow-wrap: anywhere; }
+.dsh-ide-config-github-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-width: 0; margin-top: 2px; }
+.dsh-ide-config-github-star { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; height: 34px; padding: 0 13px 0 11px; border-radius: var(--dsw-radius-sm); background: var(--dsw-static-neutral-bluish-50); color: var(--dsw-static-neutral-bluish-1000); font-size: 12px; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; box-shadow: var(--dsw-shadow-lv1); transition: background-color .16s ease, transform .16s ease, box-shadow .16s ease; }
+.dsh-ide-config-github-star svg { flex: none; color: var(--dsw-static-amber-500); }
+.dsh-ide-config-github-star:hover { background: var(--dsw-static-neutral-bluish-00); transform: translateY(-1px); box-shadow: var(--dsw-shadow-lv2); }
+.dsh-ide-config-github-star:active { transform: translateY(0); }
+.dsh-ide-config-github-star:focus-visible, .dsh-ide-config-github-source:focus-visible { outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 2px; }
+.dsh-ide-config-github-source { display: inline-flex; align-items: center; gap: 4px; min-width: 0; height: 30px; padding: 0 4px; border-radius: 6px; color: var(--dsw-static-neutral-bluish-300); font-size: 12px; font-weight: 500; line-height: 18px; text-decoration: none; white-space: nowrap; transition: color .16s ease, background-color .16s ease; }
+.dsh-ide-config-github-source:hover { color: var(--dsw-static-neutral-bluish-00); background: color-mix(in srgb, var(--dsw-static-neutral-bluish-50) 9%, transparent); }
+
+.dsh-ide-config-client-card { box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; padding: 16px 16px 13px; border: .5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-md); background: linear-gradient(155deg, color-mix(in srgb, var(--dsw-alias-state-business-primary) 5%, var(--dsw-alias-bg-layer-1)) 0%, var(--dsw-alias-bg-layer-1) 55%); box-shadow: var(--dsw-shadow-lv1); }
+.dsh-ide-config-client-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dsh-ide-config-client-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border: .5px solid color-mix(in srgb, var(--dsw-alias-state-business-primary) 20%, var(--dsw-alias-border-l2)); border-radius: var(--dsw-radius-sm); background: var(--dsw-alias-bg-layer-1); box-shadow: var(--dsw-shadow-lv1); }
+.dsh-ide-config-client-copy { display: flex; flex: 1 1 auto; flex-direction: column; gap: 1px; min-width: 0; }
+.dsh-ide-config-client-title { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 20px; letter-spacing: -.01em; color: var(--dsw-alias-label-primary); overflow-wrap: anywhere; }
+.dsh-ide-config-client-tagline { margin: 0; font-size: 11.5px; line-height: 17px; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
+.dsh-ide-config-client-hint { margin: 12px 0 0; max-width: 56ch; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
+.dsh-ide-config-client-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; min-width: 0; margin-top: auto; padding-top: 13px; }
+.dsh-ide-config-client-download { display: inline-flex; align-items: center; gap: 5px; min-width: 0; height: 28px; margin-left: -7px; padding: 0 7px; border-radius: 7px; color: var(--dsh-ide-accent-ink); font-size: 12px; font-weight: 500; line-height: 18px; text-decoration: none; white-space: nowrap; transition: background-color .14s ease, color .14s ease; }
+.dsh-ide-config-client-download:hover { background: var(--dsh-ide-accent-wash); color: var(--dsh-ide-accent-ink); }
+.dsh-ide-config-client-download:focus-visible { outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 1px; }
+.dsh-ide-config-client-download svg { flex: none; }
+.dsh-ide-config-client-download svg:last-child { opacity: .65; }
+.dsh-ide-config-client-state { display: inline-flex; align-items: center; gap: 5px; flex: none; font-size: 11.5px; line-height: 18px; color: var(--dsw-alias-label-secondary); white-space: nowrap; }
+.dsh-ide-config-client-state-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--dsw-alias-label-tertiary); }
+.dsh-ide-config-client-card[data-state=shown] .dsh-ide-config-client-state-dot { background: var(--dsw-alias-state-success-primary); }
+.dsh-ide-config-client-card[data-state=snoozed] .dsh-ide-config-client-state-dot { background: var(--dsw-alias-state-warn-primary); }
+@container dsh-ide-config-community (max-width: 660px) {
+  .dsh-ide-config-community-grid { grid-template-columns: minmax(0, 1fr); }
+  .dsh-ide-config-github { min-height: 0; }
 }
 
 @media (prefers-reduced-motion:reduce){
-.dsh-ide-config-search-input,.dsh-ide-config-search-clear,.dsh-ide-config-nav-group-toggle,.dsh-ide-config-nav-row,.dsh-ide-config-nav-toggle,.dsh-ide-config-nav-item,.dsh-ide-config-nav-section,.dsh-ide-config-nav-chevron,.dsh-ide-config-tutorial,.dsh-ide-config-section-reset,.dsh-ide-config-row-reset,.dsh-ide-config-retry,.dsh-ide-config-input,.dsh-ide-config-select,.dsh-ide-config-switch,.dsh-ide-config-switch::after,.dsh-ide-config-search-hit,.dsh-ide-config-search-hit-arrow,.dsh-ide-config-sidebar-promo,.dsh-ide-config-sidebar-promo-iconbtn,.dsh-ide-config-sidebar-promo-rail,.dsh-ide-config-sidebar-promo-panel-close{transition:none}
+.dsh-ide-config-search-input,.dsh-ide-config-search-clear,.dsh-ide-config-nav-group-toggle,.dsh-ide-config-nav-row,.dsh-ide-config-nav-toggle,.dsh-ide-config-nav-item,.dsh-ide-config-nav-section,.dsh-ide-config-nav-chevron,.dsh-ide-config-tutorial,.dsh-ide-config-section-reset,.dsh-ide-config-row-reset,.dsh-ide-config-retry,.dsh-ide-config-input,.dsh-ide-config-select,.dsh-ide-config-switch,.dsh-ide-config-switch::after,.dsh-ide-config-search-hit,.dsh-ide-config-search-hit-arrow,.dsh-ide-config-sidebar-promo,.dsh-ide-config-sidebar-promo-more,.dsh-ide-config-sidebar-promo-rail,.dsh-ide-config-sidebar-promo-panel-snooze,.dsh-ide-config-sidebar-promo-panel-close,.dsh-ide-config-github,.dsh-ide-config-github-star,.dsh-ide-config-github-source,.dsh-ide-config-client-download{transition:none}
 }
 `
 

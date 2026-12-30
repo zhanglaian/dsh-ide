@@ -4,11 +4,12 @@
  * ★ 属于**基础包**：挂在 `@zhangzhian/dsh-ide` 一定携带的 `dsh-ide-config` 上，
  *   不依赖 `@zhangzhian/dsh-remote` 是否安装。
  *
- * - 展开态：安静的小卡，位于侧栏设置 / 头像上方；点 × 暂停 24 小时，旁边的
- *   设置按钮打开弹层，可永久关闭（之后在「IDE 配置 → 账号与远程」里重新打开）。
+ * - 展开态：安静的下载入口卡，位于侧栏设置 / 头像上方；整张卡直接去下载，
+ *   右侧只留一个「更多」按钮。设置弹层里可暂停 24 小时或永久关闭（之后在
+ *   「IDE 配置 → 账号与远程」里重新打开）。
  * - 收起态：只留一个图标链接，不在 56px 轨道里塞三个按钮。
- * - 偏好与远程接入页内那一条共用 localStorage（同源），点 × / 设置开关会
- *   同时更新两处，不需要跨包 import。
+ * - 偏好与远程接入页内那一条共用 localStorage（同源），「隐藏 1 天」/ 设置开关
+ *   会同时更新两处，不需要跨包 import。
  *
  * 设置弹层必须 portal 到 document.body：否则会被底部工作台等更高层级的宿主
  * 表面压住（仓库级回归 test/overlay-layer.test.mjs 守着）。
@@ -33,7 +34,7 @@ import {
   useDownloadPromo
 } from './download-promo.js'
 import { t } from './locale/index.js'
-import { CloseIcon, DownloadIcon, DshRemoteMark, PromoSettingsIcon } from './promo-mark.js'
+import { DshRemoteMark, DownloadIcon, MoreIcon } from './promo-mark.js'
 
 /** `sidebar.footer.action` 槽传给 occupant 的列状态。 */
 export interface SidebarPromoProps {
@@ -46,14 +47,44 @@ interface PanelPosition {
   readonly width: number
 }
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
+/**
+ * 卡片与弹层一起消失时，把焦点交给文档里相邻的稳定控件（通常是侧栏里下一项）。
+ * 不能让焦点掉到 body，键盘用户会丢失当前位置。
+ */
+function nextFocusableOutside(
+  root: HTMLElement | null,
+  hiddenDialog: HTMLElement | null
+): HTMLElement | null {
+  if (root === null) return null
+  const candidates = Array.from(document.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (element) =>
+      !root.contains(element) &&
+      hiddenDialog?.contains(element) !== true &&
+      element.getClientRects().length > 0
+  )
+  const following = candidates.find(
+    (element) => (root.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
+  )
+  if (following !== undefined) return following
+  return (
+    candidates
+      .filter((element) => (root.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_PRECEDING) !== 0)
+      .at(-1) ?? null
+  )
+}
+
 /** 左侧栏下载入口。 */
 export function SidebarPromo({ wide }: SidebarPromoProps): ReactNode {
   const promo = useDownloadPromo()
   const shown = isDownloadPromoShown(promo)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [panelPosition, setPanelPosition] = useState<PanelPosition | null>(null)
-  const gearRef = useRef<HTMLButtonElement>(null)
+  const moreRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
 
   // 侧栏折叠成轨道时没有地方放设置按钮；把弹层收掉，避免悬空。
@@ -74,7 +105,7 @@ export function SidebarPromo({ wide }: SidebarPromoProps): ReactNode {
       event.stopPropagation()
       setSettingsOpen(false)
       window.requestAnimationFrame(() => {
-        gearRef.current?.focus()
+        moreRef.current?.focus()
       })
     }
     document.addEventListener('keydown', onKeyDown, true)
@@ -84,7 +115,7 @@ export function SidebarPromo({ wide }: SidebarPromoProps): ReactNode {
   }, [settingsOpen])
 
   function openSettings(): void {
-    const rect = gearRef.current?.getBoundingClientRect()
+    const rect = moreRef.current?.getBoundingClientRect()
     if (rect === undefined) return
     const width = Math.min(308, window.innerWidth - 16)
     const left = Math.max(8, Math.min(rect.left - 6, window.innerWidth - width - 8))
@@ -97,9 +128,19 @@ export function SidebarPromo({ wide }: SidebarPromoProps): ReactNode {
     setSettingsOpen(false)
     if (restoreFocus) {
       window.requestAnimationFrame(() => {
-        gearRef.current?.focus()
+        moreRef.current?.focus()
       })
     }
+  }
+
+  function hideForToday(): void {
+    const fallback = nextFocusableOutside(rootRef.current, dialogRef.current)
+    snoozeDownloadPromo()
+    // 卡片与触发按钮会一起消失，焦点改交给侧栏里相邻的稳定控件。
+    closeSettings(false)
+    window.requestAnimationFrame(() => {
+      if (fallback?.isConnected === true) fallback.focus()
+    })
   }
 
   function trapTab(event: ReactKeyboardEvent<HTMLDivElement>): void {
@@ -190,6 +231,16 @@ export function SidebarPromo({ wide }: SidebarPromoProps): ReactNode {
               <p className="dsh-ide-config-sidebar-promo-panel-note">{t('promoSettings.restore')}</p>
             )}
             <div className="dsh-ide-config-sidebar-promo-panel-foot">
+              {promo.enabled && shown ? (
+                <button
+                  className="dsh-ide-config-sidebar-promo-panel-snooze"
+                  type="button"
+                  title={t('promo.dismissHint')}
+                  onClick={hideForToday}
+                >
+                  {t('promoSettings.hideToday')}
+                </button>
+              ) : null}
               <button
                 className="dsh-ide-config-sidebar-promo-panel-close"
                 type="button"
@@ -207,7 +258,7 @@ export function SidebarPromo({ wide }: SidebarPromoProps): ReactNode {
     : null
 
   return (
-    <div className="dsh-ide-config-sidebar-promo-root">
+    <div className="dsh-ide-config-sidebar-promo-root" ref={rootRef}>
       {shown ? (
         <aside
           className="dsh-ide-config-sidebar-promo"
@@ -233,29 +284,19 @@ export function SidebarPromo({ wide }: SidebarPromoProps): ReactNode {
                 </span>
               </span>
             </a>
-            <div className="dsh-ide-config-sidebar-promo-controls">
-              <button
-                ref={gearRef}
-                className="dsh-ide-config-sidebar-promo-iconbtn"
-                type="button"
-                aria-label={t('sidebarPromo.settings')}
-                aria-haspopup="dialog"
-                aria-expanded={settingsOpen}
-                title={t('sidebarPromo.settings')}
-                onClick={openSettings}
-              >
-                <PromoSettingsIcon size={14} />
-              </button>
-              <button
-                className="dsh-ide-config-sidebar-promo-iconbtn"
-                type="button"
-                aria-label={t('promo.dismiss')}
-                title={t('promo.dismissHint')}
-                onClick={snoozeDownloadPromo}
-              >
-                <CloseIcon size={13} />
-              </button>
-            </div>
+            <button
+              ref={moreRef}
+              className="dsh-ide-config-sidebar-promo-more"
+              data-dsh-ide-sidebar-promo-settings=""
+              type="button"
+              aria-label={t('sidebarPromo.settings')}
+              aria-haspopup="dialog"
+              aria-expanded={settingsOpen}
+              title={t('sidebarPromo.settings')}
+              onClick={openSettings}
+            >
+              <MoreIcon size={16} />
+            </button>
           </div>
         </aside>
       ) : null}

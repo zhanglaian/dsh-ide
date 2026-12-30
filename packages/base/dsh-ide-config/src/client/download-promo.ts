@@ -9,7 +9,8 @@
  * - `dsh:download-promo-change`：同一标签页里某一方写入后通知另一方；
  * - `storage`：其它标签页写入时同步。
  *
- * 偏好默认显示；点 × = 暂停 24 小时；设置里关闭 = 永久隐藏（直到重新打开）。
+ * 偏好默认显示；「隐藏 1 天」或远程接入入口上的 × = 暂停 24 小时；设置里关闭 =
+ * 永久隐藏（直到重新打开）。
  * 到期不依赖轮询：浏览器里挂一次性定时器，到点只重新通知订阅者。
  */
 import { useSyncExternalStore } from 'react'
@@ -21,7 +22,7 @@ export const DOWNLOAD_PROMO_EVENT = 'dsh:download-promo-change'
 /** 下载页。 */
 export const DOWNLOAD_PROMO_URL = 'https://dshremote.cn/download'
 
-/** 点一次 × 后安静 24 小时。 */
+/** 隐藏一次后安静 24 小时。 */
 export const DOWNLOAD_PROMO_SNOOZE_MS = 24 * 60 * 60 * 1000
 
 /** 偏好形状。 */
