@@ -1,9 +1,8 @@
-name: CI
+name: CI debug
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [ci-debug]
 
 permissions:
   contents: read
@@ -41,25 +40,29 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Test
+      - name: Test diagnostic (serial, non-failing)
         shell: bash
         run: |
           set +e
-          pnpm test > /tmp/dsh-test.log 2>&1
-          code=$?
-          cat /tmp/dsh-test.log
-          if [ "$code" -ne 0 ]; then
-            {
-              echo "### Test failure excerpt"
-              echo '```'
-              grep -E 'not ok|✖|AssertionError|Error:|ERR_|Failed|FAIL' /tmp/dsh-test.log | tail -n 40 | cut -c1-1800
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-            grep -E 'not ok|✖|AssertionError|Error:|ERR_|Failed|FAIL' /tmp/dsh-test.log | tail -n 20 | while IFS= read -r line; do
-              echo "::error::${line//$'\r'/}"
-            done
-            exit "$code"
+          pnpm -r --workspace-concurrency=1 test > /tmp/dsh-test.log 2>&1
+          code1=$?
+          code2=0
+          if [ "$code1" -eq 0 ]; then
+            node --test --test-concurrency=1 test/*.test.mjs >> /tmp/dsh-test.log 2>&1
+            code2=$?
           fi
+          echo "recursive test exit=$code1; root tests exit=$code2"
+          python3 - <<'PY'
+          text = open('/tmp/dsh-test.log', encoding='utf-8', errors='ignore').read()
+          lines = text.splitlines()
+          matched = []
+          for line in lines:
+              if any(k in line for k in ('✖', 'not ok', 'AssertionError', 'ERR_', 'Failed', 'FAIL', 'actual:', 'expected:', 'Error:', 'recursive test exit')):
+                  matched.append(line)
+          msg = 'exit codes in output above\n--- matched ---\n' + '\n'.join(matched[-180:]) + '\n--- tail ---\n' + '\n'.join(lines[-160:])
+          def enc(s):
+              return s.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print('::error title=CI debug::' + enc(msg[:60000]))
+          print('::warning title=CI debug matched::' + enc('\n'.join(matched[-120:])[:8000]))
+          PY
+          exit 0
