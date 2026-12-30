@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-config",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "type": "module",
   "description": "dsh-ide 的 IDE 配置页外壳：左侧栏一条「IDE 配置」全局面板（域、节与设置行由插件声明；宿主半身是空的 apply()）",
   "license": "MIT",

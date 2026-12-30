@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-workbench",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "type": "module",
   "description": "DSH IDE：底部工作台（终端 + 输出）",
   "license": "MIT",

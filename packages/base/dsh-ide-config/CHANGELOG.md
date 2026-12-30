@@ -1,5 +1,20 @@
 # @zhangzhian/dsh-ide-config
 
+## 0.11.0
+
+### Minor Changes
+
+- 5f30f54: 将「IDE 配置」的 GitHub 入口与 DSH Remote 下载入口开关收进页头下方一行细工具条，并精简侧栏下载卡：
+  
+  - 新增常驻顶部工具条：GitHub 仓库、Star 入口与 DSH Remote 下载入口开关，只占一行；不再在「账号与远程」底部画大卡片。
+  - 侧栏下载卡收掉设置与关闭两个零碎图标按钮，改为整卡下载入口 + 一个「更多」菜单；「隐藏 1 天」与开关收进弹层。
+  - 同步补齐 8 套语言文案。
+
+### Patch Changes
+
+- Updated dependencies [f2e98f6]
+  - @zhangzhian/dsh-ide-shared@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes

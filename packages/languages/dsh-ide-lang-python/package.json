@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-lang-python",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "type": "module",
   "description": "Python 语言支持：pyright 语言服务（补全/跳转/引用/诊断等）、解释器与虚拟环境探测、运行与 debugpy 调试。",
   "license": "MIT",

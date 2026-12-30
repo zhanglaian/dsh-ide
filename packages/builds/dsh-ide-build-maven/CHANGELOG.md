@@ -1,5 +1,12 @@
 # @zhangzhian/dsh-ide-build-maven
 
+## 0.9.1
+
+### Patch Changes
+
+- Updated dependencies [f2e98f6]
+  - @zhangzhian/dsh-ide-shared@0.11.0
+
 ## 0.9.0
 
 ### Minor Changes

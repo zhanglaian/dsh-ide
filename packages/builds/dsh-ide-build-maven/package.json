@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-build-maven",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "type": "module",
   "description": "Maven 构建支持：项目模型、classpath、编译、工具链、运行贡献与 Maven 工具窗。",
   "license": "MIT",

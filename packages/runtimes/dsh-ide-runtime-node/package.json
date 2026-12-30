@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-runtime-node",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "type": "module",
   "description": "Node 运行时：Node 运行时与包管理器探测、运行贡献与 CDP 调试适配器。",
   "license": "MIT",

@@ -1,5 +1,25 @@
 # @zhangzhian/dsh-ide-files
 
+## 0.11.0
+
+### Minor Changes
+
+- f2e98f6: 编辑器编辑体验补充：
+  
+  - `editing.brackets` 支持单字符对称规则（引号），编辑器据此自动补齐成对引号并把光标放在中间；Java、Python、TypeScript/JavaScript、Vue 与内置语法包补齐双引号/单引号（脚本与 Vue 另含反引号）。
+  - 键盘映射新增 `editor.startNewLine`（默认 `Shift+Enter`，对齐 IDEA 的 Start New Line）：在当前行下方新起一行、保留当前行内容并保持缩进；在补全弹窗打开时也不被 `Enter` 的接受补全行为占用。补齐 8 套 locale 文案。
+
+### Patch Changes
+
+- f2e98f6: 修复编辑器片段补全：
+  
+  - 片段展开器迁到 shared 的 `./snippet` 供语言层与编辑器共用；初始光标按编号最小的非零 tabstop 定位，并选中首个占位符的默认文本（没有 tabstop 时回退 `$0` / 末尾）。
+  - LSP 标记为 `snippet` 的补全项（如 JDT LS 的 `sout`、`if`、`fori`）在插入前展开 `${…}`、`$TM_SELECTED_TEXT` 等语法并设置首个占位符选区，不再原样插入占位符符号。
+  - 无参方法/函数/构造器补全（如 JDT LS 的 `label()`）没有占位符时，接受后光标自动落入尾部空括号内，不再停在 `)` 后面。
+  - 内置片段补全提高排序优先级，避免 `sout` / `if` 等精确片段被 `filter: false` 的语言服务普通候选压住而默认选中原文或无关类名。
+- Updated dependencies [f2e98f6]
+  - @zhangzhian/dsh-ide-shared@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes

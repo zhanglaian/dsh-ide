@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-files",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "type": "module",
   "description": "dsh-ide 的文件组件：文件树 + 对话区文件页签（预览/固定）+ 编辑器与预览",
   "license": "MIT",

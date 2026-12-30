@@ -1,5 +1,12 @@
 # @zhangzhian/dsh-ide-ports
 
+## 0.11.0
+
+### Patch Changes
+
+- Updated dependencies [f2e98f6]
+  - @zhangzhian/dsh-ide-shared@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes

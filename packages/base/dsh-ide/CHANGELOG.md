@@ -1,5 +1,25 @@
 # @zhangzhian/dsh-ide
 
+## 0.11.0
+
+### Patch Changes
+
+- Updated dependencies [5f30f54]
+- Updated dependencies [f2e98f6]
+- Updated dependencies [f2e98f6]
+- Updated dependencies [f2e98f6]
+  - @zhangzhian/dsh-ide-config@0.11.0
+  - @zhangzhian/dsh-ide-files@0.11.0
+  - @zhangzhian/dsh-ide-languages@0.11.0
+  - @zhangzhian/dsh-ide-workbench@0.11.0
+  - @zhangzhian/dsh-ide-agent@0.11.0
+  - @zhangzhian/dsh-ide-builtin-syntax@0.11.0
+  - @zhangzhian/dsh-ide-git@0.11.0
+  - @zhangzhian/dsh-ide-picker@0.11.0
+  - @zhangzhian/dsh-ide-ports@0.11.0
+  - @zhangzhian/dsh-ide-runs@0.11.0
+  - @zhangzhian/dsh-ide-terminal@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes

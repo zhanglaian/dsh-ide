@@ -1,5 +1,23 @@
 # @zhangzhian/dsh-ide-languages
 
+## 0.11.0
+
+### Patch Changes
+
+- f2e98f6: 修复编辑器片段补全：
+  
+  - 片段展开器迁到 shared 的 `./snippet` 供语言层与编辑器共用；初始光标按编号最小的非零 tabstop 定位，并选中首个占位符的默认文本（没有 tabstop 时回退 `$0` / 末尾）。
+  - LSP 标记为 `snippet` 的补全项（如 JDT LS 的 `sout`、`if`、`fori`）在插入前展开 `${…}`、`$TM_SELECTED_TEXT` 等语法并设置首个占位符选区，不再原样插入占位符符号。
+  - 无参方法/函数/构造器补全（如 JDT LS 的 `label()`）没有占位符时，接受后光标自动落入尾部空括号内，不再停在 `)` 后面。
+  - 内置片段补全提高排序优先级，避免 `sout` / `if` 等精确片段被 `filter: false` 的语言服务普通候选压住而默认选中原文或无关类名。
+- f2e98f6: 语言服务面板合并与显式生命周期：
+  
+  - 底部弹层按“语言服务在该工作区根下一行”展示：同一根的主服务与 companion provider（如 `python#pyright` + `python#refactor`）合并状态、操作与日志，任一 provider 失败都会抬到该行；后台仍保留各自 provider，不再表现为两个服务。
+  - 语言服务动作新增显式 `start`：停止后操作区只显示“启动”，重启会立即重建会话并产生新进程；`stop` 后语言请求不会再把服务偷偷懒启动，直到显式启动 / 重启。`ide_language_service_action` 同步支持 `start`。
+  - 整组操作会下发到该语言服务的全部 provider，日志按 provider 分段合并；忙碌 / 失败状态按逻辑服务行隔离。
+- Updated dependencies [f2e98f6]
+  - @zhangzhian/dsh-ide-shared@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes

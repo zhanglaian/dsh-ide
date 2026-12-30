@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "type": "module",
   "description": "DSH IDE 基础组合包：文件树与编辑器 + Git 面板 + 启动管理 + 底部工作台 + 终端 + IDE 配置 + DSH Remote（清单包，语言/运行时/构建各自独立）",
   "icon": "./icon.svg",

@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-picker",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "type": "module",
   "description": "dsh-ide 的目录选择器宿主半边（纯宿主包）：把官方 browse 后端按需挂成子条目，seam 被占用时等待并重试，升级窗口里不再撞重复服务",
   "license": "MIT",
