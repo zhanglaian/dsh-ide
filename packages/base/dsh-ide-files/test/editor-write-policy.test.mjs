@@ -15,12 +15,13 @@ import { FORCE_WRITE } from '../lib/contract.js'
 import { DevtoolsFilesService } from '../lib/service.js'
 
 async function waitFor(predicate, label = '条件') {
-  for (let round = 0; round < 500; round += 1) {
+  const deadline = Date.now() + 10_000
+  for (;;) {
     const value = predicate()
     if (value) return value
-    await new Promise((done) => setImmediate(done))
+    if (Date.now() > deadline) throw new Error(`等待超时：${label}`)
+    await new Promise((done) => setTimeout(done, 5))
   }
-  throw new Error(`等待超时：${label}`)
 }
 
 /** 模拟 DSH 文件沙箱：read-only 拒绝写入，workspace-write 限定在根内。 */

@@ -44,22 +44,8 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Test
-        shell: bash
-        run: |
-          set +e
-          pnpm test > /tmp/dsh-test.log 2>&1
-          code=$?
-          cat /tmp/dsh-test.log
-          if [ "$code" -ne 0 ]; then
-            {
-              echo "### Test failure excerpt"
-              echo '```'
-              grep -E 'not ok|✖|AssertionError|Error:|ERR_|Failed|FAIL' /tmp/dsh-test.log | tail -n 40 | cut -c1-1800
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-            grep -E 'not ok|✖|AssertionError|Error:|ERR_|Failed|FAIL' /tmp/dsh-test.log | tail -n 20 | while IFS= read -r line; do
-              echo "::error::${line//$'\r'/}"
-            done
-            exit "$code"
-          fi
+      - name: Package tests (serial)
+        run: pnpm -r --workspace-concurrency=1 test
+
+      - name: Root guard tests (serial)
+        run: node --test --test-concurrency=1 test/*.test.mjs

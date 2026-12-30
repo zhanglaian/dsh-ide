@@ -19,7 +19,7 @@
  */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, utimes, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
@@ -379,8 +379,11 @@ await check('主类 .class 存在且比源码新 → 不需要编译（不每次
   const root = await makeWorkspace()
   try {
     const classFile = path.join(root, 'order-service', 'target', 'classes', 'com', 'shop', 'A.class')
+    const sourceFile = path.join(root, 'order-service', 'src', 'main', 'java', 'com', 'shop', 'A.java')
     await mkdir(path.dirname(classFile), { recursive: true })
     await writeFile(classFile, 'fake-class', 'utf8')
+    await utimes(sourceFile, new Date(Date.now() - 60_000), new Date(Date.now() - 60_000))
+    await utimes(classFile, new Date(), new Date())
     const needed = await jvmBuildNeeded(buildCallFor(fakeBuildPort(), root), factsOf(root))
     assert.equal(needed, false)
   } finally {
@@ -392,14 +395,13 @@ await check('源码比主类新 → 需要编译（保存过代码后启动）',
   const root = await makeWorkspace()
   try {
     const classFile = path.join(root, 'order-service', 'target', 'classes', 'com', 'shop', 'A.class')
+    const sourceFile = path.join(root, 'order-service', 'src', 'main', 'java', 'com', 'shop', 'A.java')
     await mkdir(path.dirname(classFile), { recursive: true })
     await writeFile(classFile, 'fake-class', 'utf8')
     // 主类产物写完之后再改源码 → 源码 mtime 更新
-    await writeFile(
-      path.join(root, 'order-service', 'src', 'main', 'java', 'com', 'shop', 'A.java'),
-      'package com.shop;\nclass A { int v; }\n',
-      'utf8',
-    )
+    await writeFile(sourceFile, 'package com.shop;\nclass A { int v; }\n', 'utf8')
+    await utimes(classFile, new Date(Date.now() - 60_000), new Date(Date.now() - 60_000))
+    await utimes(sourceFile, new Date(), new Date())
     const needed = await jvmBuildNeeded(buildCallFor(fakeBuildPort(), root), factsOf(root))
     assert.equal(needed, true)
   } finally {
