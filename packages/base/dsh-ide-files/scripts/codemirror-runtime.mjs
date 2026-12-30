@@ -80,7 +80,7 @@ export const CODEMIRROR_RUNTIME_SPECIFIERS = [
   '@codemirror/legacy-modes/mode/scheme',
   '@codemirror/legacy-modes/mode/tcl',
   '@codemirror/legacy-modes/mode/vb',
-  '@codemirror/legacy-modes/mode/powerShell',
+  '@codemirror/legacy-modes/mode/powershell',
   '@codemirror/legacy-modes/mode/sass',
   '@codemirror/legacy-modes/mode/stylus',
   '@codemirror/legacy-modes/mode/pug',
