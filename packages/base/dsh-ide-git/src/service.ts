@@ -76,6 +76,7 @@ import {
   type CommitMessageStore,
   type StoredCommitMessageSettings,
 } from './commit-message-store.js'
+import { openGitPathStore, type GitPathStore } from './git-path-store.js'
 import { discoverRepos, baseName, type RepoDiscovery } from './repos.js'
 import {
   parseStatusV2,
@@ -119,6 +120,8 @@ import type {
   GitCommitMessageReasoning,
   GitCommitMessageEffort,
   GitCommitMessageRoute,
+  GitPathSettings,
+  GitPathSettingsPatch,
 } from './contract.js'
 
 export type {
@@ -150,6 +153,8 @@ export type {
   GitCommitMessageRouteSource,
   GitCommitMessageReasoning,
   GitCommitMessageEffort,
+  GitPathSettings,
+  GitPathSettingsPatch,
 } from './contract.js'
 
 declare module '@deepseek-ai/cordis' {
@@ -451,6 +456,12 @@ export class GitService extends TypertRemoteService {
   /** 用户保存过的 AI 设置；undefined = 用 loader 配置里的默认值。 */
   private commitMessageOverride: StoredCommitMessageSettings | undefined
 
+  /** Git 路径的用户设置存储；`storageDomain` 不可用时是 undefined（退回纯内存）。 */
+  private gitPathStore: GitPathStore | undefined
+
+  /** 用户保存过的 Git 路径；undefined = 自动查找。 */
+  private gitPathOverride: string | undefined
+
   /**
    * @param ctx - 承载 subprocess / fs 的 host 上下文。
    * @param config - 插件配置。
@@ -491,6 +502,35 @@ export class GitService extends TypertRemoteService {
         closed = true
         const store = this.commitMessageStore
         this.commitMessageStore = undefined
+        void store?.close()
+      }
+    })
+
+    // Git 路径同样可选持久化：打不开就纯内存，用户仍能在本次运行里手动指定。
+    ctx.inject(['storageDomain'], (scope) => {
+      let closed = false
+      void openGitPathStore(scope).then(
+        (store) => {
+          if (store === undefined) return
+          if (closed) {
+            void store.close()
+            return
+          }
+          this.gitPathStore = store
+          this.gitPathOverride = store.read()
+          this.runner.setConfiguredPath(this.gitPathOverride)
+          this.debug(
+            `gitPath: storage attached (${this.gitPathOverride === undefined ? 'auto' : 'user path'})`,
+          )
+        },
+        (cause: unknown) => {
+          this.debug(`gitPath: storage unavailable, in-memory only: ${String(cause)}`)
+        },
+      )
+      return () => {
+        closed = true
+        const store = this.gitPathStore
+        this.gitPathStore = undefined
         void store?.close()
       }
     })
@@ -2641,6 +2681,43 @@ export class GitService extends TypertRemoteService {
       summary: `Ignored ${String(added.length)} entries`,
       detail: added.join('\n'),
     }
+  }
+
+  // ───────────────────────── Git 路径（IDE 配置） ─────────────────────────
+
+  /**
+   * IDE 配置「Git 路径」节读到的设置。
+   * @returns 用户手动设置的路径（空串 = 自动查找）以及是否能落盘。
+   */
+  @Remote
+  gitPathSettings(): GitPathSettings {
+    return { path: this.gitPathOverride ?? '', persistent: this.gitPathStore !== undefined }
+  }
+
+  /**
+   * 保存手动指定的 Git 路径。
+   *
+   * `reset: true` 或 `path` 为 undefined / 空串 = 清除覆盖、回到自动查找。
+   * 路径变更后立即清掉 GitRunner 的缓存，下一次 git 调用就按新路径解析。
+   * @param patch - 要写入的路径或重置指令。
+   * @returns 保存后的设置。
+   */
+  @Remote
+  async saveGitPathSettings(patch: GitPathSettingsPatch): Promise<GitPathSettings> {
+    const raw = patch.reset === true ? undefined : patch.path
+    const next = raw?.trim()
+    if (next === undefined || next === '') {
+      this.gitPathOverride = undefined
+      await this.gitPathStore?.reset()
+      this.runner.setConfiguredPath(undefined)
+      this.debug('gitPath: using auto-detection')
+      return this.gitPathSettings()
+    }
+    this.gitPathOverride = next
+    await this.gitPathStore?.write(next)
+    this.runner.setConfiguredPath(next)
+    this.debug(`gitPath: using configured path ${next}`)
+    return this.gitPathSettings()
   }
 
   // ───────────────────────── AI：写提交信息 ─────────────────────────

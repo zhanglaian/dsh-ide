@@ -24,12 +24,17 @@ import { test } from 'node:test'
 const {
   GIT_CONFIG_IDE_CONFIG_GROUP_ID,
   GIT_IDE_CONFIG_GROUP_ID,
+  GIT_PATH_IDE_CONFIG_GROUP_ID,
   commitMessagePatchOf,
   createGitConfigIdeConfigGroup,
   createGitConfigSource,
   createGitIdeConfigGroup,
+  createGitPathConfigSource,
+  createGitPathIdeConfigGroup,
   installGitIdeConfig,
+  notifyGitPathChanged,
   snapshotOfCommitMessageSettings,
+  snapshotOfGitPathSettings,
 } = await import('../../.scratch/client/client/ide-config.js')
 const { IdeConfigRegistry, projectIdeConfig } = await import('@zhangzhian/dsh-ide-shared/ide-config')
 const locale = await import('../../.scratch/client/client/locale/index.js')
@@ -104,6 +109,31 @@ function fakeClient({ current = settingsOf(), save, readError } = {}) {
   return { client: { git }, calls }
 }
 
+/** 造一个只实现 Git 路径设置的假调用面。 */
+function fakePathClient({ current = { path: '', persistent: true }, save, readError } = {}) {
+  const calls = { reads: 0, saves: [] }
+  let live = current
+  const git = {
+    async gitPathSettings() {
+      calls.reads += 1
+      if (readError !== undefined) return { ok: false, error: readError }
+      return { ok: true, value: live }
+    },
+    async saveGitPathSettings(patch) {
+      calls.saves.push(patch)
+      live =
+        save === undefined
+          ? {
+              path: patch.reset === true ? '' : (patch.path ?? live.path).trim(),
+              persistent: live.persistent,
+            }
+          : save(patch, live)
+      return { ok: true, value: live }
+    },
+  }
+  return { client: { git }, calls }
+}
+
 test('★ 登记：提交信息节 id=git、节内 order=10，挂在 Git 域（id=git / order=70）下，只有一个 enabled 布尔行', () => {
   const { client } = fakeClient()
   const group = createGitIdeConfigGroup(() => client)
@@ -154,26 +184,60 @@ test('★ 登记：只读配置节 id=git.config、节内 order=90，同一 Git 
   assert.deepEqual(snapshot.values, {})
 })
 
+test('★ 登记：Git 路径节 id=git.path、节内 order=20，同一 Git 域，只有一个 path 行', () => {
+  const { client } = fakePathClient()
+  const group = createGitPathIdeConfigGroup(() => client)
+
+  assert.equal(group.id, GIT_PATH_IDE_CONFIG_GROUP_ID)
+  assert.equal(GIT_PATH_IDE_CONFIG_GROUP_ID, 'git.path', '面板按节 id 取，id 必须叫 git.path')
+  assert.equal(group.order, 20, 'Git 路径在提交信息（10）之后、只读配置（90）之前')
+  assert.deepEqual(
+    group.domain,
+    { id: 'git', order: 70, label: 'domain.git', description: 'domain.git.description', group: 'base' },
+    '同一 Git 域的三节必须给逐字一致的域描述（登记簿会校验）',
+  )
+  assert.equal(group.label, 'settings.gitPathSection', '节标题是「Git 路径」')
+  assert.equal(group.description, 'settings.gitPathSectionDescription')
+  assert.deepEqual(
+    group.fields.map((field) => [field.key, field.type]),
+    [['path', 'path']],
+    '节里只有一个 path 行；目录选择按钮由节面板承担',
+  )
+  assert.equal(group.fields[0].label, 'settings.gitPath')
+  assert.equal(group.fields[0].hint, 'settings.gitPathHint')
+  assert.equal(typeof group.source.subscribe, 'function', '目录选择面板写完后要能通知页面重读')
+  assert.equal(group.surface, undefined, 'Git 路径是可编辑设置，留在主路径')
+  assert.equal(typeof group.translate, 'function')
+})
+
 test('★ 域 / 节文案走 Git 自己的 locale 命名空间（translate 绑本包的 t），8 套字典键齐', () => {
   const { client } = fakeClient()
   const group = createGitIdeConfigGroup(() => client)
+  const pathGroup = createGitPathIdeConfigGroup(() => client)
 
   assert.equal(typeof group.translate, 'function', '节必须带 translate —— 否则页面用 ideConfig 命名空间查到的是键名')
   assert.equal(group.translate('domain.git'), 'Git')
-  assert.equal(group.translate('domain.git.description'), '提交信息与只读配置。')
+  assert.equal(group.translate('domain.git.description'), '提交信息、Git 路径与只读配置。')
   assert.equal(group.translate('settings.commitMessageSection'), '提交信息')
   assert.equal(group.translate('settings.aiCommitMessage2'), 'AI 生成提交信息')
   assert.match(group.translate('settings.gitGroupDescription'), /模型/)
+  assert.equal(pathGroup.translate('settings.gitPathSection'), 'Git 路径')
+  assert.equal(pathGroup.translate('settings.gitPath'), 'Git 可执行文件或安装目录')
+  assert.match(pathGroup.translate('settings.gitPathHint'), /自动检测/)
   const configGroup = createGitConfigIdeConfigGroup()
   assert.equal(configGroup.translate('settings.gitConfigSection'), '只读配置')
   assert.match(configGroup.translate('settings.gitConfigSectionDescription'), /只读/)
 
-  // ★ 域 label / description 与两节标题 / 说明的键必须在全部 8 套字典里 —— 缺一种
+  // ★ 域 label / description 与三节标题 / 说明的键必须在全部 8 套字典里 —— 缺一种
   //   语言，切到那种语言时显示的是键名（`domain.git` / `settings.gitConfigSection`）。
   const keys = [
     group.domain.label,
     group.domain.description,
     group.label,
+    pathGroup.label,
+    pathGroup.description,
+    pathGroup.fields[0].label,
+    pathGroup.fields[0].hint,
     configGroup.label,
     configGroup.description,
   ]
@@ -185,7 +249,7 @@ test('★ 域 / 节文案走 Git 自己的 locale 命名空间（translate 绑�
   }
 })
 
-test('★ 投影：Git 两节聚合为 Git 域（order 70），域内提交信息 10 → 只读配置 90', () => {
+test('★ 投影：Git 三节聚合为 Git 域（order 70），域内提交信息 10 → Git 路径 20 → 只读配置 90', () => {
   const registry = new IdeConfigRegistry()
   const { client } = fakeClient()
   const dispose = installGitIdeConfig(registry, () => client)
@@ -196,18 +260,19 @@ test('★ 投影：Git 两节聚合为 Git 域（order 70），域内提交信�
   assert.equal(domain.id, 'git')
   assert.equal(domain.order, 70)
   assert.equal(domain.label, 'Git', '域标题经贡献方绑的字典解析')
-  assert.equal(domain.description, '提交信息与只读配置。')
+  assert.equal(domain.description, '提交信息、Git 路径与只读配置。')
   assert.deepEqual(
     domain.sections.map((section) => [section.id, section.order]),
     [
       ['git', 10],
+      ['git.path', 20],
       ['git.config', 90],
     ],
-    'Git 域内两节：提交信息 10 → 只读配置 90（spec.md:179）',
+    'Git 域内三节：提交信息 10 → Git 路径 20 → 只读配置 90',
   )
 
   dispose()
-  assert.deepEqual(registry.groups(), [], '注销后 Git 两节必须消失（页面不能留下点不动的空节）')
+  assert.deepEqual(registry.groups(), [], '注销后 Git 三节必须消失（页面不能留下点不动的空节）')
 })
 
 test('登记面：installGitIdeConfig 把组交给 ctx.ideConfig，注销只撤自己', () => {
@@ -217,10 +282,10 @@ test('登记面：installGitIdeConfig 把组交给 ctx.ideConfig，注销只撤�
 
   assert.deepEqual(
     registry.groups().map((group) => group.id),
-    ['git', 'git.config'],
+    ['git', 'git.path', 'git.config'],
   )
   dispose()
-  assert.deepEqual(registry.groups(), [], '注销后两节必须一起消失（页面不能留下点不动的空节）')
+  assert.deepEqual(registry.groups(), [], '注销后三节必须一起消失（页面不能留下点不动的空节）')
 })
 
 test('★ overrides 看用户层有没有这个键，不看值是否等于部署默认', () => {
@@ -320,4 +385,60 @@ test('面板保存的补丁形状：只带四个编辑器字段，不带 enabled
     commitMessagePatchOf({ provider: 'p', model: 'm', reasoningEffort: 'high', prompt: 'x' }),
     { provider: 'p', model: 'm', reasoningEffort: 'high', prompt: 'x' },
   )
+})
+
+test('Git 路径快照：非空 path 算用户覆盖，空串不算；两边都 trim', () => {
+  assert.deepEqual([...snapshotOfGitPathSettings({ path: '  ', persistent: true }).overrides], [])
+  const snapshot = snapshotOfGitPathSettings({ path: ' /opt/git ', persistent: true })
+  assert.equal(snapshot.status, 'ready')
+  assert.equal(snapshot.values.path, '/opt/git')
+  assert.deepEqual([...snapshot.overrides], ['path'])
+})
+
+test('Git 路径 read/write/reset：空值即恢复自动查找，不把空路径写成手动设置', async () => {
+  const { client, calls } = fakePathClient()
+  const source = createGitPathConfigSource(() => client)
+
+  let snapshot = await source.read()
+  assert.equal(snapshot.status, 'ready')
+  assert.equal(snapshot.values.path, '')
+  assert.deepEqual([...snapshot.overrides], [])
+
+  snapshot = await source.write({ path: ' C:\\Program Files\\Git\\cmd\\git.exe ' })
+  assert.deepEqual(calls.saves, [{ path: ' C:\\Program Files\\Git\\cmd\\git.exe ' }])
+  assert.equal(snapshot.values.path, 'C:\\Program Files\\Git\\cmd\\git.exe')
+  assert.deepEqual([...snapshot.overrides], ['path'])
+
+  snapshot = await source.write({ path: '' })
+  assert.deepEqual(calls.saves.at(-1), { reset: true }, '清空输入框等于恢复自动查找')
+  assert.equal(snapshot.values.path, '')
+  assert.deepEqual([...snapshot.overrides], [])
+
+  await source.write({ path: undefined })
+  assert.deepEqual(calls.saves.at(-1), { reset: true }, '契约里的 undefined 同样走删除')
+
+  await source.reset(['path'])
+  assert.deepEqual(calls.saves.at(-1), { reset: true })
+})
+
+test('Git 路径 read 失败 / 无调用面：error / unavailable（不是空白假就绪）', async () => {
+  const { client } = fakePathClient({ readError: { code: 'storage-unavailable' } })
+  const failed = await createGitPathConfigSource(() => client).read()
+  assert.equal(failed.status, 'error')
+  assert.match(failed.error, /storage-unavailable/)
+  assert.equal((await createGitPathConfigSource(() => undefined).read()).status, 'unavailable')
+})
+
+test('Git 路径 subscribe：目录选择面板写完后 notify 触发页面重读', () => {
+  const { client } = fakePathClient()
+  const source = createGitPathConfigSource(() => client)
+  let fired = 0
+  const unsubscribe = source.subscribe(() => {
+    fired += 1
+  })
+  notifyGitPathChanged()
+  assert.equal(fired, 1)
+  unsubscribe()
+  notifyGitPathChanged()
+  assert.equal(fired, 1)
 })

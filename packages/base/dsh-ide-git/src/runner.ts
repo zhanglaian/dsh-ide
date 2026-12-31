@@ -17,6 +17,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 // 只为拉进 `ctx.subprocess` 的模块增强（纯类型，运行时不留导入）。
 import type {} from '@deepseek-ai/dsh-subprocess'
+import { join } from 'node:path'
 
 /** 一次 git 调用的输入。 */
 export interface GitRunOptions {
@@ -124,13 +125,69 @@ export interface GitRunRecord {
 }
 
 /**
+ * 手动指定的 Git 路径候选。
+ *
+ * 用户既可以填可执行文件本身（`C:\Program Files\Git\cmd\git.exe`），也可以填
+ * 安装目录（`C:\Program Files\Git` 或它的 `cmd` / `bin` 子目录）。目录的形态
+ * 交给 `ctx.subprocess.resolveExecutable()` 判断，不自己读文件系统。
+ *
+ * @param configured - 用户填写的路径。
+ * @returns 依次尝试的候选（包含原值）。
+ */
+function configuredGitCandidates(configured: string): string[] {
+  return [
+    configured,
+    join(configured, 'cmd', 'git.exe'),
+    join(configured, 'cmd', 'git'),
+    join(configured, 'bin', 'git.exe'),
+    join(configured, 'bin', 'git'),
+    join(configured, 'git.exe'),
+    join(configured, 'git'),
+  ]
+}
+
+/**
+ * PATH 里找不到 Git 时的兜底安装位置。
+ *
+ * 典型场景：DSH 启动时机器上还没装 Git，用户装好之后进程的 PATH 不会自动刷新。
+ * 常见安装位置能覆盖绝大多数 Windows 安装（系统级 / 用户级），Windows 之外也补
+ * 上 Homebrew 与系统目录，免得 GUI 拉起的进程 PATH 不完整。
+ *
+ * @returns 候选可执行文件路径。
+ */
+function fallbackGitCandidates(): string[] {
+  if (process.platform === 'win32') {
+    const bases = [
+      process.env['ProgramW6432'],
+      process.env['ProgramFiles'],
+      process.env['ProgramFiles(x86)'],
+    ].filter((value): value is string => typeof value === 'string' && value.trim() !== '')
+    const candidates = bases.flatMap((base) => [
+      join(base, 'Git', 'cmd', 'git.exe'),
+      join(base, 'Git', 'bin', 'git.exe'),
+    ])
+    const local = process.env['LOCALAPPDATA']
+    if (local !== undefined && local.trim() !== '') {
+      candidates.push(join(local, 'Programs', 'Git', 'cmd', 'git.exe'))
+    }
+    return candidates
+  }
+  if (process.platform === 'darwin') {
+    return ['/opt/homebrew/bin/git', '/usr/local/bin/git', '/usr/bin/git']
+  }
+  return ['/usr/bin/git', '/usr/local/bin/git']
+}
+
+/**
  * 把一次 git 调用跑成一个结果。
  *
  * 无状态、可共享；`git` 可执行文件路径解析一次后缓存。
  */
 export class GitRunner {
-  /** 解析到的 git 绝对路径；进程生命周期内不变。 */
+  /** 解析到的 git 绝对路径；成功后缓存，失败会被清掉以便下次重试。 */
   private executable: Promise<string> | undefined
+  /** 用户手动设置的 Git 路径；undefined = 自动查找。 */
+  private configuredPath: string | undefined
 
   /**
    * @param ctx - 承载 subprocess 服务的 host 上下文。
@@ -140,6 +197,18 @@ export class GitRunner {
     private readonly ctx: Context,
     private readonly onRun?: (record: GitRunRecord) => void,
   ) {}
+
+  /**
+   * 设置或清除手动指定的 Git 路径。
+   *
+   * 变更后清掉已缓存的解析结果，下一次调用立刻按新路径重新查找（不需要重启 DSH）。
+   * @param path - Git 可执行文件或安装目录；空串 / undefined = 自动查找。
+   */
+  setConfiguredPath(path: string | undefined): void {
+    const normalized = path?.trim()
+    this.configuredPath = normalized === undefined || normalized === '' ? undefined : normalized
+    this.executable = undefined
+  }
 
   /**
    * 跑一条 git 子命令。
@@ -178,6 +247,8 @@ export class GitRunner {
         ...(signal === undefined ? {} : { signal }),
       })
     } catch (cause) {
+      // 缓存的路径可能已经不在了（卸载 / 移动了 Git）；清掉让下次重新解析。
+      this.executable = undefined
       this.record(args, opts.cwd, -1, startedAt, String(cause), false)
       throw new GitError(`spawn git ${args.join(' ')} failed: ${String(cause)}`, {
         exitCode: -1,
@@ -267,13 +338,51 @@ export class GitRunner {
 
   /**
    * 解析并缓存 `git` 可执行文件路径。
+   *
+   * ⚠️ 只缓存**成功**的解析：Promise 一旦 reject（还没装 Git、配错路径）就清掉，
+   * 下次调用重新查找 —— 否则装好 Git 之后整个 DSH 进程都会一直复用这个失败。
    * @returns git 的绝对路径。
    */
   private resolve(): Promise<string> {
     const cached = this.executable
     if (cached !== undefined) return cached
-    const resolved = this.ctx.subprocess.resolveExecutable('git')
-    this.executable = resolved
-    return resolved
+    const pending = this.resolveExecutable()
+    this.executable = pending
+    void pending.catch(() => {
+      if (this.executable === pending) this.executable = undefined
+    })
+    return pending
+  }
+
+  /**
+   * 按「手动路径 → PATH → 常见安装位置」的顺序解析 git。
+   * @returns git 的绝对路径。
+   */
+  private async resolveExecutable(): Promise<string> {
+    const configured = this.configuredPath
+    if (configured !== undefined) {
+      for (const candidate of configuredGitCandidates(configured)) {
+        try {
+          return await this.ctx.subprocess.resolveExecutable(candidate)
+        } catch {
+          // 填的是安装目录时 git 可能在 cmd/ 或 bin/ 下，继续试下一个候选。
+        }
+      }
+      throw new Error(`Configured Git path is not usable: ${configured}`)
+    }
+    try {
+      return await this.ctx.subprocess.resolveExecutable('git')
+    } catch (primary) {
+      // DSH 启动时 PATH 里没有 Git、之后才装好：进程环境不会自动刷新，
+      // 所以按常见安装位置再探一次，让“装完 Git 不重启”真的成立。
+      for (const candidate of fallbackGitCandidates()) {
+        try {
+          return await this.ctx.subprocess.resolveExecutable(candidate)
+        } catch {
+          // 继续探测下一个候选。
+        }
+      }
+      throw primary
+    }
   }
 }

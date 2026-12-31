@@ -96,6 +96,7 @@ import {
 } from './platform-file.js'
 import { DialogHost, type Dialog, type DialogContext } from './scm-dialogs.js'
 import { GraphPane } from './graph-view.js'
+import { subscribeWorkspaceStream } from './stream.js'
 import { ContextMenu, DiscardIcon, EditorIcon, IconAction, MenuTrigger, ScmStyles, Spinner, splitPath } from './ui.js'
 import { failureCopy, t } from '../locale/index.js'
 
@@ -273,23 +274,19 @@ export function ScmPanel({ sessionId }: { sessionId: string }): ReactNode {
       setStreamError(t('panel.remoteReady'))
       return
     }
-    // ⚠️ 清理必须显式 `dispose()`，不能只 abort 自己的 signal：
-    //    只 abort 的话挂起的 `next()` 不一定结算，host 侧生成器的 finally 跑不到，
-    //    流就永远留着（每 3 秒白跑一次 git status）。
-    const handle = client.git.workspaceStream(sessionId)
-    void (async () => {
-      try {
-        for await (const next of handle) {
-          setFrame(next)
-          setStreamError(undefined)
-        }
-      } catch (cause: unknown) {
+    // 状态流可能因为 Git 暂不可用（还没装 / 路径不对）而断开：失败后按退避自动
+    // 重订阅；装好 Git 或在 IDE 配置里选好路径后，下一帧由 onFrame 清掉错误。
+    // 清理必须显式 dispose（只 abort 不一定结算，host 侧流会泄漏），由这里统一做。
+    return subscribeWorkspaceStream({
+      open: () => client.git.workspaceStream(sessionId),
+      onFrame: (next) => {
+        setFrame(next)
+        setStreamError(undefined)
+      },
+      onError: (cause: unknown) => {
         setStreamError(String(cause))
-      }
-    })()
-    return () => {
-      handle.dispose()
-    }
+      },
+    })
   }, [sessionId, client])
 
   useEffect(() => {

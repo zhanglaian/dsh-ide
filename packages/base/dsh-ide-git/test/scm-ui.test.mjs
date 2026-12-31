@@ -738,3 +738,71 @@ test('⑫ diff 模式收起输入框，并把 diff 区定高到窗口剩余高�
   assert.match(diffPanel, /useFitWindow\(rootRef\)/, 'diff 视图挂上定高')
   assert.match(diffPanel, /ref=\{rootRef\}/)
 })
+
+test('状态流用带重连的订阅器（不再一次性 for await），装好 Git 后无需重开面板', () => {
+  assert.match(panelSource, /import \{ subscribeWorkspaceStream \} from '\.\/stream\.js'/)
+  assert.match(panelSource, /return subscribeWorkspaceStream\(\{/)
+  assert.doesNotMatch(
+    panelSource,
+    /const handle = client\.git\.workspaceStream\(sessionId\)/,
+    '组件里不能回到一次性订阅 —— 失败后整条流就死了',
+  )
+})
+
+test('重连循环：失败后按退避重新订阅，收到帧后重置退避，卸载后不再重连', async () => {
+  const { subscribeWorkspaceStream } = await import('../.scratch/client/client/scm/stream.js')
+  let opened = 0
+  const frames = []
+  const errors = []
+  const timers = []
+  const stop = subscribeWorkspaceStream({
+    open: () => {
+      opened += 1
+      if (opened === 1) {
+        return (async function* failing() {
+          throw new Error('subprocess-local: command "git" was not found on PATH')
+        })()
+      }
+      if (opened === 2) {
+        return (async function* ok() {
+          yield { root: '/repo', repos: [] }
+        })()
+      }
+      return (async function* empty() {})()
+    },
+    onFrame: (frame) => frames.push(frame),
+    onError: (error) => errors.push(String(error)),
+    retryDelaysMs: [1, 2, 5],
+    schedule: (callback, delay) => {
+      timers.push({ callback, delay })
+      return timers.length
+    },
+    cancel: () => undefined,
+  })
+  const flush = () => new Promise((resolve) => setImmediate(resolve))
+
+  await flush()
+  assert.equal(errors.length, 1, '第一次失败把原因交给调用方显示')
+  assert.match(errors[0], /git.*not found on PATH/)
+  assert.equal(timers.length, 1, '失败后安排了重连')
+  assert.equal(timers[0].delay, 1, '第一档退避')
+
+  timers.shift().callback()
+  await flush()
+  assert.deepEqual(frames, [{ root: '/repo', repos: [] }], '重订阅成功后推到帧（调用方在这里清掉错误）')
+  assert.equal(timers.length, 1)
+  assert.equal(timers[0].delay, 1, '收到帧后退避重置回第一档')
+
+  // 流正常结束也会重连（host 侧生成器无声结束不能把面板永久留在旧状态）。
+  timers.shift().callback()
+  await flush()
+  assert.equal(opened, 3)
+  assert.equal(timers.length, 1)
+  assert.equal(timers[0].delay, 2, '连续无帧的结束按下一档退避')
+
+  const pending = timers.shift()
+  stop()
+  pending.callback()
+  await flush()
+  assert.equal(opened, 3, '卸载后定时器必须失效，不再开新流')
+})

@@ -23,8 +23,10 @@
  * | `devtools.panel.pane` | `git` | 开发面板里的「Git」页（右栏唯一入口；旧独立页签已退役） |
  * | `conversation.view` | `devtools-diff` | 会话内容区里的 diff 页签，**点文件时才注册**，标题 = 文件名 |
  * | `ctx.ideConfig` | 节 `git` | 左侧栏「IDE 配置」Git 域里的「提交信息」节（开关行 + 自定义面板） |
+ * | `ctx.ideConfig` | 节 `git.path` | Git 域里的「Git 路径」节（路径行 + 目录选择面板） |
  * | `ctx.ideConfig` | 节 `git.config` | Git 域里的「只读配置」节（order 90；只有面板） |
  * | `ide.config.panel` | `git` | 提交信息节面板：模型 / 推理等级 / 提示词编辑器 |
+ * | `ide.config.panel` | `git.path` | Git 路径节面板：选择 Git 目录并写回 |
  * | `ide.config.panel` | `git.config` | 只读配置节面板：loader 生效值只读网格 |
  *
  * 旧「开发工具 → Git」页签（`devtools.settings.tab`）已在票 13 删除：页里的只读
@@ -55,7 +57,14 @@ import { installEditorOpen } from './scm/editor-open.js'
 import { installOfficialDiff } from './scm/official-diff.js'
 import { GitGroupPanel } from './git-group-panel.js'
 import { GitLoaderConfigPanel } from './git-loader-config.js'
-import { GIT_CONFIG_IDE_CONFIG_GROUP_ID, GIT_IDE_CONFIG_GROUP_ID, installGitIdeConfig } from './ide-config.js'
+import { GitPathPanel } from './git-path-panel.js'
+import { GitDirectoryPickerOverlayHost } from './git-path-picker.js'
+import {
+  GIT_CONFIG_IDE_CONFIG_GROUP_ID,
+  GIT_IDE_CONFIG_GROUP_ID,
+  GIT_PATH_IDE_CONFIG_GROUP_ID,
+  installGitIdeConfig,
+} from './ide-config.js'
 import { mountDiffTab, unmountDiffTab } from './scm/state.js'
 import { ConversationDiffView } from './scm/diff-panel.js'
 import { GitPane } from './scm/scm-panel.js'
@@ -244,6 +253,8 @@ export async function apply(ctx: Context): Promise<void> {
             git.storeCredential(sessionId, repo, host, protocol, username, password, persist),
           addToGitignore: (sessionId, repo, paths) => git.addToGitignore(sessionId, repo, paths),
           effectiveConfig: () => git.effectiveConfig(),
+          gitPathSettings: () => git.gitPathSettings(),
+          saveGitPathSettings: (patch) => git.saveGitPathSettings(patch),
           commitMessageSettings: () => git.commitMessageSettings(),
           commitMessageCatalog: () => git.commitMessageCatalog(),
           commitMessageReasoning: (route, signal) => git.commitMessageReasoning(route, signal),
@@ -390,7 +401,8 @@ export async function apply(ctx: Context): Promise<void> {
        *
        * 旧页面只剩两样东西：AI 编辑器（票 06 已搬进 Git 节）与只读 loader 配置。
        * Domain-first 收口按 spec.md:179 拆成两节：`git`（提交信息，order 10）与
-       * `git.config`（只读配置，order 90），各自一块 `ide.config.panel`（id = 节 id）。
+       * `git.config`（只读配置，order 90）；之后又加了 `git.path`（Git 路径，order 20）。
+       * 三节各自一块 `ide.config.panel`（id = 节 id）。
        * 同一项配置不在两个入口各有一份可改控件（spec 维护者故事）。
        */
 
@@ -411,12 +423,12 @@ export async function apply(ctx: Context): Promise<void> {
       })
 
       /*
-       * Git 两节的自定义面板：提交信息编辑器 / 只读 loader 配置。
+       * Git 三节的自定义面板：提交信息编辑器 / Git 目录选择 / 只读 loader 配置。
        *
        * 槽 `ide.config.panel` 由「IDE 配置」页在 `main` 注册时声明；页面按**节 id**
-       * 取面板，所以这里的两个 `id` 必须分别与上面的 `GIT_IDE_CONFIG_GROUP_ID` /
-       * `GIT_CONFIG_IDE_CONFIG_GROUP_ID` 相同。不 import 外壳的组件，也不读设置弹层
-       * 的 context。
+       * 取面板，所以这里的三个 `id` 必须分别与上面的 `GIT_IDE_CONFIG_GROUP_ID` /
+       * `GIT_PATH_IDE_CONFIG_GROUP_ID` / `GIT_CONFIG_IDE_CONFIG_GROUP_ID` 相同。
+       * 不 import 外壳的组件，也不读设置弹层的 context。
        */
       scoped.slots.inject(IDE_CONFIG_PANEL_SLOT, () => {
         const disposeCommitMessage = scoped.slots.register(
@@ -426,7 +438,15 @@ export async function apply(ctx: Context): Promise<void> {
           },
           GitGroupPanel,
         )
+        let disposePath: (() => void) | undefined
         try {
+          disposePath = scoped.slots.register(
+            {
+              name: IDE_CONFIG_PANEL_SLOT,
+              id: GIT_PATH_IDE_CONFIG_GROUP_ID,
+            },
+            GitPathPanel,
+          )
           const disposeConfig = scoped.slots.register(
             {
               name: IDE_CONFIG_PANEL_SLOT,
@@ -436,13 +456,23 @@ export async function apply(ctx: Context): Promise<void> {
           )
           return () => {
             disposeConfig()
+            disposePath?.()
             disposeCommitMessage()
           }
         } catch (error) {
+          disposePath?.()
           disposeCommitMessage()
           throw error
         }
       })
+
+      // 「Git 路径」节的目录选择对话框：平台应用内目录浏览器的常驻宿主。
+      scoped.slots.inject('shell.overlay', () =>
+        scoped.slots.register(
+          { name: 'shell.overlay', id: 'devtools.git.directory-picker' },
+          GitDirectoryPickerOverlayHost,
+        ),
+      )
     },
   )
   await ui

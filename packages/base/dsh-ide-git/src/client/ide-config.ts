@@ -1,11 +1,12 @@
 /**
  * Git 在「IDE 配置」里的**节**：声明、值来源、登记入口。
  *
- * Git 域（domain id `git`，域 order 70）里两节（spec.md:179）：
+ * Git 域（domain id `git`，域 order 70）里三节：
  *
  * | 节 | order | 面板 |
  * | --- | --- | --- |
  * | `git`（提交信息） | 10 | AI 提交信息编辑器 |
+ * | `git.path`（Git 路径） | 20 | 目录选择按钮（值本身是节里的 path 行） |
  * | `git.config`（只读配置） | 90 | loader 生效值只读网格 |
  *
  * 页面左侧只有一个「Git」入口；两节面板 id = 节 id，各自独立注册。
@@ -50,7 +51,11 @@ import {
   type IdeConfigSnapshot,
   type IdeConfigSource,
 } from '@zhangzhian/dsh-ide-shared/ide-config'
-import type { GitCommitMessageSettings, GitCommitMessageSettingsPatch } from '../contract.js'
+import type {
+  GitCommitMessageSettings,
+  GitCommitMessageSettingsPatch,
+  GitPathSettings,
+} from '../contract.js'
 import { t, type GitLocaleKey } from './locale/index.js'
 import { gitClient, type GitClientFace } from './remote.js'
 
@@ -70,8 +75,14 @@ export const GIT_IDE_CONFIG_GROUP_ID = 'git'
 /** 只读配置节的 id；也是它自己那块面板的 id。 */
 export const GIT_CONFIG_IDE_CONFIG_GROUP_ID = 'git.config'
 
+/** Git 路径节的 id；也是它自己那块面板的 id。 */
+export const GIT_PATH_IDE_CONFIG_GROUP_ID = 'git.path'
+
 /** 提交信息节的域内 order：Git 域第一节（spec.md:179）。 */
 const GIT_IDE_CONFIG_ORDER = 10
+
+/** Git 路径节的域内 order：提交信息之后、只读配置之前。 */
+const GIT_PATH_IDE_CONFIG_ORDER = 20
 
 /** 只读配置节的域内 order：域内的「高级」位置（spec.md:179）。 */
 const GIT_CONFIG_IDE_CONFIG_ORDER = 90
@@ -220,6 +231,130 @@ export function createGitIdeConfigGroup(getClient: GitClientLookup = gitClient):
   }
 }
 
+/** 手动 Git 路径变更的订阅者（目录选择面板直接写 Remote 后通知页面重读）。 */
+const gitPathListeners = new Set<() => void>()
+
+/**
+ * 订阅 Git 路径变化。
+ * @param listener - 变化回调。
+ * @returns 退订闭包。
+ */
+export function subscribeGitPathChanged(listener: () => void): () => void {
+  gitPathListeners.add(listener)
+  return () => {
+    gitPathListeners.delete(listener)
+  }
+}
+
+/** 通知所有订阅者：Git 路径被面板改过了。 */
+export function notifyGitPathChanged(): void {
+  for (const listener of [...gitPathListeners]) listener()
+}
+
+/**
+ * 把 Git 路径设置投影成 IDE 配置快照。
+ * @param settings - `gitPathSettings()` 的结果。
+ * @returns 快照；非空路径算用户覆盖。
+ */
+export function snapshotOfGitPathSettings(settings: GitPathSettings): IdeConfigSnapshot {
+  const path = settings.path.trim()
+  return {
+    status: 'ready',
+    values: { path },
+    overrides: path === '' ? new Set<string>() : new Set(['path']),
+  }
+}
+
+/**
+ * 造「Git 路径」节的值来源。
+ *
+ * - `read()`：读宿主当前的手动设置；
+ * - `write({ path })`：空串 / undefined = 删除用户设置（自动查找），否则写入并立刻生效；
+ * - `subscribe`：目录选择面板直接写 Remote 后通过 `notifyGitPathChanged` 触发重读。
+ *
+ * @param getClient - 取调用面；默认取 `installGitClient()` 装上的那一份。
+ * @returns 读写绑定。
+ */
+export function createGitPathConfigSource(getClient: GitClientLookup = gitClient): IdeConfigSource {
+  const read = async (): Promise<IdeConfigSnapshot> => {
+    const client = getClient()
+    if (client === undefined) return { status: 'unavailable', values: {}, overrides: new Set() }
+    const result = await client.git.gitPathSettings()
+    if (!result.ok) {
+      return {
+        status: 'error',
+        values: {},
+        overrides: new Set(),
+        error: t('settings.failedReadGitPath', { p1: describeIdeConfigError(result.error) }),
+      }
+    }
+    return snapshotOfGitPathSettings(result.value)
+  }
+
+  const requireClient = (): GitClientFace => {
+    const client = getClient()
+    if (client === undefined) throw new Error(t('settings.remoteReady'))
+    return client
+  }
+
+  const reset = async (keys: readonly string[]): Promise<IdeConfigSnapshot> => {
+    if (!keys.includes('path')) return read()
+    const client = requireClient()
+    const result = await client.git.saveGitPathSettings({ reset: true })
+    if (!result.ok) throw new Error(describeIdeConfigError(result.error))
+    return snapshotOfGitPathSettings(result.value)
+  }
+
+  return {
+    read,
+    async write(patch) {
+      const value = patch.path
+      // 契约：undefined = 删除该键（回到默认）。行里的空串等同于“自动查找”。
+      if (value === undefined || (typeof value === 'string' && value.trim() === '')) {
+        return reset(['path'])
+      }
+      if (typeof value !== 'string') throw new Error(`path must be a string (got ${typeof value})`)
+      const client = requireClient()
+      const result = await client.git.saveGitPathSettings({ path: value })
+      if (!result.ok) throw new Error(describeIdeConfigError(result.error))
+      return snapshotOfGitPathSettings(result.value)
+    },
+    reset,
+    subscribe: subscribeGitPathChanged,
+  }
+}
+
+/**
+ * 造「Git 路径」节声明（Git 域 order 20；提交信息与只读配置之间）。
+ *
+ * 行里是手动输入 / 粘贴的可执行文件或安装目录；下面的面板只负责接平台的
+ * “选择目录”对话框。空串 = 自动查找。
+ *
+ * @param getClient - 取调用面；默认取 `installGitClient()` 装上的那一份。
+ * @returns 节声明；`translate` 绑 Git 自己的 locale 命名空间。
+ */
+export function createGitPathIdeConfigGroup(getClient: GitClientLookup = gitClient): IdeConfigGroup {
+  return {
+    id: GIT_PATH_IDE_CONFIG_GROUP_ID,
+    order: GIT_PATH_IDE_CONFIG_ORDER,
+    domain: GIT_DOMAIN,
+    label: 'settings.gitPathSection',
+    description: 'settings.gitPathSectionDescription',
+    keywords: ['git', 'path', 'executable', 'install'],
+    fields: [
+      {
+        key: 'path',
+        type: 'path',
+        label: 'settings.gitPath',
+        hint: 'settings.gitPathHint',
+        keywords: ['git', 'path', 'exe', '可执行文件', '安装目录'],
+      },
+    ],
+    source: createGitPathConfigSource(getClient),
+    translate: (key) => t(key as GitLocaleKey),
+  }
+}
+
 /**
  * 造 Git 的只读配置节声明（Git 域里的「只读配置」节，order 90）。
  *
@@ -245,28 +380,29 @@ export function createGitConfigIdeConfigGroup(): IdeConfigGroup {
 }
 
 /**
- * 把两节登记到 `ctx.ideConfig`（`index.tsx` 在动态 inject 回调里调）。
+ * 把三节登记到 `ctx.ideConfig`（`index.tsx` 在动态 inject 回调里调）。
  *
  * 任一节注册失败时把已注册的撤掉再抛：不留「一半节在、一半节不在」的登记面
  * （同域描述不一致时外壳应该整体不出现，而不是少一节）。
  *
  * @param registry - 外壳提供的登记面。
  * @param getClient - 取调用面（测试用）。
- * @returns 幂等注销闭包（两节一起撤）。
+ * @returns 幂等注销闭包（三节一起撤）。
  */
 export function installGitIdeConfig(
   registry: Pick<IdeConfigRegistration, 'register'>,
   getClient: GitClientLookup = gitClient,
 ): () => void {
-  const disposeCommitMessage = registry.register(createGitIdeConfigGroup(getClient))
+  const dispose: Array<() => void> = []
   try {
-    const disposeConfig = registry.register(createGitConfigIdeConfigGroup())
+    dispose.push(registry.register(createGitIdeConfigGroup(getClient)))
+    dispose.push(registry.register(createGitPathIdeConfigGroup(getClient)))
+    dispose.push(registry.register(createGitConfigIdeConfigGroup()))
     return () => {
-      disposeConfig()
-      disposeCommitMessage()
+      for (const undo of dispose.splice(0).reverse()) undo()
     }
   } catch (error) {
-    disposeCommitMessage()
+    for (const undo of dispose.splice(0).reverse()) undo()
     throw error
   }
 }

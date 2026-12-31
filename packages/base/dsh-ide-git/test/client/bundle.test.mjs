@@ -234,10 +234,10 @@ test('★ 底部工作台不再注册 Git 页（用户要求：底部控制台�
   )
 })
 
-test('★ IDE 配置：apply() 注册 Git 域两节（提交信息 10 + 只读配置 90，同域描述一致）', async () => {
+test('★ IDE 配置：apply() 注册 Git 域三节（提交信息 10 + Git 路径 20 + 只读配置 90，同域描述一致）', async () => {
   const { calls } = await applied()
-  assert.equal(calls.ideConfigGroups.length, 2, 'apply() 必须注册 Git 域的两节（spec.md:179）')
-  const [group, configGroup] = calls.ideConfigGroups
+  assert.equal(calls.ideConfigGroups.length, 3, 'apply() 必须注册 Git 域的三节')
+  const [group, pathGroup, configGroup] = calls.ideConfigGroups
   assert.equal(group.id, 'git')
   assert.equal(group.order, 10, '提交信息是 Git 域第一节：节内 order 10')
   assert.deepEqual(
@@ -252,6 +252,16 @@ test('★ IDE 配置：apply() 注册 Git 域两节（提交信息 10 + 只读�
   )
   assert.equal(typeof group.translate, 'function', '节必须带自己的 translate（Git 的 locale 键）')
 
+  assert.equal(pathGroup.id, 'git.path', 'Git 路径是独立节（面板 id = 节 id）')
+  assert.equal(pathGroup.order, 20, 'Git 路径在提交信息之后、只读配置之前')
+  assert.deepEqual(pathGroup.domain, group.domain, '同域的三节必须给逐字一致的域描述')
+  assert.deepEqual(
+    pathGroup.fields.map((field) => [field.key, field.type]),
+    [['path', 'path']],
+    'Git 路径节只有一个 path 行',
+  )
+  assert.equal(typeof pathGroup.translate, 'function', 'Git 路径节也要带自己的 translate')
+
   assert.equal(configGroup.id, 'git.config', '只读配置是独立节（面板 id = 节 id）')
   assert.equal(configGroup.order, 90, '只读配置在 Git 域内 order 90')
   assert.deepEqual(configGroup.domain, group.domain, '同域的两节必须给逐字一致的域描述')
@@ -259,15 +269,23 @@ test('★ IDE 配置：apply() 注册 Git 域两节（提交信息 10 + 只读�
   assert.ok(calls.effects.includes('dsh-devtools-git: ide config group'), '节注册要挂进 effect（卸载时能撤掉）')
 })
 
-test('★ IDE 配置：两节面板 id 分别 = 节 id；提交信息面板与只读配置面板各自独立 SSR', async () => {
+test('★ IDE 配置：三节面板 id 分别 = 节 id；提交信息 / Git 路径 / 只读配置面板各自独立 SSR', async () => {
   const { calls } = await applied()
   const panels = calls.slotsRegistered.filter((entry) => entry.options.name === 'ide.config.panel')
   assert.deepEqual(
     panels.map((entry) => entry.options.id),
-    ['git', 'git.config'],
-    '两节各注册一块面板，id = 节 id（页面按节 id 取面板）',
+    ['git', 'git.path', 'git.config'],
+    '三节各注册一块面板，id = 节 id（页面按节 id 取面板）',
   )
   for (const panel of panels) assert.equal(typeof panel.component, 'function')
+
+  assert.ok(calls.slotsInjected.includes('shell.overlay'), 'Git 路径的目录选择对话框要挂到 shell.overlay')
+  const picker = calls.slotsRegistered.find(
+    (entry) =>
+      entry.options.name === 'shell.overlay' && entry.options.id === 'devtools.git.directory-picker',
+  )
+  assert.ok(picker, '没有注册 Git 目录选择的 shell.overlay 宿主')
+  assert.equal(typeof picker.component, 'function')
 
   const commitPanel = panels.find((entry) => entry.options.id === 'git')
   const html = renderToStaticMarkup(
@@ -295,6 +313,14 @@ test('★ IDE 配置：两节面板 id 分别 = 节 id；提交信息面板与�
   assert.match(html, /data-ai-provider/, '提交信息面板里没有 provider 编辑器')
   assert.ok(html.includes('prompt-from-fixture'), '提示词原文没渲染')
   assert.doesNotMatch(html, /data-git-loader-config/, '只读 loader 配置是独立节，不能再塞进提交信息面板')
+
+  // Git 路径节：路径输入是普通行，面板只负责「选择目录…」按钮。
+  const pathPanel = panels.find((entry) => entry.options.id === 'git.path')
+  const pathHtml = renderToStaticMarkup(createElement(pathPanel.component))
+  assert.match(pathHtml, /data-git-path-panel/, 'Git 路径面板没有渲染就绪外壳')
+  assert.match(pathHtml, /data-git-path-choose/, 'Git 路径面板缺少选择目录按钮')
+  assert.match(pathHtml, /settings\.gitPathChooseDirectory/, '选择目录按钮没走 locale')
+  assert.doesNotMatch(pathHtml, /data-git-ai-panel|data-git-loader-config/, 'Git 路径面板不能夹带别的节')
 
   // 只读配置节：它自己的面板（id = git.config）渲染 14 个只读项 + 「改哪里」。
   const configPanel = panels.find((entry) => entry.options.id === 'git.config')

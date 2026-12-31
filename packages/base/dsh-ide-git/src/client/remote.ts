@@ -35,6 +35,8 @@ import type {
   GitCommitMessageCatalog,
   GitCommitMessageRoute,
   GitCommitMessageReasoning,
+  GitPathSettings,
+  GitPathSettingsPatch,
 } from '../contract.js'
 
 /**
@@ -267,6 +269,10 @@ declare module '@deepseek-ai/dsh-typert-protocol' {
       ): Promise<RemoteResult<GitCommandOutcome>>
       /** 这一行 loader 喂进来的生效配置（设置页用）。 */
       effectiveConfig(): Promise<RemoteResult<GitEffectiveConfig>>
+      /** IDE 配置「Git 路径」：当前手动设置（空串 = 自动查找）。 */
+      gitPathSettings(): Promise<RemoteResult<GitPathSettings>>
+      /** IDE 配置「Git 路径」：保存或清除手动路径。 */
+      saveGitPathSettings(patch: GitPathSettingsPatch): Promise<RemoteResult<GitPathSettings>>
       /**
        * AI 写提交信息的当前生效设置。
        *
@@ -503,6 +509,11 @@ export const TYPERT_REMOTE = {
     }),
     // ── 设置页：把这一行生效的配置读出来 ──
     gitDescriptor('effectiveConfig', { parameters: [] }),
+    // ── IDE 配置：手动指定 Git 路径 ──
+    gitDescriptor('gitPathSettings', { parameters: [] }),
+    gitDescriptor('saveGitPathSettings', {
+      parameters: [jsonParameter(OWNER, 'patch', 'git/saveGitPathSettings')],
+    }),
     // ── AI 写提交信息 ──
     // 三个无业务参数的端点：参数列表为空数组，和 `effectiveConfig` 同一个形状。
     gitDescriptor('commitMessageSettings', { parameters: [] }),
@@ -712,6 +723,10 @@ export interface GitClientFace {
     ): Promise<RemoteResult<GitCommandOutcome>>
     /** 这一行 loader 喂进来的生效配置（设置页用）。 */
     effectiveConfig(): Promise<RemoteResult<GitEffectiveConfig>>
+    /** IDE 配置「Git 路径」：当前手动设置（空串 = 自动查找）。 */
+    gitPathSettings(): Promise<RemoteResult<GitPathSettings>>
+    /** IDE 配置「Git 路径」：保存或清除手动路径。 */
+    saveGitPathSettings(patch: GitPathSettingsPatch): Promise<RemoteResult<GitPathSettings>>
     /** AI 写提交信息：当前生效设置（设置页用）。 */
     commitMessageSettings(): Promise<RemoteResult<GitCommitMessageSettings>>
     /** AI 写提交信息：模型下拉数据源。 */

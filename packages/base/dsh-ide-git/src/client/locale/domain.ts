@@ -12,11 +12,11 @@
 /** 中文文案。 */
 export const zh = {
   'domain.git': 'Git',
-  'domain.git.description': '提交信息与只读配置。',
+  'domain.git.description': '提交信息、Git 路径与只读配置。',
 } as const
 
 /** 英文文案；键位与 {@link zh} 一一对应。 */
 export const en: Record<keyof typeof zh, string> = {
   'domain.git': 'Git',
-  'domain.git.description': 'Commit messages and read-only configuration.',
+  'domain.git.description': 'Commit messages, Git path, and read-only configuration.',
 }

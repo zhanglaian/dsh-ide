@@ -14,6 +14,7 @@ export const zh = {
   'settings.remoteReady': 'Remote 尚未就绪',
   'settings.failedReadEffective': '读取生效配置失败：{p1}',
   'settings.failedReadAi': '读取 AI 设置失败：{p1}',
+  'settings.failedReadGitPath': '读取 Git 路径设置失败：{p1}',
   'settings.failedReadModel': '模型目录读取失败',
   'settings.unexpectedError': '异常：{p1}',
   // ★ 这一页现在是「开发工具」里的一个页签，页签文字（`tab.settings`）已经报了
@@ -26,6 +27,11 @@ export const zh = {
   'settings.commitMessageSection': '提交信息',
   'settings.gitConfigSection': '只读配置',
   'settings.gitConfigSectionDescription': '同步、安全、扫描与日志的当前生效值（只读；改它要改 profile 的补丁文件）。',
+  'settings.gitPathSection': 'Git 路径',
+  'settings.gitPathSectionDescription': '手动指定 Git 可执行文件或安装目录；留空时自动从 PATH 和常见安装位置查找。',
+  'settings.gitPath': 'Git 可执行文件或安装目录',
+  'settings.gitPathHint': '可填写 git.exe / git 的完整路径，或 Git 安装目录（会在其下查找 cmd/git、bin/git、git.exe 等）。留空 = 自动检测；保存后立即生效。',
+  'settings.gitPathChooseDirectory': '选择 Git 目录…',
   'settings.gitGroupDescription': 'AI 生成提交信息：开关是上面那一行，模型、推理等级与提示词在下方编辑。',
   'settings.aiMovedToIdeConfig': 'AI 提交信息设置已移到左侧栏「IDE 配置」。',
   'settings.changeReadOnly': '改上面的只读项：在加载本组件的 patch 里给',
@@ -86,6 +92,7 @@ export const en: Record<keyof typeof zh, string> = {
   'settings.remoteReady': 'Remote is not ready',
   'settings.failedReadEffective': 'Failed to read the effective config: {p1}',
   'settings.failedReadAi': 'Failed to read the AI settings: {p1}',
+  'settings.failedReadGitPath': 'Failed to read the Git path settings: {p1}',
   'settings.failedReadModel': 'Failed to read the model catalog',
   'settings.unexpectedError': 'Unexpected error: {p1}',
   'settings.lede': 'Configuration for the source control panel and the tools. The three sections below are read-only effective values (from the patch line that loads this component; changing them needs a restart). AI commit message settings have moved to "IDE Config" in the left sidebar.',
@@ -96,6 +103,13 @@ export const en: Record<keyof typeof zh, string> = {
   'settings.gitConfigSection': 'Read-only configuration',
   'settings.gitConfigSectionDescription':
     'Effective sync, safety, scanning and logging values (read-only; change them in the profile patch file).',
+  'settings.gitPathSection': 'Git path',
+  'settings.gitPathSectionDescription':
+    'Manually specify the Git executable or its install directory; leave empty to find Git on PATH and in common install locations.',
+  'settings.gitPath': 'Git executable or install directory',
+  'settings.gitPathHint':
+    'Enter the full path to git.exe / git, or the Git install directory (cmd/git, bin/git, git.exe and similar are checked inside it). Empty = auto-detect; takes effect immediately after saving.',
+  'settings.gitPathChooseDirectory': 'Choose Git directory…',
   'settings.gitGroupDescription': 'AI commit messages: the switch is the row above; edit the model, reasoning effort and prompt below.',
   'settings.aiMovedToIdeConfig': 'AI commit message settings have moved to "IDE Config" in the left sidebar.',
   'settings.changeReadOnly': 'To change the read-only items above, add a ',

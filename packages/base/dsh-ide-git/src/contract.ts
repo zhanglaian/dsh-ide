@@ -350,6 +350,28 @@ export type GitPullMode = 'merge' | 'rebase' | 'ff-only'
 /** 逐 hunk 补丁操作的方向。 */
 export type GitPatchDirection = 'stage' | 'unstage' | 'discard'
 
+// ───────────────────────── Git 路径（IDE 配置） ─────────────────────────
+
+/**
+ * IDE 配置「Git 路径」节读到的设置。
+ *
+ * `path` 空串 = 自动查找 PATH / 常见安装位置；非空时是用户填写的可执行文件
+ * 或安装目录。
+ */
+export interface GitPathSettings {
+  readonly path: string
+  /** 设置能不能落盘（false = 存储不可用，改完重启就没了）。 */
+  readonly persistent: boolean
+}
+
+/** 保存 Git 路径的补丁。 */
+export interface GitPathSettingsPatch {
+  /** 手动指定的路径；undefined / 空串 = 回到自动查找。 */
+  readonly path?: string
+  /** `true` = 删掉手动设置、回到自动查找（其余字段忽略）。 */
+  readonly reset?: boolean
+}
+
 // ───────────────────────── AI 写提交信息 ─────────────────────────
 
 /**

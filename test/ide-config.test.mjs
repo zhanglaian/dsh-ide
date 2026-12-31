@@ -41,13 +41,13 @@ const HOME_SECTION_SLOT = 'ide.config.home.section'
  * 「IDE 配置」里的**静态**节面板（面板 id = 节 id）：各贡献包在
  * `src/client/index.tsx` 里直接注册，源码扫描看得见。
  *
- * 顺序 = 用户心智里的域：编辑器（files / keymap）→ Git（git / git.config）→
+ * 顺序 = 用户心智里的域：编辑器（files / keymap）→ Git（git / git.path / git.config）→
  * 运行域的通用运行配置（runs.general）。旧的 runs.jdtls 已从菜单移除（Java 语言服务
  * 统一由 workbench 的 language-service.* 节提供，不出现第二个同名入口）。
  * 环境 / 语言服务不再是整页节：workbench
  * 按 catalog 的每个 kind / 每个语言服务动态生成 `toolchain.*` / `language-service.*`。
  */
-const STATIC_SECTION_IDS = ['files', 'keymap', 'git', 'git.config', 'runs.general', 'home']
+const STATIC_SECTION_IDS = ['files', 'keymap', 'git', 'git.path', 'git.config', 'runs.general', 'home']
 
 /**
  * 按 catalog **动态**生成节 / 面板的包（workbench 的 `workbenchIdeConfigPlanOf`）。
@@ -286,7 +286,7 @@ test('★ main 声明 panel 子槽；首页面板声明 home.section 子槽（�
   }
 })
 
-test('★ 节面板：静态面板集合正好是 files / keymap / git / git.config / runs.general / home，id = 节 id', () => {
+test('★ 节面板：静态面板集合正好是 files / keymap / git / git.path / git.config / runs.general / home，id = 节 id', () => {
   const registrations = panelRegistrations()
   const staticOnes = registrations.filter((registration) => !registration.dynamic)
   const dynamicOnes = registrations.filter((registration) => registration.dynamic)
