@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-ports",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "type": "module",
   "description": "dsh-ide 的端口注册表（宿主包）：TCP 实测注册表 + /__dsh_remote/ports 路由（GET/SSE/report）+ 终端 cwd 配置识别",
   "license": "MIT",

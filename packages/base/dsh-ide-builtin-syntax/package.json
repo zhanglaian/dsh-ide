@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-builtin-syntax",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "type": "module",
   "description": "dsh-ide 的内置语法包：经 Language Platform v2 编辑器语言注册面提供常见文件格式的 CodeMirror 语法高亮与编辑元数据（不是语言服务包）",
   "license": "MIT",

@@ -1,5 +1,16 @@
 # @zhangzhian/dsh-ide-config
 
+## 0.11.1
+
+### Patch Changes
+
+- Git 路径配置与下载入口调整：
+  
+  - IDE 配置新增「Git 路径」：支持手动填写可执行文件或安装目录，并接入目录选择器；保存后立即生效，PATH 找不到 Git 时兜底探测常见安装位置。
+  - Git 状态流抽离并支持失败后按退避自动重连，装好 Git 或修改路径后无需重开面板。
+  - 精简 DSH Remote 下载入口说明为仅侧栏展示。
+- @zhangzhian/dsh-ide-shared@0.11.1
+
 ## 0.11.0
 
 ### Minor Changes

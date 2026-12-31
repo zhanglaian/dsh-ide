@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-terminal",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "type": "module",
   "description": "DSH IDE：右侧栏终端（Ctrl/Cmd+点击打开输出里的 URL）",
   "license": "MIT",

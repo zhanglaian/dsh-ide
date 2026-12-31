@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-lang-typescript",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "type": "module",
   "description": "TypeScript / JavaScript 语言支持：tsserver 语言服务（补全/跳转/引用/诊断等）、tsconfig 感知与运行。",
   "license": "MIT",

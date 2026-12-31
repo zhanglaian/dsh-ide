@@ -1,5 +1,11 @@
 # @zhangzhian/dsh-ide-ports
 
+## 0.11.1
+
+### Patch Changes
+
+- @zhangzhian/dsh-ide-shared@0.11.1
+
 ## 0.11.0
 
 ### Patch Changes

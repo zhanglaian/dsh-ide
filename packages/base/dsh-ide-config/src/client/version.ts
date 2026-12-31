@@ -5,4 +5,4 @@
  * 根守卫 `test/ide-config.test.mjs` 会逐字对账，忘了改就是一条红测试，而不是
  * 首页上悄悄少一个版本号。
  */
-export const IDE_TOOLKIT_VERSION = '0.11.0'
+export const IDE_TOOLKIT_VERSION = '0.11.1'

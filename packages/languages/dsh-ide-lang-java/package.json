@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-lang-java",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "type": "module",
   "description": "Java 语言支持：jdtls 语言服务（补全/跳转/引用/诊断等）、运行配置、gutter 锚点、调试与热更新开发回路。",
   "license": "MIT",

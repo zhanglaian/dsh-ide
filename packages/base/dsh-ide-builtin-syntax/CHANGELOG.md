@@ -1,5 +1,12 @@
 # @zhangzhian/dsh-ide-builtin-syntax
 
+## 0.11.1
+
+### Patch Changes
+
+- @zhangzhian/dsh-ide-files@0.11.1
+  - @zhangzhian/dsh-ide-shared@0.11.1
+
 ## 0.11.0
 
 ### Minor Changes

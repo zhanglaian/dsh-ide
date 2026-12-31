@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-languages",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "type": "module",
   "description": "dsh-ide 语言平台 v2 内核：语言与 Provider 注册表、Feature/角色解析器、Feature Gateway、manifest 对账与版本协商、权限端口、客户端编辑器语言注册表与 Fake Provider Harness",
   "license": "MIT",

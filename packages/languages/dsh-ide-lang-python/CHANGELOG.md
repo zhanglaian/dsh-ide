@@ -1,5 +1,13 @@
 # @zhangzhian/dsh-ide-lang-python
 
+## 0.11.1
+
+### Patch Changes
+
+- @zhangzhian/dsh-ide-files@0.11.1
+  - @zhangzhian/dsh-ide-languages@0.11.1
+  - @zhangzhian/dsh-ide-shared@0.11.1
+
 ## 0.11.0
 
 ### Minor Changes

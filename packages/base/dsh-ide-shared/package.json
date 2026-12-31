@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-shared",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "type": "module",
   "description": "dsh-ide 各组件包共用的纯函数与类型（不是插件组件：不插 loader 行，插件页里看不见）",
   "license": "MIT",

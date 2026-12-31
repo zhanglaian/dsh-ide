@@ -1,6 +1,6 @@
 {
   "name": "@zhangzhian/dsh-ide-agent",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "type": "module",
   "description": "dsh-ide 的 Agent 入口（纯宿主包）：全局 /ide 命令（状态、诊断、语言服务日志与启停、构建与测试）与内嵌 ide-workflow Skill",
   "license": "MIT",
