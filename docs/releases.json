@@ -586,5 +586,124 @@
     "tag": "@zhangzhian/dsh-ide-lang-vue@0.11.0",
     "commit": "831c6db10fcbc677dcbeaddbbb4bbeb07e6ceb69",
     "publishedAt": "2026-12-30T07:23:13.177Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-shared",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-shared@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:20.949Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-agent",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-agent@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:21.753Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-files",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-files@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:23.493Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-builtin-syntax",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-builtin-syntax@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:24.269Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-config",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-config@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:24.912Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-git",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-git@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:26.026Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-languages",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-languages@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:26.745Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-picker",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-picker@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:27.516Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-ports",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-ports@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:28.311Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-runs",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-runs@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:29.240Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-terminal",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-terminal@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:30.115Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-workbench",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-workbench@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:30.800Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:31.525Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-lang-java",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-lang-java@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:32.171Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-lang-python",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-lang-python@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:32.887Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-lang-typescript",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-lang-typescript@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:34.800Z"
+  },
+  {
+    "name": "@zhangzhian/dsh-ide-lang-vue",
+    "version": "0.11.1",
+    "tag": "@zhangzhian/dsh-ide-lang-vue@0.11.1",
+    "commit": "9427835e88d39fbe881849094a6497db04db6c32",
+    "publishedAt": "2026-12-31T04:22:36.330Z"
   }
 ]
